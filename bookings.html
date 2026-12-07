@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f7fa">
+<title>卒業旅行 2027 · 飛行機と宿</title>
+<style>
+:root{color-scheme:light;
+  --page:#f5f7fa; --card:#ffffff; --raised:#eceff4;
+  --t1:#111827; --t2:#4b5565; --t3:#6b7487;
+  --line:rgba(17,24,39,.08); --line2:rgba(17,24,39,.14);
+  --accent:#1f3b5c;
+  --sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Noto Sans JP",Meiryo,sans-serif;
+  --serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,Menlo,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--page);color:var(--t1);font:15px/1.65 var(--sans);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--accent);text-decoration:underline;text-decoration-color:rgba(31,59,92,.3);
+  text-underline-offset:3px;transition:color .15s var(--ease),text-decoration-color .15s var(--ease)}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0}
+.ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;
+  stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+.sep{color:var(--t3);margin:0 8px}
+.folio{max-width:1120px;margin:0 auto;padding:0 32px 64px}
+
+/* cover */
+.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center;
+  padding:72px 0 56px}
+.cover-txt{animation:rise .5s var(--ease) both}
+.kick{font-size:14px;color:var(--t2)}
+.cover h1{font:500 48px/1.25 var(--serif);letter-spacing:.02em;margin:12px 0 8px;
+  font-feature-settings:"palt"}
+.cover .lede{font-size:16px;color:var(--t2)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:32px 0 0;padding:20px 0 0;
+  border-top:1px solid var(--line);font-size:14px;font-variant-numeric:tabular-nums}
+.facts dt{color:var(--t3)}
+.facts dd{color:var(--t1)}
+.poem{margin-top:28px;font:400 14px/1.7 var(--serif);color:var(--t3)}
+.route-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px 16px;
+  box-shadow:0 1px 2px rgba(17,24,39,.04)}
+.route-cap{font-size:13px;color:var(--t3);margin:0 0 12px 4px}
+.route{list-style:none}
+.route li{position:relative;padding-left:36px}
+.route li::before{content:"";position:absolute;left:15px;top:0;bottom:0;width:3px;background:var(--c,var(--t3))}
+.route li:first-child::before{top:50%}
+.route li:last-child::before{bottom:50%}
+.route .port::before{background:repeating-linear-gradient(to bottom,var(--t3) 0 4px,transparent 4px 8px);width:2px;left:15.5px}
+.route .grp{height:32px;display:flex;align-items:flex-end;padding-bottom:4px;font-size:13px;font-weight:500;color:var(--ci)}
+.route .st a{display:grid;grid-template-columns:20px 64px minmax(0,1fr);align-items:center;gap:8px;
+  height:34px;margin-left:-8px;padding:0 8px;border-radius:8px;color:var(--t1);text-decoration:none;
+  transition:background .15s var(--ease)}
+.route .st a:hover{background:var(--page)}
+.route .st a:hover .sl{color:var(--accent)}
+.route .sd{position:absolute;left:11px;top:50%;width:11px;height:11px;margin-top:-5.5px;border-radius:50%;
+  background:var(--c);box-shadow:0 0 0 3px var(--card)}
+.route .sn{color:var(--ci);font-size:13px;text-align:right}
+.route .sdt{font-size:13px;color:var(--t2);white-space:nowrap}
+.route .wd{font-family:var(--sans);margin-left:4px;color:var(--t3)}
+.route .sl{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .15s var(--ease)}
+.route .port{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:12px;min-height:48px;padding-top:8px;padding-bottom:8px}
+.route .pm{position:absolute;left:9px;top:50%;width:15px;height:15px;margin-top:-7.5px;border-radius:50%;
+  background:var(--card);border:2px solid var(--t1)}
+.route .pc{font-size:14px;color:var(--t1)}
+.route .pi{font-size:13px;color:var(--t2)}
+.route .pn{grid-column:1/-1;font-size:12px;color:var(--t3)}
+
+/* nav */
+.bar{position:sticky;top:0;z-index:5;background:rgba(245,247,250,.94);border-bottom:1px solid var(--line);
+  -webkit-backdrop-filter:saturate(1.2) blur(8px);backdrop-filter:saturate(1.2) blur(8px)}
+.bar-in{max-width:1120px;margin:0 auto;padding:0 32px;height:52px;display:flex;align-items:center;gap:20px;
+  overflow-x:auto;scrollbar-width:none}
+.bar-in::-webkit-scrollbar{display:none}
+.bar a{text-decoration:none;color:var(--t2);flex:none}
+.bar .home{font-size:14px;font-weight:500;color:var(--t1)}
+.ng{display:flex;align-items:center;gap:2px;flex:none}
+.ngl{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--t2);margin-right:6px}
+.cdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.dn{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 4px;
+  border-radius:8px;font-size:13px;transition:background .15s var(--ease),color .15s var(--ease)}
+.dn:hover,.ap:hover{color:var(--t1);background:var(--raised)}
+.dn.active,.ap.active{color:var(--accent);background:var(--card);box-shadow:inset 0 0 0 1px var(--line2)}
+.ap{font-size:13px;height:28px;display:inline-flex;align-items:center;padding:0 8px;border-radius:8px}
+.xbtn{font:inherit;font-size:13px;color:var(--t2);background:var(--card);border:1px solid var(--line2);
+  border-radius:8px;height:32px;padding:0 12px;cursor:pointer;flex:none;
+  transition:background .15s var(--ease),color .15s var(--ease)}
+.xbtn:hover{background:var(--raised);color:var(--t1)}
+.xpage{margin-left:auto}
+
+/* day */
+.day{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px;margin-top:24px}
+.day-h{padding-bottom:20px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.day-k{display:flex;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--t2);font-variant-numeric:tabular-nums}
+.day-k .cdot{margin-right:8px}
+.day-k .city{color:var(--ci);font-weight:500}
+.day-h h2{font-size:24px;font-weight:500;line-height:1.45;margin:8px 0 8px;font-feature-settings:"palt";text-wrap:pretty}
+.sun{display:flex;align-items:center;flex-wrap:wrap;gap:0;font-size:13px;color:var(--t3)}
+.sun .ic{margin-right:4px}
+.sun .mono{margin-left:4px;color:var(--t2)}
+.day-b{display:grid;grid-template-columns:minmax(0,1fr) 264px;gap:40px}
+
+.dp{background:var(--page);border-radius:10px;padding:12px 16px;margin-bottom:24px}
+.dp-h{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--t1)}
+.dp-h .ic{color:var(--t3)}
+.dp-w{font-size:14px;margin:4px 0 0 24px}
+.dp dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0 0 24px;font-size:13px;color:var(--t2)}
+.dp dt{color:var(--t3)}
+
+.tl{list-style:none}
+.r{display:grid;grid-template-columns:52px 20px minmax(0,1fr);column-gap:12px;position:relative}
+.r .w{padding-bottom:20px;min-width:0}
+.tm{font-size:13px;line-height:1.35;padding-top:3px;display:flex;flex-direction:column;white-space:nowrap}
+.tm .t1{color:var(--t1)}
+.tm .t2{color:var(--t3)}
+.rail{position:relative}
+.rail::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:4px;background:var(--rc,var(--t3))}
+.tl .r:first-child .rail::before{top:10px}
+.tl .r:last-child .rail::before{bottom:auto;height:10px}
+.mk{position:absolute;left:4px;top:6px;width:12px;height:12px;border-radius:50%}
+.k-anchor .mk{background:var(--rc);box-shadow:0 0 0 3px var(--card)}
+.k-meal .mk{background:var(--card);border:3px solid var(--rc);box-shadow:0 0 0 2px var(--card)}
+.k-free .mk{left:5px;top:7px;width:10px;height:10px;background:var(--card);border:2px solid var(--rc);box-shadow:0 0 0 2px var(--card)}
+.k-flight .rail::before{width:2px;left:9px;background:repeating-linear-gradient(to bottom,var(--t3) 0 4px,transparent 4px 8px)}
+.k-flight .mk{left:0;top:2px;width:20px;height:20px;display:flex;align-items:center;justify-content:center;
+  background:var(--card);color:var(--t2)}
+.k-hop .w{padding-bottom:16px}
+.k-hop .what,.k-flight .what{font-size:13px;color:var(--t2);line-height:1.6;padding-top:2px}
+.k-hop .tm,.k-hop .tm .t1{color:var(--t3);font-size:12px}
+.k-flight .what{color:var(--t1)}
+.what{font-size:15px;line-height:1.6;text-wrap:pretty}
+.k-anchor .what{font-weight:500}
+.tag{display:inline-block;font:400 12px/20px var(--sans);color:var(--t2);background:var(--raised);
+  border-radius:4px;padding:0 6px;margin-left:8px;vertical-align:1px;white-space:nowrap}
+.tag.t-pinned{color:var(--t1);background:var(--card);box-shadow:inset 0 0 0 1px var(--line2)}
+.pin{display:inline-flex;margin-left:6px;color:var(--t3);vertical-align:-1px}
+.pin:hover{color:var(--accent)}
+.meta{font-size:13px;color:var(--t3);margin-top:2px}
+.note{font-size:13px;color:var(--t2);margin-top:4px}
+.k-hop .note{color:var(--t3)}
+.subs{list-style:none;margin:8px 0 0;padding:8px 12px;border-left:2px solid var(--line2);font-size:13px;color:var(--t2)}
+.subs li+li{margin-top:8px}
+.ss-name{color:var(--t1);font-weight:500}
+.ss-must{font-size:12px;color:var(--t2);margin-right:6px}
+
+.maps{margin-top:8px;border-top:1px solid var(--line);padding-top:12px}
+.maps summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-size:14px;color:var(--t2);
+  height:32px;width:max-content;border-radius:8px}
+.maps summary::-webkit-details-marker{display:none}
+.maps summary:hover{color:var(--t1)}
+.maps summary .ic{color:var(--t3)}
+.chev{transition:transform .18s var(--ease)}
+details[open]>summary .chev{transform:rotate(180deg)}
+.map-embed{margin-top:8px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--page);min-height:120px}
+.map-embed iframe{display:block;width:100%;height:320px;border:0}
+.map-ph{padding:16px;font-size:13px;color:var(--t3)}
+.map-links{margin-top:8px;font-size:13px;display:flex;gap:12px;flex-wrap:wrap}
+
+.day-notes .nb{padding:16px 0;border-top:1px solid var(--line)}
+.day-notes .nb:first-child{padding-top:0;border-top:0}
+.nb h3{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--t2)}
+.nb h3 .ic{color:var(--t3)}
+.nb .lead{margin-left:auto;font-weight:400;color:var(--t1)}
+.nb p{font-size:14px;color:var(--t2);margin-top:4px}
+.xrow{display:flex;justify-content:flex-end;margin-top:8px}
+
+/* appendix */
+.bm{margin-top:48px}
+.bm-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:8px}
+.bm-h p{font-size:13px;color:var(--t3)}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px;margin-top:24px}
+.sec h2{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:500;margin-bottom:20px}
+.sec h2 .ic{width:18px;height:18px;color:var(--t3);vertical-align:0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:13px;color:var(--t2);margin-top:8px}
+.kv dt{color:var(--t3);white-space:nowrap}
+.leg{padding:20px 0;border-top:1px solid var(--line)}
+.leg:first-of-type{border-top:0;padding-top:0}
+.lg-top{display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px}
+.lg-d{font-size:13px;color:var(--t3)}
+.lg-r{font-size:18px;color:var(--t1)}
+.lg-t{font-size:14px;color:var(--t2)}
+.lg-top .tag{margin-left:0}
+.lg-c{font-size:15px;font-weight:500;margin-top:4px}
+.lg-n{font-size:13px;color:var(--t2);margin-top:8px}
+.lg-l{font-size:13px;margin-top:4px}
+.bk{margin-top:8px;font-size:13px;color:var(--t2)}
+.bk summary{display:inline-flex;align-items:center;gap:4px;cursor:pointer;list-style:none;color:var(--t2)}
+.bk summary::-webkit-details-marker{display:none}
+.bk p{margin-top:4px}
+.hotel{padding:20px 0;border-top:1px solid var(--line)}
+.hotel:first-of-type{border-top:0;padding-top:0}
+.hotel h3{font-size:16px;font-weight:500}
+.hotel .area{font-size:13px;font-weight:400;color:var(--t3);margin-left:12px}
+.why{font-size:14px;color:var(--t2);margin-top:4px}
+.hotel ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:12px}
+.hotel li{border:1px solid var(--line);border-radius:12px;padding:16px}
+.ho-n{font-size:15px;font-weight:500}
+.ho-b{font-size:13px;color:var(--t2);margin-top:2px;font-variant-numeric:tabular-nums}
+.lead-total{font-size:16px;margin-bottom:16px;font-variant-numeric:tabular-nums}
+.tbl{overflow-x:auto}
+.budget{width:100%;border-collapse:collapse;font-size:14px}
+.budget th,.budget td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-top:1px solid var(--line)}
+.budget thead th{font-size:13px;font-weight:400;color:var(--t3);border-top:0;padding-top:0}
+.budget tbody th{font-weight:400;white-space:nowrap}
+.budget .num{text-align:right;white-space:nowrap}
+.budget .bn{font-size:13px;color:var(--t2);padding-left:16px}
+.budget tr.total th,.budget tr.total td.num{font-weight:500}
+.budget tr.total th,.budget tr.total td{border-top:1px solid var(--line2)}
+.ck{list-style:none;counter-reset:ck}
+.ck li{counter-increment:ck;position:relative;padding:14px 0 14px 40px;border-top:1px solid var(--line)}
+.ck li:first-child{border-top:0;padding-top:0}
+.ck li::before{content:counter(ck,decimal-leading-zero);position:absolute;left:0;top:14px;
+  font:13px/1.6 var(--mono);color:var(--t3)}
+.ck li:first-child::before{top:0}
+.ck-i{font-size:15px;font-weight:500}
+.ck-m{font-size:13px;color:var(--t2);margin-top:2px;font-variant-numeric:tabular-nums}
+.ck-n{font-size:13px;color:var(--t3);margin-top:4px}
+.bf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px}
+.bf h3{font-size:15px;font-weight:500;margin-bottom:4px}
+.bf p{font-size:14px;color:var(--t2);white-space:pre-line}
+.plain{padding-left:20px;font-size:14px;color:var(--t2)}
+.plain li+li{margin-top:8px}
+.plain li::marker{color:var(--t3);font-family:var(--mono);font-size:13px}
+.warnlist{list-style:none;font-size:14px;color:var(--t2)}
+.warnlist li{display:grid;grid-template-columns:16px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.warnlist li:first-child{border-top:0;padding-top:0}
+.warnlist .ic{color:var(--t3);margin-top:4px}
+.ic.warn{color:var(--t3)}
+footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--t3);line-height:1.8}
+
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+@media (max-width:880px){
+  .cover{grid-template-columns:minmax(0,1fr);gap:32px;padding:40px 0 32px}
+  .day-b{grid-template-columns:minmax(0,1fr);gap:8px}
+  .day-notes{border-top:1px solid var(--line);padding-top:16px}
+  .bf-grid{grid-template-columns:minmax(0,1fr)}
+  .facts{grid-template-columns:auto minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .folio{padding:0 16px 48px}
+  .bar-in{padding:0 16px;gap:16px}
+  .cover h1{font-size:34px}
+  .day,.sec{padding:20px;border-radius:14px;margin-top:16px}
+  .day-h h2{font-size:20px}
+  .r{grid-template-columns:48px 20px minmax(0,1fr);column-gap:8px}
+  .tm{font-size:12px}
+  .route-card{padding:16px 12px 12px}
+  .route .st a{grid-template-columns:20px 60px minmax(0,1fr)}
+  .budget .bn{display:none}
+}
+
+@media print{
+  @page{margin:14mm}
+  body{background:#fff;font-size:11pt}
+  .bar,.no-export,.maps{display:none!important}
+  .folio{max-width:none;padding:0}
+  .cover{padding:0 0 24px;grid-template-columns:1fr 1fr}
+  .cover-txt{animation:none}
+  .day,.sec,.route-card{border:1px solid #ccd;box-shadow:none;break-inside:auto;padding:20px;margin-top:16px}
+  .day{break-before:page}
+  .r,.leg,.hotel li,.ck li,.dp{break-inside:avoid}
+  .day-b{grid-template-columns:1fr 200px;gap:24px}
+  a{color:var(--t1);text-decoration:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+/* simple pass (2026-12-07): black and grey only, no cards, fewer ornaments */
+:root{--page:#ffffff;--raised:#f1f3f6}
+body{background:#fff}
+.bar{background:rgba(255,255,255,.96)}
+.cover h1{font-family:var(--sans);font-weight:500;letter-spacing:0}
+.poem{font-family:var(--sans);font-size:13px}
+.route-card{border:0;box-shadow:none;border-radius:0;padding:0;border-left:1px solid var(--line);padding-left:32px}
+.route li::before{width:2px;left:16px}
+.route .port::before{background:var(--line2);width:1px;left:16.5px}
+.route .sd{background:var(--t1);width:9px;height:9px;margin-top:-4.5px;left:12.5px}
+.route .pm{border-width:1.5px;width:13px;height:13px;margin-top:-6.5px;left:10.5px}
+.route .grp,.route .sn,.day-k .city{color:var(--t2)}
+.cdot{display:none}
+.day-k .cdot{display:none}
+.day,.sec{background:none;border:0;border-top:1px solid var(--line2);border-radius:0;padding:40px 0 8px;margin-top:0}
+.day-h{border-bottom:0;padding-bottom:0}
+.rail::before{width:2px;left:9px}
+.k-anchor .mk{background:var(--t1)}
+.k-meal .mk{border-width:2px;border-color:var(--t1);width:11px;height:11px;left:4.5px}
+.k-free .mk{border-color:var(--t3)}
+.k-flight .rail::before{width:1px;left:9.5px;background:var(--line2)}
+.tag,.tag.t-pinned{background:none;box-shadow:none;padding:0;color:var(--t3);margin-left:8px}
+.sun .ic,.nb h3 .ic,.sec h2 .ic,.dp-h .ic,.warnlist .ic,.maps summary>.ic:first-child,.stay-dates .ic{display:none}
+.warnlist li{grid-template-columns:1fr}
+.dp{background:none;border-radius:0;border-left:2px solid var(--line2);padding:2px 0 2px 16px}
+.dp-w,.dp dl{margin-left:0}
+.hotel li{border-color:var(--line)}
+@media (max-width:560px){
+  .day,.sec{padding:28px 0 4px;margin-top:0;border-radius:0}
+  .route-card{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:20px}
+}
+@media (max-width:880px){.route-card{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:24px}}
+
+/* compact pass (2026-12-07): one line per row, the rest behind 詳しく */
+.r .w{padding-bottom:22px}
+.k-hop .w{padding-bottom:18px}
+.what{font-size:15px}
+.k-hop .what{font-size:13px;color:var(--t3)}
+.k-step .what{font-size:14px;color:var(--t2)}
+.more{margin-top:2px}
+.more>summary{display:inline-flex;align-items:center;gap:2px;font-size:12px;color:var(--t3);cursor:pointer;list-style:none;
+  min-height:24px;border-radius:6px}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary:hover{color:var(--t1)}
+.more>summary .ic{width:14px;height:14px}
+.more-b{padding:4px 0 6px;font-size:13px;color:var(--t2)}
+.more-b p+p,.more-b p+dl,.more-b dl+p{margin-top:4px}
+.more-b .full{color:var(--t1);font-size:14px}
+.more-b .meta,.more-b .note{margin-top:4px}
+.dp{border-left:0;padding:0;margin-bottom:20px}
+.dp-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:14px;font-weight:400;color:var(--t2)}
+.dp-h .mono{color:var(--t1)}
+.dp-h .dp-w{margin:0;font-size:14px;color:var(--t1)}
+.dp dl{margin:4px 0 0}
+.day-notes .nb{padding:0;border-top:1px solid var(--line)}
+.day-notes .nb:first-child{border-top:0}
+.nb>summary,.nb-s{display:flex;align-items:center;gap:8px;min-height:40px;font-size:13px;color:var(--t2);cursor:pointer;list-style:none}
+.nb-s{cursor:default}
+.nb>summary::-webkit-details-marker{display:none}
+.nb>summary .chev{margin-left:auto}
+.nb>summary .lead+.chev{margin-left:8px}
+.nb .lead{margin-left:auto;color:var(--t1)}
+.nb>p{font-size:14px;color:var(--t2);margin:0 0 12px}
+.lg-top{gap:4px 14px}
+.lg-c{font-size:14px;color:var(--t1)}
+.lg-p{font-size:14px;color:var(--t2);font-variant-numeric:tabular-nums}
+.leg{padding:14px 0}
+.hotel ul{display:block;margin-top:8px}
+.hotel li{border:0;border-radius:0;padding:6px 0}
+.ho-n{font-size:15px;font-weight:400}
+.ho-n .ho-b{margin-left:12px;font-size:13px;color:var(--t3)}
+.ck li{padding:10px 0 10px 40px}
+.ck li::before{top:10px}
+.ck-i{font-size:15px;font-weight:400}
+.ck-m{color:var(--t3)}
+.bf-list .bf{border-top:1px solid var(--line)}
+.bf-list .bf:first-child{border-top:0}
+.bf>summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:15px;cursor:pointer;list-style:none}
+.bf>summary::-webkit-details-marker{display:none}
+.bf>p{font-size:14px;color:var(--t2);white-space:pre-line;margin:0 0 14px}
+.budget th .more{font-weight:400}
+.rd>summary{list-style:none;cursor:pointer;border-radius:6px}
+.rd>summary::-webkit-details-marker{display:none}
+.rd>summary .chev{width:14px;height:14px;margin-left:4px;color:var(--t3);vertical-align:-2px}
+.rd>summary:hover{color:var(--accent)}
+.rd>summary:hover .chev{color:var(--accent)}
+details[open]>summary .chev{transform:rotate(180deg)}
+
+
+.seg{border-top:1px solid var(--line2);padding:40px 0 8px}
+.seg-h{margin-bottom:20px}
+.seg-h h2{font-size:24px;font-weight:500;line-height:1.45;margin-top:8px;font-feature-settings:"palt"}
+.sub-h{font-size:13px;font-weight:500;color:var(--t2);margin:24px 0 12px}
+.sub-h:first-child{margin-top:0}
+.pass{border:1px solid var(--line2);border-radius:14px;overflow:hidden}
+.pass-top{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;padding:14px 20px;
+  border-bottom:1px solid var(--line);font-size:13px;color:var(--t2)}
+.pass-top .carrier{font-size:15px;font-weight:500;color:var(--t1)}
+.pass-top .tag{margin-left:0}
+.pass-top .when{margin-left:auto;font-variant-numeric:tabular-nums}
+.pass-mid{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;padding:20px}
+.ap-end .code{display:block;font:500 32px/1.1 var(--mono);color:var(--t1)}
+.ap-end .at{display:block;font:15px/1.4 var(--mono);color:var(--t1);margin-top:4px;white-space:nowrap}
+.ap-end .nm{display:block;font-size:12px;color:var(--t3)}
+.ap-end.to{text-align:right}
+.fly{position:relative;height:20px;color:var(--t3)}
+.fly::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid var(--line2)}
+.fly .ic{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;background:var(--card);
+  box-shadow:0 0 0 6px var(--card);transform:rotate(45deg)}
+.pass-kv{padding:0 20px 20px}
+.pass-kv .kv{grid-template-columns:5.5em 1fr;font-size:14px;gap:6px 16px;margin-top:0}
+.pass-ft{padding:12px 20px;border-top:1px solid var(--line);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px}
+.backups{margin-top:16px}
+.backups ul{list-style:none;border-left:2px solid var(--line2);padding:2px 0 2px 14px;font-size:14px;color:var(--t2)}
+.backups li+li{margin-top:6px}
+.stay-dates{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:14px;color:var(--t1);
+  font-variant-numeric:tabular-nums;margin-top:4px}
+.stay-dates .ic{color:var(--t3)}
+.stay-why{font-size:14px;color:var(--t2);margin-top:12px}
+.opts{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.opts li{border:1px solid var(--line);border-radius:12px;padding:16px}
+.opts li.first{border-color:var(--line2)}
+.opt-k{font-size:12px;color:var(--t3)}
+.opt-n{font-size:15px;font-weight:500;margin-top:2px}
+.opt-b{font-size:13px;color:var(--t2);margin-top:4px;font-variant-numeric:tabular-nums}
+.none{font-size:14px;color:var(--t3)}
+.cost{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;font-size:14px}
+.cost dt{color:var(--t3)}
+.cost dd .mono{color:var(--t1)}
+
+/* compact */
+.pass-mid{padding:16px 20px 8px}
+.pass-ft{border-top:0;padding:0 20px 8px;align-items:baseline;font-size:14px}
+.pass-ft .mono{color:var(--t1)}
+.pass-kv{padding:0 20px 12px}
+.pass-kv .kv{margin-top:4px}
+.bk-l{list-style:none;padding-left:0}
+.bk-l li+li{margin-top:4px}
+.opts{gap:8px}
+.opts li{padding:12px 16px}
+.opt-b{color:var(--t3)}
+.sub-h{margin:20px 0 8px}
+@media (max-width:560px){
+  .seg{padding:28px 0 4px}
+  .seg-h h2{font-size:20px}
+  .pass-mid{padding:16px;gap:10px}
+  .ap-end .code{font-size:26px}
+  .pass-top,.pass-kv,.pass-ft{padding-left:16px;padding-right:16px}
+  .pass-kv .kv{grid-template-columns:4.5em 1fr}
+}
+@media print{.seg{break-inside:auto}.pass,.opts li{break-inside:avoid}}
+.seg .pass+.tl,.seg .pass+details.more+.tl{margin-top:20px}
+.seg .pass+details.more{margin-bottom:4px}
+</style>
+</head>
+<body>
+<nav class="bar no-export" aria-label="区間へ移動"><div class="bar-in"><a class="home" href="#top">飛行機と宿</a><a class="ap" href="#s1" data-spy="s1"><span class="mono">NRT→HKG</span></a><a class="ap" href="#h1" data-spy="h1" style="--c:#b8bec8;--ci:#4b5565"><span class="cdot" style="margin-right:6px"></span>香港の宿</a><a class="ap" href="#s2" data-spy="s2"><span class="mono">HKG→HAN</span></a><a class="ap" href="#h2" data-spy="h2" style="--c:#b8bec8;--ci:#4b5565"><span class="cdot" style="margin-right:6px"></span>ハノイの宿</a><a class="ap" href="#s3" data-spy="s3"><span class="mono">HAN→PVG</span></a><a class="ap" href="#h3" data-spy="h3" style="--c:#b8bec8;--ci:#4b5565"><span class="cdot" style="margin-right:6px"></span>上海の宿</a><a class="ap" href="#s4" data-spy="s4"><span class="mono">PVG→NRT</span></a><button class="xbtn xpage" type="button" data-x-page>全体を1枚の画像に</button><a href="./" style="margin-left:auto;padding:0 8px;font-size:13px;white-space:nowrap;color:var(--t1)">← 旅程</a></div></nav>
+<div class="folio">
+<header class="cover" id="top">
+  <div class="cover-txt">
+    <p class="kick">卒業旅行 2027</p>
+    <h1>飛行機と宿</h1>
+    <p class="lede">飛行機 1/4 取得済み · 宿は未予約</p>
+    <p class="sub-h" style="margin-top:28px">1人あたり</p>
+    <dl class="cost"><dt>航空券 4区間</dt><dd><span class="mono">94,349円</span></dd><dt>宿 10泊</dt><dd><span class="mono">46,082円</span></dd><dt>空港の行き来</dt><dd><span class="mono">9,155円</span></dd></dl>
+  </div>
+  <nav class="route-card" aria-label="飛行機と宿の順番">
+    <ol class="route"><li class="port"><span class="pm"></span><a class="pc mono" href="#s1" style="text-decoration:none;color:inherit">NRT → HKG</a><span class="pi"><span class="mono">2/18 20:55</span> HK Express</span><span class="pn">成田 → 香港</span></li><li class="grp" style="--c:#b8bec8;--ci:#4b5565"><span>香港 3泊</span></li><li class="st" style="--c:#b8bec8;--ci:#4b5565"><a href="#h1"><span class="sd"></span><span class="sn mono">宿</span><span class="sdt mono">2/18–21</span><span class="sl">Dash Living on Prat（ほか1軒）</span></a></li><li class="port"><span class="pm"></span><a class="pc mono" href="#s2" style="text-decoration:none;color:inherit">HKG → HAN</a><span class="pi"><span class="mono">2/21 12:55</span> サン・フーコック航空</span><span class="pn">香港 → ハノイ</span></li><li class="grp" style="--c:#b8bec8;--ci:#4b5565"><span>ハノイ 4泊</span></li><li class="st" style="--c:#b8bec8;--ci:#4b5565"><a href="#h2"><span class="sd"></span><span class="sn mono">宿</span><span class="sdt mono">2/21–25</span><span class="sl">Airbnb 旧市街のアパート（ほか2軒）</span></a></li><li class="port"><span class="pm"></span><a class="pc mono" href="#s3" style="text-decoration:none;color:inherit">HAN → PVG</a><span class="pi"><span class="mono">2/25 13:15</span> 吉祥航空</span><span class="pn">ハノイ → 上海浦東</span></li><li class="grp" style="--c:#b8bec8;--ci:#4b5565"><span>上海 3泊</span></li><li class="st" style="--c:#b8bec8;--ci:#4b5565"><a href="#h3"><span class="sd"></span><span class="sn mono">宿</span><span class="sdt mono">2/25–28</span><span class="sl">Dayin International Youth Hostel（ほか1軒）</span></a></li><li class="port"><span class="pm"></span><a class="pc mono" href="#s4" style="text-decoration:none;color:inherit">PVG → NRT</a><span class="pi"><span class="mono">2/28 17:30</span> 春秋航空日本</span><span class="pn">上海浦東 → 成田</span></li></ol>
+  </nav>
+</header>
+<main>
+
+<section class="seg" id="s1" style="--c:#b8bec8;--ci:#4b5565">
+  <header class="seg-h">
+    <h2>2月18日（木）</h2>
+  </header>
+  <ol class="tl"><li class="r k-free" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">17:55</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">成田空港に到着（出発の3時間前）<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="note">ターミナルは予約確認メールで確認。HK Express のカウンターは出発60分前（19:55）に締切</p></div></details></div></li><li class="r k-free" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">18:00</span><span class="t2">19:15</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">チェックイン・預け荷物・保安検査・出国審査<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="note">6人そろって手続き。モバイルバッテリーは機内持ち込みのみ</p></div></details></div></li></ol>
+  
+    <article class="pass" id="f1">
+      <div class="pass-top"><span class="carrier">HK Express</span><span class="tag t-pinned">取得済み</span></div>
+      <div class="pass-mid">
+        <div class="ap-end"><span class="code">NRT</span><span class="at">20:55</span><span class="nm">成田</span></div>
+        <div class="fly"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" /></svg></div>
+        <div class="ap-end to"><span class="code">HKG</span><span class="at">翌 01:20</span><span class="nm">香港</span></div>
+      </div>
+      <div class="pass-ft"><span class="mono">約23,060円</span><a href="https://www.hkexpress.com/ja-jp/" target="_blank" rel="noopener">予約ページ</a></div>
+      <div class="pass-kv"><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><dl class="kv"><dt>運賃</dt><dd>約23,060円（追跡していた運賃・実際の支払額は未確認）</dd><dt>荷物</dt><dd>機内持ち込みのみの運賃が基本。20kg預けは1区間約6,000円（既存メモ、要確認）</dd><dt>メモ</dt><dd>取得済み。ターミナルとチェックイン締切（出発60分前）は予約確認メールで確認</dd></dl></div></details></div>
+    </article>
+  <ol class="tl"><li class="r k-free k-step" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">01:20</span><span class="t2">02:15</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">香港国際空港 着 → 入国審査・荷物受け取り<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">深夜便なので空いている見込み</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">02:15</span><span class="t2">03:00</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">タクシーでホテルへ 約45分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=22.312599%2C113.917300&amp;destination=22.298655%2C114.174852&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="地図：タクシーでホテルへ 約45分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">タクシー（赤い市区タクシー）香港国際空港→ホテル（尖沙咀） 約40分 約HK$300＋荷物代/台 · 6人は2台に分乗</p><p class="note">深夜は空港快線（エアポートエクスプレス）が終わっている。夜行バス N21 も可（尖沙咀まで、時刻・運賃は要確認）</p></div></details></div></li><li class="r k-free" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">03:00</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">ホテルにチェックイン<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">2/18 泊として予約済み・遅着連絡済み</p></div></details></div></li></ol>
+</section>
+<section class="seg" id="h1" style="--c:#b8bec8;--ci:#4b5565">
+  <header class="seg-h">
+    <h2>香港 3泊<span class="area" style="font-size:15px;color:var(--t3);margin-left:12px">尖沙咀</span></h2>
+    <p class="stay-dates"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8" />
+  <path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4" />
+  <path d="M12 4v6" />
+  <path d="M2 18h20" /></svg><span>2月18日（木）</span><span class="sep" style="margin:0">→</span><span>2月21日（日）</span></p>
+  </header>
+  <ul class="opts"><li class="first"><p class="opt-k">第1候補</p><p class="opt-n"><a href="https://www.booking.com/searchresults.ja.html?ss=Dash+Living+on+Prat%2C+Tsim+Sha+Tsui%2C+Hong+Kong&amp;checkin=2027-02-18&amp;checkout=2027-02-21&amp;group_adults=6&amp;no_rooms=3" target="_blank" rel="noopener">Dash Living on Prat（2人1室×3室）</a></p><p class="opt-b">1室1泊 約16,900円</p><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>1室1泊 約16,900円（$105・2026-12-05 Google Hotels）</p><dl class="kv"><dt>チェックアウト</dt><dd>未確認 — 予約ページで確認</dd><dt>荷物預かり</dt><dd>未確認 — 予約時にフロントへ確認</dd></dl></div></details></li><li class=""><p class="opt-n"><a href="https://www.booking.com/searchresults.ja.html?ss=Tsim+Sha+Tsui%2C+Hong+Kong&amp;checkin=2027-02-18&amp;checkout=2027-02-21&amp;group_adults=6&amp;no_rooms=3" target="_blank" rel="noopener">楽仕酒店（節約案）</a></p><p class="opt-b">1室1泊 12,469円</p><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>1室1泊 12,469円（2026-12-05 Google Hotels・評価未確認）</p><dl class="kv"><dt>チェックアウト</dt><dd>未確認 — 予約ページで確認</dd><dt>荷物預かり</dt><dd>未確認</dd></dl></div></details></li></ul>
+  <details class="more"><summary>選んだ理由<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>スターフェリーとMTRに歩いて行け、空港行きのタクシーも拾いやすい。夜も人通りが多い。到着が2/19 1:20なので2/18から予約（遅着の連絡を入れる）</p></div></details>
+</section>
+<section class="seg" id="s2" style="--c:#b8bec8;--ci:#4b5565">
+  <header class="seg-h">
+    <h2>2月21日（日）</h2>
+  </header>
+  <ol class="tl"><li class="r k-free" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">09:15</span><span class="t2">09:30</span></div><div class="rail"><span class="mk"></span></div><div class="w"><p class="what">ホテルをチェックアウト</p></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">09:30</span><span class="t2">10:05</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">タクシーで香港国際空港へ 約35分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=22.298655%2C114.174852&amp;destination=22.312599%2C113.917300&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="地図：タクシーで香港国際空港へ 約35分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">タクシー ホテル（尖沙咀）→香港国際空港 第1ターミナル 約35分 約HK$300＋荷物代（3人で1台）</p><p class="note">空港快線（九龍駅から約22分）でも可。出発の約2時間50分前に空港</p></div></details></div></li><li class="r k-free" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">10:05</span><span class="t2">12:15</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">チェックイン・出国<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">預け23kg込み</p><p class="note">カウンター締切は予約確認で確認（60分前を想定）</p></div></details></div></li></ol>
+  
+    <article class="pass" id="f2">
+      <div class="pass-top"><span class="carrier">サン・フーコック航空</span><span class="tag">未予約</span></div>
+      <div class="pass-mid">
+        <div class="ap-end"><span class="code">HKG</span><span class="at">12:55</span><span class="nm">香港</span></div>
+        <div class="fly"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" /></svg></div>
+        <div class="ap-end to"><span class="code">HAN</span><span class="at">14:00</span><span class="nm">ハノイ</span></div>
+      </div>
+      <div class="pass-ft"><span class="mono">13,980円</span><a href="https://jp.trip.com/flights/showfarefirst?dcity=hkg&amp;acity=han&amp;ddate=2027-02-21&amp;triptype=ow&amp;class=y&amp;quantity=3&amp;nonstoponly=on&amp;locale=ja-JP&amp;curr=JPY" target="_blank" rel="noopener">予約ページ</a></div>
+      <div class="pass-kv"><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><dl class="kv"><dt>運賃</dt><dd>13,980円（1人片道・機内1個＋預け23kg込み・Trip.com 2026-12-07）</dd><dt>荷物</dt><dd>機内持ち込み1個＋預け23kg×1個込み。キャンセル料7,200円〜・変更手数料5,200円（Trip.com の運賃規則）</dd><dt>払い戻し</dt><dd>できない運賃（変更・取消は手数料）</dd><dt>メモ</dt><dd>2026-12-07 に乗り換えを決定。HK Express 7:35発に20kgを付けた 14,860円（払い戻し不可）より安く、朝5時に宿を出なくてよい。香港は第1ターミナル。2025年就航の新しい会社なので、運航情報は前日夜に確認。Google Flights では価格表示なし（2つ目の価格源は航空会社の公式サイトで予約時に確認 <svg class="ic warn" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg>）</dd></dl></div></details></div>
+    </article><details class="more"><summary>代わりの便（2）<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><ul class="bk-l"><li>HK Express 7:35発→8:50着（荷物なし 12,290円／預け20kg 14,860円、Trip.com・Google Flights 11,745円、2026-12-07）</li><li>ベトナム航空 14:30発→15:45着 28,110円（預け23kg込み）</li></ul></div></details>
+  <ol class="tl"><li class="r k-free" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">14:00</span><span class="t2">15:00</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">入国・荷物・両替少し・SIM/eSIM確認<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">日本旅券は45日以内ビザ不要</p><p class="note">空港の両替は少額だけ。Grab アプリで車を呼ぶ</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">15:00</span><span class="t2">15:50</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">Grabで旧市街の宿へ 約50分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=21.218892%2C105.804460&amp;destination=21.032744%2C105.853741&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="地図：Grabで旧市街の宿へ 約50分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">Grab（車） ノイバイ国際空港→旧市街の宿 約45〜60分 約30万〜40万ドン/台（目安・要確認）</p></div></details></div></li><li class="r k-free" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">15:50</span><span class="t2">16:30</span></div><div class="rail"><span class="mk"></span></div><div class="w"><p class="what">宿にチェックインして一休み</p></div></li></ol>
+</section>
+<section class="seg" id="h2" style="--c:#b8bec8;--ci:#4b5565">
+  <header class="seg-h">
+    <h2>ハノイ 4泊<span class="area" style="font-size:15px;color:var(--t3);margin-left:12px">旧市街（ホアンキエム区）</span></h2>
+    <p class="stay-dates"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8" />
+  <path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4" />
+  <path d="M12 4v6" />
+  <path d="M2 18h20" /></svg><span>2月21日（日）</span><span class="sep" style="margin:0">→</span><span>2月25日（木）</span></p>
+  </header>
+  <ul class="opts"><li class="first"><p class="opt-k">第1候補</p><p class="opt-n"><a href="https://www.airbnb.jp/s/Hoan-Kiem--Hanoi--Vietnam/homes?checkin=2027-02-21&amp;checkout=2027-02-25&amp;adults=3" target="_blank" rel="noopener">Airbnb 旧市街のアパート</a></p><p class="opt-b">4泊 22,396円</p><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>4泊 22,396円（2026-12-05 Airbnb）</p><dl class="kv"><dt>チェックアウト</dt><dd>未確認 — ホストに確認</dd><dt>荷物預かり</dt><dd>未確認 — 2/21朝の荷物預けと2/25の預かりをホストに確認</dd></dl></div></details></li><li class=""><p class="opt-n"><a href="https://www.booking.com/searchresults.ja.html?ss=Queen+Cafe+Hotel%2C+Hanoi&amp;checkin=2027-02-21&amp;checkout=2027-02-25&amp;group_adults=3&amp;no_rooms=1" target="_blank" rel="noopener">Queen Cafe Hotel</a></p><p class="opt-b">1泊 3,689円</p><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>1泊 3,689円（2026-12-05 Google Hotels）</p><dl class="kv"><dt>チェックアウト</dt><dd>未確認</dd><dt>荷物預かり</dt><dd>未確認</dd></dl></div></details></li><li class=""><p class="opt-n"><a href="https://www.booking.com/searchresults.ja.html?ss=Hanoi+Vacanza+Premier&amp;checkin=2027-02-21&amp;checkout=2027-02-25&amp;group_adults=3&amp;no_rooms=1" target="_blank" rel="noopener">Hanoi Vacanza Premier</a></p><p class="opt-b">1泊 9,549円</p><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>1泊 9,549円（2026-12-05 Google Hotels）</p><dl class="kv"><dt>チェックアウト</dt><dd>未確認</dd><dt>荷物預かり</dt><dd>未確認</dd></dl></div></details></li></ul>
+  <details class="more"><summary>選んだ理由<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>ホアンキエム湖・水上人形劇・ビア通りに歩いて行け。2/22・2/24 の市内観光も旧市街から歩きか Grab で回れる。夜はにぎやかでうるさい部屋もある</p></div></details>
+</section>
+<section class="seg" id="s3" style="--c:#b8bec8;--ci:#4b5565">
+  <header class="seg-h">
+    <h2>2月25日（木）</h2>
+  </header>
+  <ol class="tl"><li class="r k-free" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">08:40</span><span class="t2">09:00</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">宿をチェックアウト<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="note">Airbnb のチェックアウト時刻は予約時に確認。お土産（コーヒー豆など）は 2/23 か 2/24 の夜に買っておく</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">09:00</span><span class="t2">10:00</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">Grabでノイバイ国際空港へ 約60分<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">Grab（車） 旧市街の宿→ノイバイ国際空港 約45〜60分 約30万〜40万ドン/台</p><p class="note">出発の約3時間15分前に空港。Grab アプリで呼ぶ</p></div></details></div></li><li class="r k-free" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">10:00</span><span class="t2">12:45</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">チェックイン・出国<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">預け23kg込み</p><p class="note">吉祥航空のカウンター締切は予約確認で確認（60分前を想定）。中国の入国カードはオンラインで提出済みにしておく</p></div></details></div></li></ol>
+  
+    <article class="pass" id="f3">
+      <div class="pass-top"><span class="carrier">吉祥航空</span><span class="tag">未予約</span></div>
+      <div class="pass-mid">
+        <div class="ap-end"><span class="code">HAN</span><span class="at">13:15</span><span class="nm">ハノイ</span></div>
+        <div class="fly"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" /></svg></div>
+        <div class="ap-end to"><span class="code">PVG</span><span class="at">17:15</span><span class="nm">上海浦東</span></div>
+      </div>
+      <div class="pass-ft"><span class="mono">24,100円</span><a href="https://jp.trip.com/flights/showfarefirst?dcity=han&amp;acity=sha&amp;ddate=2027-02-25&amp;triptype=ow&amp;class=y&amp;quantity=3&amp;nonstoponly=on&amp;locale=ja-JP&amp;curr=JPY" target="_blank" rel="noopener">予約ページ</a></div>
+      <div class="pass-kv"><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><dl class="kv"><dt>運賃</dt><dd>24,100円（1人片道・預け23kg込み・Trip.com 2026-12-07）</dd><dt>荷物</dt><dd>預け23kg込み（Trip.com の表示）。機内持ち込みの条件は予約画面で確認</dd><dt>払い戻し</dt><dd>できない運賃（変更・取消は手数料）</dd><dt>メモ</dt><dd>2026-12-07 に乗り換えを決定。VietJet 21:25発（上海着1:15）に20kgを付けた 22,050円との差は約2,000円で、上海に8時間早く着く。浦東は第2ターミナル。Google Flights では価格表示なし（2つ目の価格源は航空会社の公式サイトで予約時に確認 <svg class="ic warn" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg>）</dd></dl></div></details></div>
+    </article><details class="more"><summary>代わりの便（2）<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><ul class="bk-l"><li>中国国際航空 12:25発→16:30着 25,000円（直行・預け23kg込み）</li><li>VietJet 21:25発→翌1:15着（荷物なし 19,170円／20kg 22,050円、Trip.com 2026-12-07）</li></ul></div></details>
+  <ol class="tl"><li class="r k-free" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">17:15</span><span class="t2">18:15</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">上海浦東国際空港 着 → 入国審査・荷物<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">日本旅券は30日以内ビザ不要・2028-12-31まで</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">18:15</span><span class="t2">19:15</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">タクシーで宿へ 約60分 <a class="pin" href="https://uri.amap.com/navigation?from=121.804113,31.142736,%E6%B5%A6%E6%9D%B1%E7%A9%BA%E6%B8%AF&amp;to=121.470988,31.233889,%E5%AE%BF%EF%BC%88%E4%BA%BA%E6%B0%91%E5%BA%83%E5%A0%B4%EF%BC%89&amp;mode=car&amp;src=trip-planner" target="_blank" rel="noopener" aria-label="地図：タクシーで宿へ 約60分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">タクシー（正規乗り場） 浦東空港→宿（人民広場） 約60分（夕方の渋滞） 約150〜180元（目安）</p><p class="note">白タクの客引きは無視。DiDi（滴滴）でも可。地下鉄2号線なら約70分・7元</p></div></details></div></li><li class="r k-free" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">19:15</span><span class="t2">19:30</span></div><div class="rail"><span class="mk"></span></div><div class="w"><p class="what">宿にチェックイン</p></div></li></ol>
+</section>
+<section class="seg" id="h3" style="--c:#b8bec8;--ci:#4b5565">
+  <header class="seg-h">
+    <h2>上海 3泊<span class="area" style="font-size:15px;color:var(--t3);margin-left:12px">人民広場・南京東路</span></h2>
+    <p class="stay-dates"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8" />
+  <path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4" />
+  <path d="M12 4v6" />
+  <path d="M2 18h20" /></svg><span>2月25日（木）</span><span class="sep" style="margin:0">→</span><span>2月28日（日）</span></p>
+  </header>
+  <ul class="opts"><li class="first"><p class="opt-k">第1候補</p><p class="opt-n"><a href="https://www.booking.com/searchresults.ja.html?ss=Dayin+International+Youth+Hostel%2C+Shanghai&amp;checkin=2027-02-25&amp;checkout=2027-02-28&amp;group_adults=3&amp;no_rooms=1" target="_blank" rel="noopener">Dayin International Youth Hostel（3人1室）</a></p><p class="opt-b">1泊 13,267円</p><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>1泊 13,267円（2026-12-05 Google Hotels）</p><dl class="kv"><dt>チェックアウト</dt><dd>未確認 — 予約ページで確認</dd><dt>荷物預かり</dt><dd>未確認 — 外国人の宿泊可否と24時間フロントも確認</dd></dl></div></details></li><li class=""><p class="opt-n"><a href="https://www.booking.com/searchresults.ja.html?ss=Holiday+Inn+Express+Shanghai+Xintai&amp;checkin=2027-02-25&amp;checkout=2027-02-28&amp;group_adults=3&amp;no_rooms=1" target="_blank" rel="noopener">Holiday Inn Express Xintai（3人1室）</a></p><p class="opt-b">1泊 15,929円</p><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>1泊 15,929円（2026-12-05 Google Hotels）</p><dl class="kv"><dt>チェックアウト</dt><dd>未確認</dd><dt>荷物預かり</dt><dd>未確認</dd></dl></div></details></li></ul>
+  <details class="more"><summary>選んだ理由<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>地下鉄1・2・8号線が使え、外灘・南京東路に歩いて行け、帰りのリニア（2号線で龍陽路）も乗換なし。到着は2/25 19時ごろ。中国では Airbnb は使えない（検索結果ゼロ）</p></div></details>
+</section>
+<section class="seg" id="s4" style="--c:#b8bec8;--ci:#4b5565">
+  <header class="seg-h">
+    <h2>2月28日（日）</h2>
+  </header>
+  <ol class="tl"><li class="r k-meal" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">11:45</span><span class="t2">12:45</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">チェックアウト・昼食（宿の近く）<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="note">チェックアウト時刻と荷物預かりは予約時に確認</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">13:00</span><span class="t2">13:35</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">地下鉄で龍陽路駅へ 約35分 <a class="pin" href="https://uri.amap.com/navigation?from=121.470988,31.233889,%E5%AE%BF%EF%BC%88%E4%BA%BA%E6%B0%91%E5%BA%83%E5%A0%B4%EF%BC%89&amp;to=121.553627,31.205672,%E9%BE%8D%E9%99%BD%E8%B7%AF%E9%A7%85&amp;mode=bus&amp;src=trip-planner" target="_blank" rel="noopener" aria-label="地図：地下鉄で龍陽路駅へ 約35分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">地下鉄 2号線（浦東国際機場方面）人民広場→龍陽路 約25分 4元前後</p></div></details></div></li></ol>
+  
+    <article class="pass" id="f4">
+      <div class="pass-top"><span class="carrier">春秋航空日本</span><span class="tag">未予約</span></div>
+      <div class="pass-mid">
+        <div class="ap-end"><span class="code">PVG</span><span class="at">17:30</span><span class="nm">上海浦東</span></div>
+        <div class="fly"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" /></svg></div>
+        <div class="ap-end to"><span class="code">NRT</span><span class="at">21:30</span><span class="nm">成田</span></div>
+      </div>
+      <div class="pass-ft"><span class="mono">33,209円（1人片道・Google Flights）</span><a href="https://www.google.com/travel/flights?q=One%20way%20flights%20from%20PVG%20to%20NRT%20on%202027-02-28%20for%203%20adults" target="_blank" rel="noopener">予約ページ</a></div>
+      <div class="pass-kv"><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><dl class="kv"><dt>運賃</dt><dd>33,209円（1人片道・Google Flights（skill の flight_scan.py, 2026-12-07））</dd><dt>荷物</dt><dd>公式サイト（2026-12-07・税込）：ラッキースプリング 33,220円（機内7kgのみ）／スプリング 38,220円（預け20kg込み）。お土産で荷物が増えるならスプリングが楽</dd><dt>払い戻し</dt><dd>できない運賃（変更・取消は手数料）</dd><dt>メモ</dt><dd>2026-12-05 の 30,817円 → 12-07 33,209円（約2,400円上昇）。成田21:30着で終電に間に合う便（2026-12-05 に決定済み）。羽田行きの LCC は春秋航空 21:10発→羽田1:05着 28,988円しかなく終電に間に合わないので外した。JAL 羽田行き 18:30発→22:20着は 52,742円。2つ目の価格源：春秋航空公式 33,220円・Trip.com 33,400円（2026-12-07・3つとも差は1%以内）</dd></dl></div></details></div>
+    </article><details class="more"><summary>代わりの便（2）<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><ul class="bk-l"><li>春秋航空 15:00発→成田18:40着 36,223円</li><li>春秋航空日本 8:55発 30,821円（上海最終日がなくなる・2026-12-07）</li></ul></div></details>
+  
+</section>
+<footer>
+  為替 1香港ドル=20.56円・1元=24.14円・1ドル=161.05円（frankfurter.dev, ECB 2026-12-04）／1万ドン=61.7円（open.er-api.com 2026-12-07 — VND は frankfurter に無い）<br>
+  2026-12-07 作成
+</footer>
+</main>
+</div>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var links = [].slice.call(document.querySelectorAll('.bar [data-spy]'));
+  var bar = document.querySelector('.bar-in');
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (!e.isIntersecting) return;
+        links.forEach(function(l){ l.classList.toggle('active', l.getAttribute('data-spy') === e.target.id); });
+        var act = document.querySelector('.bar .active');
+        if (act && bar) bar.scrollTo({left: act.offsetLeft - bar.clientWidth / 2 + act.offsetWidth / 2,
+                                      behavior: reduce ? 'auto' : 'smooth'});
+      });
+    }, {rootMargin: '-30% 0px -60% 0px'});
+    links.forEach(function(l){ var t = document.getElementById(l.getAttribute('data-spy')); if (t) spy.observe(t); });
+  }
+  document.querySelectorAll('details.maps').forEach(function(d){
+    d.addEventListener('toggle', function(){
+      if (!d.open) return;
+      var box = d.querySelector('.map-embed');
+      if (!box || box.dataset.done) return;
+      box.dataset.done = '1';
+      var f = document.createElement('iframe');
+      f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade'; f.title = 'ルート地図';
+      f.src = box.dataset.src;
+      f.addEventListener('load', function(){ var ph = box.querySelector('.map-ph'); if (ph) ph.remove(); });
+      box.appendChild(f);
+    });
+  });
+})();
+</script>
+<script>
+
+(function () {
+  var BG = "#f5f7fa", THEME = "飛行機と宿", PAGE_ROOT = ".folio";
+  var XCSS = ".cover-txt{animation:none!important;opacity:1!important;transform:none!important}.bar{display:none!important}" +
+    '.no-export{display:none!important}' +
+    // the capture root's own margin would push the picture down inside the
+    // foreignObject and crop the same amount off the bottom (scrollHeight
+    // does not include it) — the wrap already sits flush, so drop it
+    '.__xbody>*{margin:0!important}' +
+    '*{animation:none!important;transition:none!important}';
+  function styleText() {
+    var t = '';
+    Array.prototype.forEach.call(document.querySelectorAll('style'),
+      function (s) { t += s.textContent + '\n'; });
+    // The CSS is spliced into an XML document, so a bare '<' or '&' anywhere
+    // in it — a comparison in a comment is enough — makes the whole SVG
+    // unparseable and the export dies as "渲染引擎不支持". Escape both.
+    return pxify(t + XCSS + bodyWrapCss())
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  }
+  // Inside a foreignObject, vh/svh resolve against the SVG box — which for a
+  // whole-page capture is the WHOLE PAGE. A 100svh cover then eats the entire
+  // image and everything after it falls off the canvas (the export looked
+  // like "only the cover came out"). Freeze viewport units to the reader's
+  // real viewport instead. Skipped inside url(...) because the base64 of an
+  // embedded image can contain digit+"vh" by pure chance and would corrupt.
+  function pxify(css) {
+    var VH = innerHeight, VW = innerWidth;
+    var RE = /(-?\d*\.?\d+)(dvh|svh|lvh|vh|dvw|svw|lvw|vw|vmin|vmax)(?![\w-])/g;
+    // url() may be upper-case or carry a quoted payload with a literal ")"
+    var URL_RE = /(url\((?:"[^"]*"|'[^']*'|[^)]*)\))/gi;
+    return css.split(URL_RE).map(function (part, i) {
+      if (i % 2) return part;                       // odd slots are url(...)
+      return part.replace(RE, function (m, n, unit, off, str) {
+        // no left boundary in RE (lookbehind would be a SyntaxError on
+        // older Safari) — reject by hand when the match is the tail of an
+        // identifier such as --pad-2vw or .h100vh
+        if (off > 0 && /[\w-]/.test(str.charAt(off - 1))) return m;
+        var base = unit === 'vmin' ? Math.min(VW, VH)
+                 : unit === 'vmax' ? Math.max(VW, VH)
+                 : unit.charAt(unit.length - 1) === 'h' ? VH : VW;
+        return (parseFloat(n) * base / 100).toFixed(2) + 'px';
+      });
+    }).join('');
+  }
+  // The body's own rules never match inside the capture (there is no body
+  // element in it), so the wrap has to restate what descendants inherit.
+  // font-size is exact as computed px. line-height is NOT: computed style
+  // hands back the used px value even when the author wrote a unitless
+  // ratio, and a baked "25.2px" then applies to every smaller-font line in
+  // the clone, growing it past the measured height and cropping the bottom.
+  // So take the authored value from the CSSOM when there is one.
+  function authoredLineHeight() {
+    var v = '';
+    function walk(rules) {
+      Array.prototype.forEach.call(rules, function (r) {
+        if (r.cssRules) {                          // @media / @supports …
+          if (r.media && !matchMedia(r.media.mediaText).matches) return;
+          walk(r.cssRules); return;
+        }
+        if (!r.style || !r.selectorText || !r.style.lineHeight) return;
+        try { if (document.body.matches(r.selectorText)) v = r.style.lineHeight; }
+        catch (e) {}
+      });
+    }
+    try {
+      Array.prototype.forEach.call(document.styleSheets, function (sh) {
+        try { walk(sh.cssRules); } catch (e) {}
+      });
+    } catch (e) {}
+    return v;
+  }
+  function bodyWrapCss() {
+    var c = getComputedStyle(document.body);
+    return '.__xbody{font-family:' + c.fontFamily +
+      ';font-size:' + c.fontSize +
+      ';color:' + c.color +
+      ';line-height:' + (authoredLineHeight() || c.lineHeight) +
+      ';background:' + BG + ';margin:0}';
+  }
+  // Symbols referenced by <use href="#id"> live in the page-top sprite,
+  // which is not part of the clone; copy the ones actually used into the
+  // capture so icons and particles render instead of exporting blank.
+  function spriteFor(clone) {
+    var ids = {}, XL = 'http://www.w3.org/1999/xlink';
+    Array.prototype.forEach.call(clone.querySelectorAll('use'), function (u) {
+      var h = u.getAttribute('href') || u.getAttributeNS(XL, 'href');
+      if (h && h.charAt(0) === '#') ids[h.slice(1)] = 1;
+    });
+    var keys = Object.keys(ids);
+    if (!keys.length) return null;
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('style', 'position:absolute;width:0;height:0;overflow:hidden');
+    var n = 0;
+    keys.forEach(function (k) {
+      var s = document.getElementById(k);
+      if (s) { svg.appendChild(s.cloneNode(true)); n++; }
+    });
+    return n ? svg : null;
+  }
+  function snap(el, label, whole) {
+    var r = el.getBoundingClientRect();
+    var w = Math.ceil(r.width), h = Math.ceil(el.scrollHeight || r.height);
+    // a hidden or collapsed target would give a 0px canvas → null blob →
+    // a misleading "too big" toast; say what actually happened
+    if (!w || !h) { toast('この範囲は今見えていません。表示してからもう一度押してください'); return; }
+    var clone = el.cloneNode(true);
+    Array.prototype.forEach.call(clone.querySelectorAll('.no-export'),
+      function (n) { n.remove(); });
+    var holder = document.createElement('div');
+    holder.className = '__xbody';
+    holder.style.width = w + 'px';
+    var sprite = spriteFor(clone);
+    if (sprite) holder.appendChild(sprite);
+    holder.appendChild(clone);
+    var css = styleText();
+    // size from the clone, not the live element: mount it off-screen with the
+    // capture CSS for one layout pass, read its height, unmount. Same fonts,
+    // same frozen viewport, minus the .no-export rows the live number counts.
+    (function () {
+      var mst = document.createElement('style'); mst.textContent = XCSS;
+      holder.style.cssText = 'position:absolute;left:-100000px;top:0;width:' + w + 'px;visibility:hidden';
+      document.head.appendChild(mst); document.body.appendChild(holder);
+      var mh = Math.ceil(Math.max(holder.scrollHeight, holder.getBoundingClientRect().height));
+      holder.remove(); mst.remove();
+      holder.style.cssText = ''; holder.style.width = w + 'px';
+      if (mh) h = mh;
+    })();
+    var xml = new XMLSerializer().serializeToString(holder);
+    function svgAt(hh) {
+      return '<svg xmlns="http://www.w3.org/2000/svg" width="' + w +
+        '" height="' + hh + '"><foreignObject width="100%" height="100%">' +
+        '<div xmlns="http://www.w3.org/1999/xhtml"><style>' + css +
+        '</style>' + xml + '</div></foreignObject></svg>';
+    }
+    // The SVG image can lay this same markup out TALLER than the live page
+    // (font fallback / line wrapping differ inside an SVG image: measured
+    // +5-7% overall on CJK-prose whole pages, up to +40% inside dense note
+    // sections), and a foreignObject clips silently at the height attribute
+    // — that is how zine/splash whole-page exports lost their decisions /
+    // colophon / end-card tail while every bottom-anchored probe kept
+    // showing plausible prose (2026-09-01). The live h is a floor, not the
+    // truth. So: rasterise once with 35% headroom, find the lowest inked
+    // row on a 64px-wide thumbnail (vs the BG fill; the tolerance eats
+    // antialiasing), then raster the real canvas at that height. Ink clear
+    // of the h floor takes the pre-fix code path — same-run output is
+    // byte-identical to the unfixed engine (rasterisation itself jitters
+    // across runs); ink at or past the floor grows the canvas instead of
+    // vanishing. measure_clone cannot see this: it measures HTML layout,
+    // and the growth only exists inside the SVG.
+    var pad = Math.max(1200, Math.ceil(h * 0.35));
+    function inkBottom(im, hh) {
+      var pw = 64, ph = Math.max(1, Math.round(hh * pw / w));
+      var bc = document.createElement('canvas'); bc.width = bc.height = 1;
+      var bx = bc.getContext('2d'); bx.fillStyle = BG; bx.fillRect(0, 0, 1, 1);
+      var bp = bx.getImageData(0, 0, 1, 1).data;
+      var pc = document.createElement('canvas'); pc.width = pw; pc.height = ph;
+      var px = pc.getContext('2d');
+      px.fillStyle = BG; px.fillRect(0, 0, pw, ph);
+      px.drawImage(im, 0, 0, pw, ph);
+      var d = px.getImageData(0, 0, pw, ph).data;
+      // summed-RGB threshold below eats antialiasing, but ink covering
+      // ≲4% of a ~19px probe cell can read as background — a theme whose
+      // tail ends in a lone tiny or near-invisible mark stays clipped;
+      // keep real tails inked (see the tail bar in references/themes.md)
+      for (var y = ph - 1; y >= 0; y--)
+        for (var x = 0; x < pw; x++) {
+          var i = (y * pw + x) * 4;
+          if (Math.abs(d[i] - bp[0]) + Math.abs(d[i + 1] - bp[1]) +
+              Math.abs(d[i + 2] - bp[2]) > 24)
+            return Math.ceil((y + 1) * (hh / ph));
+        }
+      return 0;
+    }
+    var img = new Image();
+    img.onload = function () {
+      var bottom = 0;
+      // a probe failure must never kill the export — fall back to live h
+      try { bottom = inkBottom(img, h + pad); } catch (e) {}
+      // Grow ONLY when ink actually reaches the h floor (the probe's
+      // ~w/64-px row quantisation only ever rounds the detected bottom
+      // DOWN the page, so growth can also trigger for ink ending within
+      // ~a probe row + 8px of h — extra paper, never a clip): a page
+      // whose ink stops clear of that band fits as-is and takes the
+      // pre-fix code path. When it does grow, +140px keeps a little
+      // paper under the text.
+      var fh = bottom > h - 8 ? Math.min(h + pad, bottom + 140) : h;
+      // Scale: 2x keeps a module crisp; a whole-page capture is thousands
+      // of px tall, so the caps below decide instead. 30000 stays inside
+      // Chrome's 32767-per-side ceiling and keeps a long page readable (a
+      // tighter cap shrinks the width until the body text turns to mush).
+      // Area budget: a module can afford a crisp 2x, but a whole-page
+      // canvas of tens of millions of px makes toBlob hand back null on
+      // real machines (46M px died here). Staying near 32M lands the first
+      // attempt and keeps the long image ~1300px wide — wide enough to
+      // read the body text.
+      var budget = whole ? 3.2e7 : 2.6e8;
+      var scale = Math.min(2, 2600 / w, 30000 / fh,
+        Math.sqrt(budget / (w * fh)));
+      if (scale < 0.2) { toast('この範囲は大きすぎます。小さい範囲で試してください'); return; }
+      // Format: a day module stays lossless PNG (2400×~2500 ≈ 6M px, a few
+      // MB). Anything past 12M px — the whole page, or a long appendix
+      // block (Zine's is 2400×11568 = 25 MB as PNG, unshareable) — goes
+      // JPEG 0.92, same readable width at a tenth of the size. Day blocks
+      // top out around 2400×4100 ≈ 10M px, so the threshold never touches
+      // them.
+      var jpeg = whole || (w * scale * fh * scale > 1.2e7);
+      var img2 = new Image();
+      function draw(sc, retried) {
+        var c = document.createElement('canvas');
+        c.width = Math.round(w * sc); c.height = Math.round(fh * sc);
+        var ctx = c.getContext('2d');
+        ctx.fillStyle = BG; ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img2, 0, 0, c.width, c.height);
+        try {
+          c.toBlob(function (b) {
+            // an over-budget canvas yields a null blob rather than throwing
+            // — halve once and try again before giving up on the user
+            if (!b) {
+              if (!retried) { draw(sc / 2, true); return; }
+              toast('保存できませんでした。大きすぎるので1日ずつ保存してください'); return;
+            }
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(b);
+            a.download = 'GRADUATION TRIP 2027-' + THEME + '-' + label +
+              (jpeg ? '.jpg' : '.png');
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+            toast('保存しました · ' + label);
+          }, jpeg ? 'image/jpeg' : 'image/png', jpeg ? 0.92 : undefined);
+        } catch (e) {
+          if (!retried) { draw(sc / 2, true); return; }
+          toast('保存できませんでした:' + e.message);
+        }
+      }
+      img2.onload = function () { draw(scale, false); };
+      img2.onerror = function () { toast('このブラウザでは保存できません。Chrome で試してください'); };
+      img2.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgAt(fh));
+    };
+    img.onerror = function () { toast('このブラウザでは保存できません。Chrome で試してください'); };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgAt(h + pad));
+  }
+  var tEl = null, tTimer = null;
+  function toast(msg) {
+    if (!tEl) {
+      tEl = document.createElement('div');
+      tEl.className = 'no-export';
+      tEl.style.cssText = 'position:fixed;left:50%;bottom:34px;translate:-50% 0;' +
+        'background:rgba(20,16,12,.88);color:#f5efe2;padding:9px 18px;' +
+        'border-radius:99px;font-size:13px;z-index:999;letter-spacing:.08em;' +
+        'pointer-events:none;opacity:0;transition:opacity .25s';
+      document.body.appendChild(tEl);
+    }
+    tEl.textContent = msg; tEl.style.opacity = 1;
+    clearTimeout(tTimer);
+    tTimer = setTimeout(function () { tEl.style.opacity = 0; }, 2600);
+  }
+  addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('.xbtn');
+    if (!b) return;
+    ev.preventDefault();
+    if (b.hasAttribute('data-x-page')) {
+      // module-only themes ship PAGE_ROOT="" — querySelector('') throws
+      if (!PAGE_ROOT) { toast('この版は1日ずつの保存だけに対応しています'); return; }
+      var root = document.querySelector(PAGE_ROOT);
+      if (root) { toast('画像を作っています。数秒かかります'); setTimeout(function () { snap(root, '全体', true); }, 60); }
+      return;
+    }
+    var sel = b.getAttribute('data-x-for');
+    var el = sel ? document.querySelector(sel) : null;
+    if (el) snap(el, b.getAttribute('data-x-label') ||
+                 el.getAttribute('data-export') || '範囲');
+  }, false);
+})();
+
+</script>
+</body>
+</html>

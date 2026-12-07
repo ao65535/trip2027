@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f7fa">
+<title>卒業旅行 2027 · 路線図版</title>
+<style>
+:root{color-scheme:light;
+  --page:#f5f7fa; --card:#ffffff; --raised:#eceff4;
+  --t1:#111827; --t2:#4b5565; --t3:#6b7487;
+  --line:rgba(17,24,39,.08); --line2:rgba(17,24,39,.14);
+  --accent:#1f3b5c;
+  --sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Noto Sans JP",Meiryo,sans-serif;
+  --serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,Menlo,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--page);color:var(--t1);font:15px/1.65 var(--sans);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--accent);text-decoration:underline;text-decoration-color:rgba(31,59,92,.3);
+  text-underline-offset:3px;transition:color .15s var(--ease),text-decoration-color .15s var(--ease)}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0}
+.ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;
+  stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+.sep{color:var(--t3);margin:0 8px}
+.folio{max-width:1120px;margin:0 auto;padding:0 32px 64px}
+
+/* cover */
+.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center;
+  padding:72px 0 56px}
+.cover-txt{animation:rise .5s var(--ease) both}
+.kick{font-size:14px;color:var(--t2)}
+.cover h1{font:500 48px/1.25 var(--serif);letter-spacing:.02em;margin:12px 0 8px;
+  font-feature-settings:"palt"}
+.cover .lede{font-size:16px;color:var(--t2)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:32px 0 0;padding:20px 0 0;
+  border-top:1px solid var(--line);font-size:14px;font-variant-numeric:tabular-nums}
+.facts dt{color:var(--t3)}
+.facts dd{color:var(--t1)}
+.poem{margin-top:28px;font:400 14px/1.7 var(--serif);color:var(--t3)}
+.route-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px 16px;
+  box-shadow:0 1px 2px rgba(17,24,39,.04)}
+.route-cap{font-size:13px;color:var(--t3);margin:0 0 12px 4px}
+.route{list-style:none}
+.route li{position:relative;padding-left:36px}
+.route li::before{content:"";position:absolute;left:15px;top:0;bottom:0;width:3px;background:var(--c,var(--t3))}
+.route li:first-child::before{top:50%}
+.route li:last-child::before{bottom:50%}
+.route .port::before{background:repeating-linear-gradient(to bottom,var(--t3) 0 4px,transparent 4px 8px);width:2px;left:15.5px}
+.route .grp{height:32px;display:flex;align-items:flex-end;padding-bottom:4px;font-size:13px;font-weight:500;color:var(--ci)}
+.route .st a{display:grid;grid-template-columns:20px 64px minmax(0,1fr);align-items:center;gap:8px;
+  height:34px;margin-left:-8px;padding:0 8px;border-radius:8px;color:var(--t1);text-decoration:none;
+  transition:background .15s var(--ease)}
+.route .st a:hover{background:var(--page)}
+.route .st a:hover .sl{color:var(--accent)}
+.route .sd{position:absolute;left:11px;top:50%;width:11px;height:11px;margin-top:-5.5px;border-radius:50%;
+  background:var(--c);box-shadow:0 0 0 3px var(--card)}
+.route .sn{color:var(--ci);font-size:13px;text-align:right}
+.route .sdt{font-size:13px;color:var(--t2);white-space:nowrap}
+.route .wd{font-family:var(--sans);margin-left:4px;color:var(--t3)}
+.route .sl{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .15s var(--ease)}
+.route .port{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:12px;min-height:48px;padding-top:8px;padding-bottom:8px}
+.route .pm{position:absolute;left:9px;top:50%;width:15px;height:15px;margin-top:-7.5px;border-radius:50%;
+  background:var(--card);border:2px solid var(--t1)}
+.route .pc{font-size:14px;color:var(--t1)}
+.route .pi{font-size:13px;color:var(--t2)}
+.route .pn{grid-column:1/-1;font-size:12px;color:var(--t3)}
+
+/* nav */
+.bar{position:sticky;top:0;z-index:5;background:rgba(245,247,250,.94);border-bottom:1px solid var(--line);
+  -webkit-backdrop-filter:saturate(1.2) blur(8px);backdrop-filter:saturate(1.2) blur(8px)}
+.bar-in{max-width:1120px;margin:0 auto;padding:0 32px;height:52px;display:flex;align-items:center;gap:20px;
+  overflow-x:auto;scrollbar-width:none}
+.bar-in::-webkit-scrollbar{display:none}
+.bar a{text-decoration:none;color:var(--t2);flex:none}
+.bar .home{font-size:14px;font-weight:500;color:var(--t1)}
+.ng{display:flex;align-items:center;gap:2px;flex:none}
+.ngl{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--t2);margin-right:6px}
+.cdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.dn{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 4px;
+  border-radius:8px;font-size:13px;transition:background .15s var(--ease),color .15s var(--ease)}
+.dn:hover,.ap:hover{color:var(--t1);background:var(--raised)}
+.dn.active,.ap.active{color:var(--accent);background:var(--card);box-shadow:inset 0 0 0 1px var(--line2)}
+.ap{font-size:13px;height:28px;display:inline-flex;align-items:center;padding:0 8px;border-radius:8px}
+.xbtn{font:inherit;font-size:13px;color:var(--t2);background:var(--card);border:1px solid var(--line2);
+  border-radius:8px;height:32px;padding:0 12px;cursor:pointer;flex:none;
+  transition:background .15s var(--ease),color .15s var(--ease)}
+.xbtn:hover{background:var(--raised);color:var(--t1)}
+.xpage{margin-left:auto}
+
+/* day */
+.day{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px;margin-top:24px}
+.day-h{padding-bottom:20px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.day-k{display:flex;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--t2);font-variant-numeric:tabular-nums}
+.day-k .cdot{margin-right:8px}
+.day-k .city{color:var(--ci);font-weight:500}
+.day-h h2{font-size:24px;font-weight:500;line-height:1.45;margin:8px 0 8px;font-feature-settings:"palt";text-wrap:pretty}
+.sun{display:flex;align-items:center;flex-wrap:wrap;gap:0;font-size:13px;color:var(--t3)}
+.sun .ic{margin-right:4px}
+.sun .mono{margin-left:4px;color:var(--t2)}
+.day-b{display:grid;grid-template-columns:minmax(0,1fr) 264px;gap:40px}
+
+.dp{background:var(--page);border-radius:10px;padding:12px 16px;margin-bottom:24px}
+.dp-h{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--t1)}
+.dp-h .ic{color:var(--t3)}
+.dp-w{font-size:14px;margin:4px 0 0 24px}
+.dp dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0 0 24px;font-size:13px;color:var(--t2)}
+.dp dt{color:var(--t3)}
+
+.tl{list-style:none}
+.r{display:grid;grid-template-columns:52px 20px minmax(0,1fr);column-gap:12px;position:relative}
+.r .w{padding-bottom:20px;min-width:0}
+.tm{font-size:13px;line-height:1.35;padding-top:3px;display:flex;flex-direction:column;white-space:nowrap}
+.tm .t1{color:var(--t1)}
+.tm .t2{color:var(--t3)}
+.rail{position:relative}
+.rail::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:4px;background:var(--rc,var(--t3))}
+.tl .r:first-child .rail::before{top:10px}
+.tl .r:last-child .rail::before{bottom:auto;height:10px}
+.mk{position:absolute;left:4px;top:6px;width:12px;height:12px;border-radius:50%}
+.k-anchor .mk{background:var(--rc);box-shadow:0 0 0 3px var(--card)}
+.k-meal .mk{background:var(--card);border:3px solid var(--rc);box-shadow:0 0 0 2px var(--card)}
+.k-free .mk{left:5px;top:7px;width:10px;height:10px;background:var(--card);border:2px solid var(--rc);box-shadow:0 0 0 2px var(--card)}
+.k-flight .rail::before{width:2px;left:9px;background:repeating-linear-gradient(to bottom,var(--t3) 0 4px,transparent 4px 8px)}
+.k-flight .mk{left:0;top:2px;width:20px;height:20px;display:flex;align-items:center;justify-content:center;
+  background:var(--card);color:var(--t2)}
+.k-hop .w{padding-bottom:16px}
+.k-hop .what,.k-flight .what{font-size:13px;color:var(--t2);line-height:1.6;padding-top:2px}
+.k-hop .tm,.k-hop .tm .t1{color:var(--t3);font-size:12px}
+.k-flight .what{color:var(--t1)}
+.what{font-size:15px;line-height:1.6;text-wrap:pretty}
+.k-anchor .what{font-weight:500}
+.tag{display:inline-block;font:400 12px/20px var(--sans);color:var(--t2);background:var(--raised);
+  border-radius:4px;padding:0 6px;margin-left:8px;vertical-align:1px;white-space:nowrap}
+.tag.t-pinned{color:var(--t1);background:var(--card);box-shadow:inset 0 0 0 1px var(--line2)}
+.pin{display:inline-flex;margin-left:6px;color:var(--t3);vertical-align:-1px}
+.pin:hover{color:var(--accent)}
+.meta{font-size:13px;color:var(--t3);margin-top:2px}
+.note{font-size:13px;color:var(--t2);margin-top:4px}
+.k-hop .note{color:var(--t3)}
+.subs{list-style:none;margin:8px 0 0;padding:8px 12px;border-left:2px solid var(--line2);font-size:13px;color:var(--t2)}
+.subs li+li{margin-top:8px}
+.ss-name{color:var(--t1);font-weight:500}
+.ss-must{font-size:12px;color:var(--t2);margin-right:6px}
+
+.maps{margin-top:8px;border-top:1px solid var(--line);padding-top:12px}
+.maps summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-size:14px;color:var(--t2);
+  height:32px;width:max-content;border-radius:8px}
+.maps summary::-webkit-details-marker{display:none}
+.maps summary:hover{color:var(--t1)}
+.maps summary .ic{color:var(--t3)}
+.chev{transition:transform .18s var(--ease)}
+details[open]>summary .chev{transform:rotate(180deg)}
+.map-embed{margin-top:8px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--page);min-height:120px}
+.map-embed iframe{display:block;width:100%;height:320px;border:0}
+.map-ph{padding:16px;font-size:13px;color:var(--t3)}
+.map-links{margin-top:8px;font-size:13px;display:flex;gap:12px;flex-wrap:wrap}
+
+.day-notes .nb{padding:16px 0;border-top:1px solid var(--line)}
+.day-notes .nb:first-child{padding-top:0;border-top:0}
+.nb h3{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--t2)}
+.nb h3 .ic{color:var(--t3)}
+.nb .lead{margin-left:auto;font-weight:400;color:var(--t1)}
+.nb p{font-size:14px;color:var(--t2);margin-top:4px}
+.xrow{display:flex;justify-content:flex-end;margin-top:8px}
+
+/* appendix */
+.bm{margin-top:48px}
+.bm-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:8px}
+.bm-h p{font-size:13px;color:var(--t3)}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px;margin-top:24px}
+.sec h2{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:500;margin-bottom:20px}
+.sec h2 .ic{width:18px;height:18px;color:var(--t3);vertical-align:0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:13px;color:var(--t2);margin-top:8px}
+.kv dt{color:var(--t3);white-space:nowrap}
+.leg{padding:20px 0;border-top:1px solid var(--line)}
+.leg:first-of-type{border-top:0;padding-top:0}
+.lg-top{display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px}
+.lg-d{font-size:13px;color:var(--t3)}
+.lg-r{font-size:18px;color:var(--t1)}
+.lg-t{font-size:14px;color:var(--t2)}
+.lg-top .tag{margin-left:0}
+.lg-c{font-size:15px;font-weight:500;margin-top:4px}
+.lg-n{font-size:13px;color:var(--t2);margin-top:8px}
+.lg-l{font-size:13px;margin-top:4px}
+.bk{margin-top:8px;font-size:13px;color:var(--t2)}
+.bk summary{display:inline-flex;align-items:center;gap:4px;cursor:pointer;list-style:none;color:var(--t2)}
+.bk summary::-webkit-details-marker{display:none}
+.bk p{margin-top:4px}
+.hotel{padding:20px 0;border-top:1px solid var(--line)}
+.hotel:first-of-type{border-top:0;padding-top:0}
+.hotel h3{font-size:16px;font-weight:500}
+.hotel .area{font-size:13px;font-weight:400;color:var(--t3);margin-left:12px}
+.why{font-size:14px;color:var(--t2);margin-top:4px}
+.hotel ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-top:12px}
+.hotel li{border:1px solid var(--line);border-radius:12px;padding:16px}
+.ho-n{font-size:15px;font-weight:500}
+.ho-b{font-size:13px;color:var(--t2);margin-top:2px;font-variant-numeric:tabular-nums}
+.lead-total{font-size:16px;margin-bottom:16px;font-variant-numeric:tabular-nums}
+.tbl{overflow-x:auto}
+.budget{width:100%;border-collapse:collapse;font-size:14px}
+.budget th,.budget td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-top:1px solid var(--line)}
+.budget thead th{font-size:13px;font-weight:400;color:var(--t3);border-top:0;padding-top:0}
+.budget tbody th{font-weight:400;white-space:nowrap}
+.budget .num{text-align:right;white-space:nowrap}
+.budget .bn{font-size:13px;color:var(--t2);padding-left:16px}
+.budget tr.total th,.budget tr.total td.num{font-weight:500}
+.budget tr.total th,.budget tr.total td{border-top:1px solid var(--line2)}
+.ck{list-style:none;counter-reset:ck}
+.ck li{counter-increment:ck;position:relative;padding:14px 0 14px 40px;border-top:1px solid var(--line)}
+.ck li:first-child{border-top:0;padding-top:0}
+.ck li::before{content:counter(ck,decimal-leading-zero);position:absolute;left:0;top:14px;
+  font:13px/1.6 var(--mono);color:var(--t3)}
+.ck li:first-child::before{top:0}
+.ck-i{font-size:15px;font-weight:500}
+.ck-m{font-size:13px;color:var(--t2);margin-top:2px;font-variant-numeric:tabular-nums}
+.ck-n{font-size:13px;color:var(--t3);margin-top:4px}
+.bf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px}
+.bf h3{font-size:15px;font-weight:500;margin-bottom:4px}
+.bf p{font-size:14px;color:var(--t2);white-space:pre-line}
+.plain{padding-left:20px;font-size:14px;color:var(--t2)}
+.plain li+li{margin-top:8px}
+.plain li::marker{color:var(--t3);font-family:var(--mono);font-size:13px}
+.warnlist{list-style:none;font-size:14px;color:var(--t2)}
+.warnlist li{display:grid;grid-template-columns:16px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.warnlist li:first-child{border-top:0;padding-top:0}
+.warnlist .ic{color:var(--t3);margin-top:4px}
+.ic.warn{color:var(--t3)}
+footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--t3);line-height:1.8}
+
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+@media (max-width:880px){
+  .cover{grid-template-columns:minmax(0,1fr);gap:32px;padding:40px 0 32px}
+  .day-b{grid-template-columns:minmax(0,1fr);gap:8px}
+  .day-notes{border-top:1px solid var(--line);padding-top:16px}
+  .bf-grid{grid-template-columns:minmax(0,1fr)}
+  .facts{grid-template-columns:auto minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .folio{padding:0 16px 48px}
+  .bar-in{padding:0 16px;gap:16px}
+  .cover h1{font-size:34px}
+  .day,.sec{padding:20px;border-radius:14px;margin-top:16px}
+  .day-h h2{font-size:20px}
+  .r{grid-template-columns:48px 20px minmax(0,1fr);column-gap:8px}
+  .tm{font-size:12px}
+  .route-card{padding:16px 12px 12px}
+  .route .st a{grid-template-columns:20px 60px minmax(0,1fr)}
+  .budget .bn{display:none}
+}
+
+@media print{
+  @page{margin:14mm}
+  body{background:#fff;font-size:11pt}
+  .bar,.no-export,.maps{display:none!important}
+  .folio{max-width:none;padding:0}
+  .cover{padding:0 0 24px;grid-template-columns:1fr 1fr}
+  .cover-txt{animation:none}
+  .day,.sec,.route-card{border:1px solid #ccd;box-shadow:none;break-inside:auto;padding:20px;margin-top:16px}
+  .day{break-before:page}
+  .r,.leg,.hotel li,.ck li,.dp{break-inside:avoid}
+  .day-b{grid-template-columns:1fr 200px;gap:24px}
+  a{color:var(--t1);text-decoration:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+/* simple pass (2026-12-07): black and grey only, no cards, fewer ornaments */
+:root{--page:#ffffff;--raised:#f1f3f6}
+body{background:#fff}
+.bar{background:rgba(255,255,255,.96)}
+.cover h1{font-family:var(--sans);font-weight:500;letter-spacing:0}
+.poem{font-family:var(--sans);font-size:13px}
+.route-card{border:0;box-shadow:none;border-radius:0;padding:0;border-left:1px solid var(--line);padding-left:32px}
+.route li::before{width:2px;left:16px}
+.route .port::before{background:var(--line2);width:1px;left:16.5px}
+.route .sd{background:var(--t1);width:9px;height:9px;margin-top:-4.5px;left:12.5px}
+.route .pm{border-width:1.5px;width:13px;height:13px;margin-top:-6.5px;left:10.5px}
+.route .grp,.route .sn,.day-k .city{color:var(--t2)}
+.cdot{display:none}
+.day-k .cdot{display:none}
+.day,.sec{background:none;border:0;border-top:1px solid var(--line2);border-radius:0;padding:40px 0 8px;margin-top:0}
+.day-h{border-bottom:0;padding-bottom:0}
+.rail::before{width:2px;left:9px}
+.k-anchor .mk{background:var(--t1)}
+.k-meal .mk{border-width:2px;border-color:var(--t1);width:11px;height:11px;left:4.5px}
+.k-free .mk{border-color:var(--t3)}
+.k-flight .rail::before{width:1px;left:9.5px;background:var(--line2)}
+.tag,.tag.t-pinned{background:none;box-shadow:none;padding:0;color:var(--t3);margin-left:8px}
+.sun .ic,.nb h3 .ic,.sec h2 .ic,.dp-h .ic,.warnlist .ic,.maps summary>.ic:first-child,.stay-dates .ic{display:none}
+.warnlist li{grid-template-columns:1fr}
+.dp{background:none;border-radius:0;border-left:2px solid var(--line2);padding:2px 0 2px 16px}
+.dp-w,.dp dl{margin-left:0}
+.hotel li{border-color:var(--line)}
+@media (max-width:560px){
+  .day,.sec{padding:28px 0 4px;margin-top:0;border-radius:0}
+  .route-card{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:20px}
+}
+@media (max-width:880px){.route-card{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:24px}}
+
+/* compact pass (2026-12-07): one line per row, the rest behind 詳しく */
+.r .w{padding-bottom:22px}
+.k-hop .w{padding-bottom:18px}
+.what{font-size:15px}
+.k-hop .what{font-size:13px;color:var(--t3)}
+.k-step .what{font-size:14px;color:var(--t2)}
+.more{margin-top:2px}
+.more>summary{display:inline-flex;align-items:center;gap:2px;font-size:12px;color:var(--t3);cursor:pointer;list-style:none;
+  min-height:24px;border-radius:6px}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary:hover{color:var(--t1)}
+.more>summary .ic{width:14px;height:14px}
+.more-b{padding:4px 0 6px;font-size:13px;color:var(--t2)}
+.more-b p+p,.more-b p+dl,.more-b dl+p{margin-top:4px}
+.more-b .full{color:var(--t1);font-size:14px}
+.more-b .meta,.more-b .note{margin-top:4px}
+.dp{border-left:0;padding:0;margin-bottom:20px}
+.dp-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:14px;font-weight:400;color:var(--t2)}
+.dp-h .mono{color:var(--t1)}
+.dp-h .dp-w{margin:0;font-size:14px;color:var(--t1)}
+.dp dl{margin:4px 0 0}
+.day-notes .nb{padding:0;border-top:1px solid var(--line)}
+.day-notes .nb:first-child{border-top:0}
+.nb>summary,.nb-s{display:flex;align-items:center;gap:8px;min-height:40px;font-size:13px;color:var(--t2);cursor:pointer;list-style:none}
+.nb-s{cursor:default}
+.nb>summary::-webkit-details-marker{display:none}
+.nb>summary .chev{margin-left:auto}
+.nb>summary .lead+.chev{margin-left:8px}
+.nb .lead{margin-left:auto;color:var(--t1)}
+.nb>p{font-size:14px;color:var(--t2);margin:0 0 12px}
+.lg-top{gap:4px 14px}
+.lg-c{font-size:14px;color:var(--t1)}
+.lg-p{font-size:14px;color:var(--t2);font-variant-numeric:tabular-nums}
+.leg{padding:14px 0}
+.hotel ul{display:block;margin-top:8px}
+.hotel li{border:0;border-radius:0;padding:6px 0}
+.ho-n{font-size:15px;font-weight:400}
+.ho-n .ho-b{margin-left:12px;font-size:13px;color:var(--t3)}
+.ck li{padding:10px 0 10px 40px}
+.ck li::before{top:10px}
+.ck-i{font-size:15px;font-weight:400}
+.ck-m{color:var(--t3)}
+.bf-list .bf{border-top:1px solid var(--line)}
+.bf-list .bf:first-child{border-top:0}
+.bf>summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:15px;cursor:pointer;list-style:none}
+.bf>summary::-webkit-details-marker{display:none}
+.bf>p{font-size:14px;color:var(--t2);white-space:pre-line;margin:0 0 14px}
+.budget th .more{font-weight:400}
+.rd>summary{list-style:none;cursor:pointer;border-radius:6px}
+.rd>summary::-webkit-details-marker{display:none}
+.rd>summary .chev{width:14px;height:14px;margin-left:4px;color:var(--t3);vertical-align:-2px}
+.rd>summary:hover{color:var(--accent)}
+.rd>summary:hover .chev{color:var(--accent)}
+details[open]>summary .chev{transform:rotate(180deg)}
+
+</style>
+</head>
+<body>
+<nav class="bar no-export" aria-label="日付へ移動"><div class="bar-in"><a class="home" href="#top">旅程</a><span class="ng" style="--c:#b8bec8;--ci:#4b5565"><span class="ngl"><span class="cdot"></span>香港</span><a class="dn mono" href="#d1" data-spy="d1" aria-label="1日目">1</a><a class="dn mono" href="#d2" data-spy="d2" aria-label="2日目">2</a><a class="dn mono" href="#d3" data-spy="d3" aria-label="3日目">3</a></span><span class="ng" style="--c:#b8bec8;--ci:#4b5565"><span class="ngl"><span class="cdot"></span>ハノイ</span><a class="dn mono" href="#d4" data-spy="d4" aria-label="4日目">4</a><a class="dn mono" href="#d5" data-spy="d5" aria-label="5日目">5</a><a class="dn mono" href="#d6" data-spy="d6" aria-label="6日目">6</a><a class="dn mono" href="#d7" data-spy="d7" aria-label="7日目">7</a></span><span class="ng" style="--c:#b8bec8;--ci:#4b5565"><span class="ngl"><span class="cdot"></span>上海</span><a class="dn mono" href="#d8" data-spy="d8" aria-label="8日目">8</a><a class="dn mono" href="#d9" data-spy="d9" aria-label="9日目">9</a><a class="dn mono" href="#d10" data-spy="d10" aria-label="10日目">10</a><a class="dn mono" href="#d11" data-spy="d11" aria-label="11日目">11</a></span><a class="ap" href="#legs" data-spy="backmatter">付録</a><button class="xbtn xpage" type="button" data-x-page>全体を1枚の画像に</button><a href="bookings.html" style="margin-left:auto;padding:0 8px;font-size:13px;white-space:nowrap;color:var(--t1)">飛行機と宿 →</a></div></nav>
+<div class="folio">
+<header class="cover" id="top">
+  <div class="cover-txt">
+    <p class="kick">卒業旅行 2027</p>
+    <h1>香港・ハノイ・上海</h1>
+    <p class="lede"><span class="mono">2027.02.18 — 02.28</span>（10泊11日）</p>
+    <dl class="facts"><dt>予算</dt><dd>1人 約244,938円（予備費10%込み・予算20万円）</dd></dl>
+  </div>
+  <nav class="route-card" aria-label="旅の路線図">
+    <ol class="route"><li class="port"><span class="pm"></span><span class="pc mono">NRT → HKG</span><span class="pi"><span class="mono">2/18 20:55</span> HK Express</span><span class="pn">成田 → 香港</span></li><li class="grp" style="--c:#b8bec8;--ci:#4b5565"><span>香港 3泊</span></li><li class="st" style="--c:#b8bec8;--ci:#4b5565"><a href="#d1"><span class="sd"></span><span class="sn mono">1</span><span class="sdt mono">2/18<span class="wd">木</span></span><span class="sl">成田から香港へ</span></a></li><li class="st" style="--c:#b8bec8;--ci:#4b5565"><a href="#d2"><span class="sd"></span><span class="sn mono">2</span><span class="sdt mono">2/19<span class="wd">金</span></span><span class="sl">飲茶・旺角・廟街・夜のスターフェリー</span></a></li><li class="st" style="--c:#b8bec8;--ci:#4b5565"><a href="#d3"><span class="sd"></span><span class="sn mono">3</span><span class="sdt mono">2/20<span class="wd">土</span></span><span class="sl">大館・文武廟・夕方のピーク／元宵節の6人ディナー</span></a></li><li class="port"><span class="pm"></span><span class="pc mono">HKG → HAN</span><span class="pi"><span class="mono">2/21 12:55</span> サン・フーコック航空</span><span class="pn">香港 → ハノイ</span></li><li class="grp" style="--c:#b8bec8;--ci:#4b5565"><span>ハノイ 4泊</span></li><li class="st" style="--c:#b8bec8;--ci:#4b5565"><a href="#d4"><span class="sd"></span><span class="sn mono">4</span><span class="sdt mono">2/21<span class="wd">日</span></span><span class="sl">香港で点心の朝食、昼の便でハノイへ。ホアンキエム湖・水上人形劇・ビア通り</span></a></li><li class="st" style="--c:#b8bec8;--ci:#4b5565"><a href="#d5"><span class="sd"></span><span class="sn mono">5</span><span class="sdt mono">2/22<span class="wd">月</span></span><span class="sl">ドンスアン市場・ホアロー収容所・ロンビエン橋の夕暮れ</span></a></li><li class="st" style="--c:#b8bec8;--ci:#4b5565"><a href="#d6"><span class="sd"></span><span class="sn mono">6</span><span class="sdt mono">2/23<span class="wd">火</span></span><span class="sl">文廟・トレインストリート・西湖の夕方</span></a></li><li class="st" style="--c:#b8bec8;--ci:#4b5565"><a href="#d7"><span class="sd"></span><span class="sn mono">7</span><span class="sdt mono">2/24<span class="wd">水</span></span><span class="sl">民族学博物館とバッチャン陶器村</span></a></li><li class="port"><span class="pm"></span><span class="pc mono">HAN → PVG</span><span class="pi"><span class="mono">2/25 13:15</span> 吉祥航空</span><span class="pn">ハノイ → 上海浦東</span></li><li class="grp" style="--c:#b8bec8;--ci:#4b5565"><span>上海 3泊</span></li><li class="st" style="--c:#b8bec8;--ci:#4b5565"><a href="#d8"><span class="sd"></span><span class="sn mono">8</span><span class="sdt mono">2/25<span class="wd">木</span></span><span class="sl">昼の便で上海へ。南京東路で夕食、外灘の夜景</span></a></li><li class="st" style="--c:#b8bec8;--ci:#4b5565"><a href="#d9"><span class="sd"></span><span class="sn mono">9</span><span class="sdt mono">2/26<span class="wd">金</span></span><span class="sl">豫園・小籠包・田子坊・上海タワーの夕景</span></a></li><li class="st" style="--c:#b8bec8;--ci:#4b5565"><a href="#d10"><span class="sd"></span><span class="sn mono">10</span><span class="sdt mono">2/27<span class="wd">土</span></span><span class="sl">上海ディズニーランド（終日）</span></a></li><li class="st" style="--c:#b8bec8;--ci:#4b5565"><a href="#d11"><span class="sd"></span><span class="sn mono">11</span><span class="sdt mono">2/28<span class="wd">日</span></span><span class="sl">南京東路でお土産、リニアで空港へ</span></a></li><li class="port"><span class="pm"></span><span class="pc mono">PVG → NRT</span><span class="pi"><span class="mono">2/28 17:30</span> 春秋航空日本</span><span class="pn">上海浦東 → 成田</span></li></ol>
+  </nav>
+</header>
+<main>
+
+<section class="day" id="d1" style="--c:#b8bec8;--ci:#4b5565">
+  <header class="day-h">
+    <p class="day-k"><span class="cdot"></span><span>2月18日（木）</span></p>
+    <h2>成田から香港へ</h2>
+  </header>
+  <div class="day-b">
+    <div class="day-main"><ol class="tl"><li class="r k-free" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">17:55</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">成田空港に到着（出発の3時間前）<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="note">ターミナルは予約確認メールで確認。HK Express のカウンターは出発60分前（19:55）に締切</p></div></details></div></li><li class="r k-free" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">18:00</span><span class="t2">19:15</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">チェックイン・預け荷物・保安検査・出国審査<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="note">6人そろって手続き。モバイルバッテリーは機内持ち込みのみ</p></div></details></div></li><li class="r k-meal" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">19:15</span><span class="t2">20:30</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">夕食（空港内）<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="meta">代わり：機内販売</p></div></details></div></li><li class="r k-flight"><div class="tm mono"><span class="t1">20:55</span><span class="t2">翌01:20</span></div><div class="rail"><span class="mk"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" /></svg></span></div><div class="w"><details class="rd"><summary class="what">HK Express 成田→香港<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">香港時間 2/19 01:20着・時差 −1時間</p></div></details></div></li></ol></div>
+    <aside class="day-notes"><details class="nb"><summary><span>雨の日案</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>移動のみ（天候の影響は欠航・遅延だけ。HK Express アプリで運航状況を確認）</p></details><details class="nb"><summary><span>遅れたら</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>空港到着が遅れたら：オンラインチェックイン済みなら手荷物だけで保安検査へ直行</p></details></aside>
+  </div>
+  <div class="xrow no-export"><button class="xbtn" type="button" data-x-for="#d1" data-x-label="DAY01">この日を画像で保存</button></div>
+</section>
+<section class="day" id="d2" style="--c:#b8bec8;--ci:#4b5565">
+  <header class="day-h">
+    <p class="day-k"><span class="cdot"></span><span>2月19日（金）</span></p>
+    <h2>飲茶・旺角・廟街・夜のスターフェリー</h2>
+  </header>
+  <div class="day-b">
+    <div class="day-main"><ol class="tl"><li class="r k-free k-step" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">01:20</span><span class="t2">02:15</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">香港国際空港 着 → 入国審査・荷物受け取り<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">深夜便なので空いている見込み</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">02:15</span><span class="t2">03:00</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">タクシーでホテルへ 約45分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=22.312599%2C113.917300&amp;destination=22.298655%2C114.174852&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="地図：タクシーでホテルへ 約45分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">タクシー（赤い市区タクシー）香港国際空港→ホテル（尖沙咀） 約40分 約HK$300＋荷物代/台 · 6人は2台に分乗</p><p class="note">深夜は空港快線（エアポートエクスプレス）が終わっている。夜行バス N21 も可（尖沙咀まで、時刻・運賃は要確認）</p></div></details></div></li><li class="r k-free" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">03:00</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">ホテルにチェックイン<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">2/18 泊として予約済み・遅着連絡済み</p></div></details></div></li><li class="r k-meal" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">10:30</span><span class="t2">12:00</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">飲茶ブランチ · 尖沙咀・佐敦の飲茶店エリア<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="meta">代わり：茶餐廳（ミルクティー＋パイナップルパン）</p><p class="note">深夜着の翌朝なので10時半から。6人で入れる大きめの店を選ぶ</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">12:00</span><span class="t2">12:20</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">MTRで旺角へ 約20分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=22.298655%2C114.174852&amp;destination=22.317051%2C114.171037&amp;travelmode=transit" target="_blank" rel="noopener" aria-label="地図：MTRで旺角へ 約20分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">MTR 荃湾線（荃湾方面）尖沙咀→旺角 3駅 約10分 HK$10前後 · 出口E2</p><p class="note">運賃は概算。オクトパスかクレジットカードのタッチ決済（要確認）</p></div></details></div></li><li class="r k-anchor" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">12:20</span><span class="t2">15:00</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">旺角と茶餐廳で香港ミルクティー<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">スニーカー街・金魚街・女人街</p><p class="meta">無料（買い物は別） · 代わり：朗豪坊（屋内モール）</p><p class="note">女人街の値札は交渉前提。人混みでスリに注意</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">15:00</span><span class="t2">15:20</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">MTRでホテルへ 約20分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=22.317051%2C114.171037&amp;destination=22.298655%2C114.174852&amp;travelmode=transit" target="_blank" rel="noopener" aria-label="地図：MTRでホテルへ 約20分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">MTR 荃湾線（中環方面）旺角→尖沙咀 3駅 約10分</p></div></details></div></li><li class="r k-free" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">15:20</span><span class="t2">17:00</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">ホテルで休憩<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">深夜着の日なので昼寝</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">17:00</span><span class="t2">17:20</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">MTRで廟街へ 約20分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=22.298655%2C114.174852&amp;destination=22.306397%2C114.169965&amp;travelmode=transit" target="_blank" rel="noopener" aria-label="地図：MTRで廟街へ 約20分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">MTR 荃湾線 尖沙咀→佐敦 1駅＋徒歩5分（歩いても約20分）</p></div></details></div></li><li class="r k-anchor" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">17:20</span><span class="t2">19:30</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">廟街夜市<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">屋台・夕食は大排檔</p><p class="meta">夕食 HK$100〜150/人（目安） · 代わり：佐敦の食堂街</p><p class="note">夜市は夕方から。夕食はここで</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">19:30</span><span class="t2">19:50</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">MTRで文化センターへ 約20分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=22.306397%2C114.169965&amp;destination=22.293722%2C114.170459&amp;travelmode=transit" target="_blank" rel="noopener" aria-label="地図：MTRで文化センターへ 約20分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">MTR 荃湾線（中環方面）佐敦→尖沙咀 1駅 · 出口L6</p><p class="note">歩いても約20分</p></div></details></div></li><li class="r k-anchor" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">19:50</span><span class="t2">21:00</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">文化センター前の灯籠展示 ＋ スターフェリー往復<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">尖沙咀↔中環の夜景</p><p class="meta">スターフェリー片道 HK$5前後（要確認） · 営業時間 2026年の例：春節綵燈展 18:00〜23:00・無料（尖沙咀・文化センター露天広場、3/15まで）。2027年の会場と期間は未発表 · <a href="https://www.stheadline.com/hot-place/3547432/" target="_blank" rel="noopener">出典 2026-12-07</a></p><p class="note">シンフォニー・オブ・ライツは2026-11-18に終了（香港政府観光局）。代わりの新しい光のショーは2027年に発表予定なので T-14 で確認</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">21:00</span><span class="t2">21:15</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">徒歩でホテルへ 約15分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=22.293722%2C114.170459&amp;destination=22.298655%2C114.174852&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="地図：徒歩でホテルへ 約15分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">徒歩 文化センター→ホテル（尖沙咀） 0.8 km · 10分</p></div></details></div></li></ol><details class="maps no-export"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /></svg>ルート地図<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="map-embed" data-src="https://maps.google.com/maps?saddr=22.312599,113.917300&amp;daddr=22.298655,114.174852+to:22.317051,114.171037+to:22.298655,114.174852+to:22.306397,114.169965+to:22.293722,114.170459+to:22.298655,114.174852&amp;dirflg=r&amp;output=embed"><p class="map-ph">地図を読み込み中（オフラインのときは下のリンクから）</p></div></details></div>
+    <aside class="day-notes"><details class="nb"><summary><span>歩く距離</span><span class="lead">約 <span class="mono">5.0</span> km</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>旺角の街歩き 約2.5km + 廟街 約1km + 駅まで・尖沙咀 約1.5km</p></details><details class="nb"><summary><span>雨の日案</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>旺角は屋内モールの朗豪坊に差し替え。廟街は屋根のある屋台が多いので予定どおり。大雨ならスターフェリーをやめて文化センターの前から夜景を見る</p></details><details class="nb"><summary><span>遅れたら</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>1時間以上遅れたら：ホテルでの休憩を短くする（廟街とスターフェリーは動かさない）</p></details><details class="nb"><summary><span>時間があれば</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>黄大仙祠（旺角からMTRで3駅・願いがかなうと有名な道教寺院）、尖沙咀プロムナード（文化センターの隣・昼のビクトリア・ハーバー）</p></details></aside>
+  </div>
+  <div class="xrow no-export"><button class="xbtn" type="button" data-x-for="#d2" data-x-label="DAY02">この日を画像で保存</button></div>
+</section>
+<section class="day" id="d3" style="--c:#b8bec8;--ci:#4b5565">
+  <header class="day-h">
+    <p class="day-k"><span class="cdot"></span><span>2月20日（土）</span></p>
+    <h2>大館・文武廟・夕方のピーク／元宵節の6人ディナー</h2>
+  </header>
+  <div class="day-b">
+    <div class="day-main"><div class="dp"><p class="dp-h">判断 <span class="mono">15:30</span><span class="dp-w">ピークに上がるか（視界）</span></p><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><dl><dt>確認</dt><dd>香港天文台のライブカメラでピーク方面の霧・低い雲を見る</dd><dt>だめなら</dt><dd>雨の日案へ（ピークをやめ、上環のカフェか銅鑼湾で過ごしてディナーへ）</dd><dt>締切</dt><dd>ピークトラムは当日券なので取り消し不要</dd><dt>出典</dt><dd><a href="https://www.hko.gov.hk/en/wxinfo/ts/index_webcam.htm" target="_blank" rel="noopener">www.hko.gov.hk</a></dd></dl></div></details></div><ol class="tl"><li class="r k-meal" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">09:00</span><span class="t2">10:00</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">朝食 · ホテル近くの茶餐廳<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">ミルクティーとパイナップルパン</p><p class="meta">代わり：コンビニ</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">10:00</span><span class="t2">10:30</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">スターフェリーで大館へ 約30分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=22.298655%2C114.174852&amp;destination=22.281946%2C114.154245&amp;travelmode=transit" target="_blank" rel="noopener" aria-label="地図：スターフェリーで大館へ 約30分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">スターフェリー（尖沙咀→中環）約10分 HK$5前後＋徒歩15分</p><p class="note">MTR 荃湾線で中環まで行っても可</p></div></details></div></li><li class="r k-anchor" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">10:30</span><span class="t2">12:00</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">大館・ミッドレベル・エスカレーター<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">旧中区警察署を改装した文化施設</p><p class="meta">無料 · 営業時間未確認</p></div></details></div></li><li class="r k-meal" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">12:00</span><span class="t2">13:15</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">昼食 · 中環・ソーホーのワンタン麺・牛バラ麺エリア<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="meta">代わり：上環の茶餐廳</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">13:15</span><span class="t2">13:30</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">徒歩で文武廟へ 約15分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=22.281946%2C114.154245&amp;destination=22.283871%2C114.150158&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="地図：徒歩で文武廟へ 約15分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">徒歩 大館→文武廟 0.7 km · 10分（荷李活道を西へ）</p></div></details></div></li><li class="r k-anchor" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">13:30</span><span class="t2">14:30</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">文武廟・キャット・ストリート<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">渦巻き線香の古い道教寺院</p><p class="meta">無料 · 営業時間未確認</p></div></details></div></li><li class="r k-free" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">14:30</span><span class="t2">16:00</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">上環のカフェで休憩<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="note">夕方のピークと夜のディナーに備えて座って休む</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">16:00</span><span class="t2">16:15</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">タクシーでピークトラム山麓駅へ 約15分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=22.283871%2C114.150158&amp;destination=22.277720%2C114.159550&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="地図：タクシーでピークトラム山麓駅へ 約15分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">タクシー 文武廟→ピークトラム山麓駅（ガーデンロード）約10分 約HK$40（6人は2台）</p><p class="note">歩くと上り坂で約25分</p></div></details></div></li><li class="r k-anchor" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">16:15</span><span class="t2">17:15</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">ピークトラムで山頂へ<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">山麓駅・ガーデンロード</p><p class="meta">往復 HK$108（土日祝料金） · 営業時間 7:30〜23:00 毎日・往復は平日 HK$88／土日祝 HK$108（2026年1月改定） · <a href="https://www.pelago.com/en-AU/articles/peak-tram-hong-kong/" target="_blank" rel="noopener">出典 2026-12-07</a></p><p class="note">土曜の午後は30分〜1時間並ぶことがある。帰りはトラムに並ばずタクシーで下りる。スカイテラス428（展望台）は追加料金で8:30〜22:00</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">17:15</span><span class="t2">17:25</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">ピークトラムでルガード・ロードへ 約10分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=22.277720%2C114.159550&amp;destination=22.277552%2C114.142920&amp;travelmode=transit" target="_blank" rel="noopener" aria-label="地図：ピークトラムでルガード・ロードへ 約10分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">ピークトラム 山麓駅→山頂駅 約7分（乗車そのものが見どころ）</p><p class="note">上りは進行方向右側の席から街が見える</p></div></details></div></li><li class="r k-anchor" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">17:25</span><span class="t2">18:45</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">ルガード・ロード展望<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">夕暮れから夜景まで</p><p class="meta">無料</p><p class="note">日没は18:22。明るいうちに展望台まで歩き、街の明かりがつくまで待つ。帰りの道は暗いのでスマホのライトを用意</p><ul class="subs"><li><span class="ss-name">ルガード・ロード展望台</span> <a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query=Lugard+Road+Lookout%2C+The+Peak%2C+Hong+Kong" target="_blank" rel="noopener" aria-label="地図：ルガード・ロード展望台"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><p>夕暮れから夜にかけて、香港島のビル群とビクトリア・ハーバーの明かりを見下ろす · 徒歩15分</p><p>立つ場所：ルガード・ロードの手すり沿い、北東（中環方面）を向く</p></li></ul></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">18:45</span><span class="t2">19:15</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">タクシーで銅鑼湾へ 約30分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=22.277552%2C114.142920&amp;destination=22.282078%2C114.189159&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="地図：タクシーで銅鑼湾へ 約30分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">タクシー ザ・ピーク→銅鑼湾 約25分 約HK$120/台（6人は2台）</p><p class="note">ピーク・ガレリア前のタクシー乗り場から。並んでいたら山頂バス（15番）でも可</p></div></details></div></li><li class="r k-meal" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">19:15</span><span class="t2">21:15</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">元宵節の6人ディナー · 銅鑼湾の広東料理エリア<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">香港で6人そろう最後の夜</p><p class="note">元宵節（旧暦1月15日）の土曜夜なので19:15で予約。湯圓（白玉だんご）を食べる日</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">21:15</span><span class="t2">21:45</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">MTRでホテルへ 約30分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=22.282078%2C114.189159&amp;destination=22.298655%2C114.174852&amp;travelmode=transit" target="_blank" rel="noopener" aria-label="地図：MTRでホテルへ 約30分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">MTR 港島線（堅尼地城方面）銅鑼湾→金鐘で荃湾線に乗換→尖沙咀 約20分</p></div></details></div></li><li class="r k-free" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">22:00</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">荷造り・精算を済ませて就寝<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">翌朝09:30出発</p><p class="note">翌朝のタクシーはホテルのフロントか配車アプリで頼む</p></div></details></div></li></ol><details class="maps no-export"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /></svg>ルート地図<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="map-embed" data-src="https://maps.google.com/maps?saddr=22.298655,114.174852&amp;daddr=22.281946,114.154245+to:22.283871,114.150158+to:22.277720,114.159550+to:22.277552,114.142920+to:22.282078,114.189159+to:22.298655,114.174852&amp;dirflg=r&amp;output=embed"><p class="map-ph">地図を読み込み中（オフラインのときは下のリンクから）</p></div><p class="map-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=22.298655%2C114.174852&amp;destination=22.298655%2C114.174852&amp;travelmode=walking&amp;waypoints=22.281946%2C114.154245%7C22.283871%2C114.150158%7C22.277720%2C114.159550%7C22.277552%2C114.142920%7C22.282078%2C114.189159" target="_blank" rel="noopener">1日のルート</a></p></details></div>
+    <aside class="day-notes"><details class="nb"><summary><span>歩く距離</span><span class="lead">約 <span class="mono">6.0</span> km</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>ルガード・ロード 約2.5km + 中環〜上環の坂道 約2.5km + 移動 約1km</p></details><details class="nb"><summary><span>雨の日案</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>霧・雨ならピークをやめ、上環のカフェか銅鑼湾のモールで過ごして19:15のディナーへ。大館は屋内展示があるので予定どおり</p></details><details class="nb"><summary><span>遅れたら</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>1時間以上遅れたら：文武廟を削る（ピークトラムに乗る時刻は動かさない）</p></details><details class="nb"><summary><span>時間があれば</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>路面電車（トラム）に乗る（上環→銅鑼湾 約40分・2階の最前列）、元宵節の灯籠（会場は康文署が例年1月ごろ発表 <svg class="ic warn" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg>）、銅鑼湾で買い物</p></details></aside>
+  </div>
+  <div class="xrow no-export"><button class="xbtn" type="button" data-x-for="#d3" data-x-label="DAY03">この日を画像で保存</button></div>
+</section>
+<section class="day" id="d4" style="--c:#b8bec8;--ci:#4b5565">
+  <header class="day-h">
+    <p class="day-k"><span class="cdot"></span><span>2月21日（日）</span></p>
+    <h2>香港で点心の朝食、昼の便でハノイへ。ホアンキエム湖・水上人形劇・ビア通り</h2>
+  </header>
+  <div class="day-b">
+    <div class="day-main"><div class="dp"><p class="dp-h">判断 <span class="mono">2/20 21:00</span><span class="dp-w">翌日のサン・フーコック航空が予定どおり飛ぶか</span></p><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><dl><dt>確認</dt><dd>航空会社からのメール・アプリの運航情報、オンラインチェックインの可否</dd><dt>だめなら</dt><dd>欠航・大幅遅延なら航空会社の振替便を確認し、ハノイの宿と水上人形劇に遅れを連絡</dd><dt>締切</dt><dd>カウンター締切（出発60分前の 11:55 想定・予約確認で確定）</dd></dl></div></details></div><ol class="tl"><li class="r k-meal" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">08:00</span><span class="t2">09:15</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">朝食 · 尖沙咀の点心（飲茶）の店<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="meta">代わり：ホテル近くの茶餐廳</p><p class="note">香港の最後の食事。3人で入れる店を前日に決めておく</p></div></details></div></li><li class="r k-free" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">09:15</span><span class="t2">09:30</span></div><div class="rail"><span class="mk"></span></div><div class="w"><p class="what">ホテルをチェックアウト</p></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">09:30</span><span class="t2">10:05</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">タクシーで香港国際空港へ 約35分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=22.298655%2C114.174852&amp;destination=22.312599%2C113.917300&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="地図：タクシーで香港国際空港へ 約35分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">タクシー ホテル（尖沙咀）→香港国際空港 第1ターミナル 約35分 約HK$300＋荷物代（3人で1台）</p><p class="note">空港快線（九龍駅から約22分）でも可。出発の約2時間50分前に空港</p></div></details></div></li><li class="r k-free" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">10:05</span><span class="t2">12:15</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">チェックイン・出国<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">預け23kg込み</p><p class="note">カウンター締切は予約確認で確認（60分前を想定）</p></div></details></div></li><li class="r k-flight"><div class="tm mono"><span class="t1">12:55</span><span class="t2">14:00</span></div><div class="rail"><span class="mk"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" /></svg></span></div><div class="w"><details class="rd"><summary class="what">サン・フーコック航空 香港国際空港→ノイバイ国際空港<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">ハノイ時間 14:00着・時差 −1時間</p></div></details></div></li><li class="r k-free" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">14:00</span><span class="t2">15:00</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">入国・荷物・両替少し・SIM/eSIM確認<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">日本旅券は45日以内ビザ不要</p><p class="note">空港の両替は少額だけ。Grab アプリで車を呼ぶ</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">15:00</span><span class="t2">15:50</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">Grabで旧市街の宿へ 約50分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=21.218892%2C105.804460&amp;destination=21.032744%2C105.853741&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="地図：Grabで旧市街の宿へ 約50分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">Grab（車） ノイバイ国際空港→旧市街の宿 約45〜60分 約30万〜40万ドン/台（目安・要確認）</p></div></details></div></li><li class="r k-free" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">15:50</span><span class="t2">16:30</span></div><div class="rail"><span class="mk"></span></div><div class="w"><p class="what">宿にチェックインして一休み</p></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">16:30</span><span class="t2">16:40</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">徒歩でホアンキエム湖へ 約10分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=21.032744%2C105.853741&amp;destination=21.030727%2C105.852376&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="地図：徒歩でホアンキエム湖へ 約10分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">徒歩 旧市街の宿→ホアンキエム湖 0.4 km · 5分</p></div></details></div></li><li class="r k-anchor" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">16:40</span><span class="t2">18:00</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">ホアンキエム湖・玉山祠・エッグコーヒー<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">湖に浮かぶ赤い橋の祠</p><p class="meta">玉山祠の入場料 要確認 · 営業時間未確認</p><p class="note">玉山祠の閉門時刻は未確認 <svg class="ic warn" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg>。間に合わなければ湖畔の散歩とエッグコーヒーだけ</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">18:00</span><span class="t2">18:10</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">徒歩で水上人形劇場へ 約10分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=21.030727%2C105.852376&amp;destination=21.031704%2C105.853455&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="地図：徒歩で水上人形劇場へ 約10分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">徒歩 ホアンキエム湖→水上人形劇場 0.3 km · 5分</p></div></details></div></li><li class="r k-anchor" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">18:10</span><span class="t2">19:20</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">タンロン水上人形劇<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">18:30開演・約50分</p><p class="meta">約10万〜20万ドン（席による・要確認） · 営業時間 公演は1日数回（例：16:10／17:20／18:30）・約50分。11〜3月の夕方は売り切れが多い · <a href="https://www.vietnamtourism.com/en/thang-long-water-puppet-theatre-in-hanoi-showtimes-tickets-and-how-long-it-lasts" target="_blank" rel="noopener">出典 2026-12-07</a></p><p class="note">飛行機の遅れに備えて18:30の回にした（時刻は予約時に確定）。開演20分前に着いて席へ。事前予約必須</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">19:20</span><span class="t2">19:30</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">徒歩でタヒエン通りへ 約10分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=21.031704%2C105.853455&amp;destination=21.035304%2C105.851985&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="地図：徒歩でタヒエン通りへ 約10分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">徒歩 水上人形劇場→タヒエン通り 0.6 km · 8分</p></div></details></div></li><li class="r k-meal" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">19:30</span><span class="t2">21:30</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">夕食とビアホイ（生ビール）· タヒエン通り（ビア通り）・週末の歩行者天国と夜市<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="meta">代わり：ドンスアン市場周辺の屋台</p><p class="note">週末（金〜日）の夜は湖周辺が歩行者天国。2/21は日曜（時間は要確認）</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">21:30</span><span class="t2">21:40</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">徒歩で旧市街の宿へ 約10分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=21.035304%2C105.851985&amp;destination=21.032744%2C105.853741&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="地図：徒歩で旧市街の宿へ 約10分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">徒歩 タヒエン通り→旧市街の宿 0.4 km · 5分</p></div></details></div></li></ol><details class="maps no-export"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /></svg>ルート地図<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="map-embed" data-src="https://maps.google.com/maps?saddr=21.218892,105.804460&amp;daddr=21.032744,105.853741+to:21.030727,105.852376+to:21.031704,105.853455+to:21.035304,105.851985+to:21.032744,105.853741&amp;dirflg=r&amp;output=embed"><p class="map-ph">地図を読み込み中（オフラインのときは下のリンクから）</p></div></details></div>
+    <aside class="day-notes"><details class="nb"><summary><span>歩く距離</span><span class="lead">約 <span class="mono">3.5</span> km</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>旧市街の徒歩 約2km + 湖畔の散歩 約1.5km</p></details><details class="nb"><summary><span>雨の日案</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>湖の散歩をやめ、宿の近くのカフェでエッグコーヒー。水上人形劇は屋内なので予定どおり</p></details><details class="nb"><summary><span>遅れたら</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>飛行機が遅れたら：ホアンキエム湖を削り、水上人形劇（18:30の回・予約済み）を優先。2時間以上遅れたら劇は翌日以降の回に変更できるか劇場に確認</p></details></aside>
+  </div>
+  <div class="xrow no-export"><button class="xbtn" type="button" data-x-for="#d4" data-x-label="DAY04">この日を画像で保存</button></div>
+</section>
+<section class="day" id="d5" style="--c:#b8bec8;--ci:#4b5565">
+  <header class="day-h">
+    <p class="day-k"><span class="cdot"></span><span>2月22日（月）</span></p>
+    <h2>ドンスアン市場・ホアロー収容所・ロンビエン橋の夕暮れ</h2>
+  </header>
+  <div class="day-b">
+    <div class="day-main"><ol class="tl"><li class="r k-meal" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">08:45</span><span class="t2">09:30</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">朝食 · 旧市街のバインクオン（蒸し春巻き）<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="meta">代わり：フォー</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">09:30</span><span class="t2">09:45</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">徒歩でドンスアン市場へ 約15分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=21.032744%2C105.853741&amp;destination=21.038256%2C105.849671&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="地図：徒歩でドンスアン市場へ 約15分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">徒歩 旧市街の宿→ドンスアン市場 0.9 km · 12分</p></div></details></div></li><li class="r k-anchor" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">09:45</span><span class="t2">11:15</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">ドンスアン市場とハンマー通り<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">ハノイ最大の屋内市場・お土産探し</p><p class="meta">買い物代 · 営業時間未確認</p><p class="note">コーヒー豆・雑貨のお土産はここで。値段は交渉する</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">11:15</span><span class="t2">11:35</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">徒歩で大教会へ 約20分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=21.038256%2C105.849671&amp;destination=21.028648%2C105.848857&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="地図：徒歩で大教会へ 約20分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">徒歩 ドンスアン市場→大教会 約1.1 km · 15分（旧市街を南へ）</p></div></details></div></li><li class="r k-meal" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">11:35</span><span class="t2">13:00</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">昼食 · 大教会周辺のブンチャーとカフェ<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">セント・ジョセフ大聖堂</p><p class="meta">代わり：旧市街のバインミー</p><p class="note">大教会は外観を眺める（中に入れる時間は未確認 <svg class="ic warn" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg>）</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">13:00</span><span class="t2">13:10</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">徒歩でホアロー収容所へ 約10分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=21.028648%2C105.848857&amp;destination=21.025422%2C105.846509&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="地図：徒歩でホアロー収容所へ 約10分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">徒歩 大教会→ホアロー収容所 0.6 km · 8分</p></div></details></div></li><li class="r k-anchor" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">13:10</span><span class="t2">14:30</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">ホアロー収容所<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">フランス統治時代の監獄博物館</p><p class="meta">50,000ドン · 営業時間 毎日 8:00〜17:00（最終入場16:30ごろ）・大人50,000ドン。祝日やテトは変わることがある · <a href="https://www.vietnamtourism.com/en/hoa-lo-prison-in-hanoi-a-visitor-s-guide-to-the-hanoi-hilton" target="_blank" rel="noopener">出典 2026-12-07</a></p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">14:30</span><span class="t2">14:45</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">Grabで旧市街の宿へ 約15分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=21.025422%2C105.846509&amp;destination=21.032744%2C105.853741&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="地図：Grabで旧市街の宿へ 約15分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">Grab（車） ホアロー収容所→旧市街の宿 約10分 約3万ドン</p></div></details></div></li><li class="r k-free" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">14:45</span><span class="t2">16:30</span></div><div class="rail"><span class="mk"></span></div><div class="w"><p class="what">宿で休憩</p></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">16:30</span><span class="t2">16:50</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">徒歩でロンビエン橋へ 約20分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=21.032744%2C105.853741&amp;destination=21.043189%2C105.858185&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="地図：徒歩でロンビエン橋へ 約20分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">徒歩 旧市街の宿→ロンビエン橋 約1.3 km · 20分</p></div></details></div></li><li class="r k-anchor" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">16:50</span><span class="t2">18:00</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">ロンビエン橋を歩いて夕暮れの紅河を見る<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">フランス統治時代の鉄橋</p><p class="meta">無料</p><p class="note">歩道は狭く、横をバイクが通る。日没は17:57</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">18:00</span><span class="t2">18:20</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">徒歩でチャーカー通りへ 約20分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=21.043189%2C105.858185&amp;destination=21.035706%2C105.849192&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="地図：徒歩でチャーカー通りへ 約20分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">徒歩 ロンビエン橋→チャーカー通り 1.3 km · 20分</p></div></details></div></li><li class="r k-meal" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">18:20</span><span class="t2">19:45</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">夕食 · チャーカー<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">ハノイ名物の魚のディル炒め</p><p class="meta">代わり：旧市街の屋台</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">19:45</span><span class="t2">19:55</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">徒歩で旧市街の宿へ 約10分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=21.035706%2C105.849192&amp;destination=21.032744%2C105.853741&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="地図：徒歩で旧市街の宿へ 約10分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">徒歩 チャーカー通り→旧市街の宿 0.7 km · 10分</p></div></details></div></li></ol><details class="maps no-export"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /></svg>ルート地図<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="map-embed" data-src="https://maps.google.com/maps?saddr=21.032744,105.853741&amp;daddr=21.038256,105.849671+to:21.028648,105.848857+to:21.025422,105.846509+to:21.032744,105.853741+to:21.043189,105.858185+to:21.035706,105.849192+to:21.032744,105.853741&amp;dirflg=r&amp;output=embed"><p class="map-ph">地図を読み込み中（オフラインのときは下のリンクから）</p></div><p class="map-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=21.032744%2C105.853741&amp;destination=21.032744%2C105.853741&amp;travelmode=walking&amp;waypoints=21.038256%2C105.849671%7C21.028648%2C105.848857%7C21.025422%2C105.846509%7C21.032744%2C105.853741%7C21.043189%2C105.858185%7C21.035706%2C105.849192" target="_blank" rel="noopener">1日のルート</a></p></details></div>
+    <aside class="day-notes"><details class="nb"><summary><span>歩く距離</span><span class="lead">約 <span class="mono">7.0</span> km</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>徒歩区間 約5.5km（道なり）+ 市場・館内 約1.5km</p></details><details class="nb"><summary><span>雨の日案</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>ロンビエン橋をやめ、旧市街のカフェで休む。市場と収容所は屋内なので予定どおり</p></details><details class="nb"><summary><span>遅れたら</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>1時間以上遅れたら：宿での休憩を短くする（ロンビエン橋は日没に合わせる）</p></details><details class="nb"><summary><span>時間があれば</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>マーマイ通りの古民家（87 Mã Mây・ドンスアン市場から徒歩10分）、ベトナム女性博物館（ホアロー収容所から徒歩10分・月曜の開館は要確認 <svg class="ic warn" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg>）</p></details></aside>
+  </div>
+  <div class="xrow no-export"><button class="xbtn" type="button" data-x-for="#d5" data-x-label="DAY05">この日を画像で保存</button></div>
+</section>
+<section class="day" id="d6" style="--c:#b8bec8;--ci:#4b5565">
+  <header class="day-h">
+    <p class="day-k"><span class="cdot"></span><span>2月23日（火）</span></p>
+    <h2>文廟・トレインストリート・西湖の夕方</h2>
+  </header>
+  <div class="day-b">
+    <div class="day-main"><ol class="tl"><li class="r k-meal" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">08:45</span><span class="t2">09:30</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">朝食 · 旧市街のフォー<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="meta">代わり：バインミー</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">09:30</span><span class="t2">09:50</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">Grabで文廟へ 約20分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=21.032744%2C105.853741&amp;destination=21.028790%2C105.835953&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="地図：Grabで文廟へ 約20分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">Grab（車） 旧市街の宿→文廟 約15分 約5万ドン</p></div></details></div></li><li class="r k-anchor" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">09:50</span><span class="t2">11:20</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">文廟<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">ベトナム最古の大学・孔子廟</p><p class="meta">70,000ドン · 営業時間 8:00〜17:00（最終入場16:30）・大人70,000ドン・窓口は現金のみ · <a href="https://www.vietnamtourism.com/en/temple-of-literature-in-hanoi-tickets-dress-code-and-what-to-look-at" target="_blank" rel="noopener">出典 2026-12-07</a></p></div></details></div></li><li class="r k-meal" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">11:20</span><span class="t2">12:30</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">昼食 · 文廟周辺のブンチャー<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">炭火焼き豚つけ麺</p><p class="meta">代わり：旧市街のブンチャー</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">12:30</span><span class="t2">12:45</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">Grabでトレインストリートへ 約15分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=21.028790%2C105.835953&amp;destination=21.030153%2C105.844069&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="地図：Grabでトレインストリートへ 約15分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">Grab（車） 文廟→トレインストリート 約10分 約4万ドン</p></div></details></div></li><li class="r k-anchor" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">12:45</span><span class="t2">13:30</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">トレインストリート<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">線路沿いのカフェ通り</p><p class="meta">カフェ代のみ</p><p class="note">当局は観光客を入れないよう指導している（2025年3月の観光局の通知）。2026年2月に列車の本数が減らされた。警察の指示に従い、線路の上に立たない。入れなければ眺めるだけで切り上げる</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">13:30</span><span class="t2">13:45</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">徒歩で旧市街の宿へ 約15分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=21.030153%2C105.844069&amp;destination=21.032744%2C105.853741&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="地図：徒歩で旧市街の宿へ 約15分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">徒歩 トレインストリート→旧市街の宿 1.0 km · 15分</p></div></details></div></li><li class="r k-free" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">13:45</span><span class="t2">15:45</span></div><div class="rail"><span class="mk"></span></div><div class="w"><p class="what">宿で休憩</p></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">15:45</span><span class="t2">16:05</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">Grabで鎮国寺へ 約20分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=21.032744%2C105.853741&amp;destination=21.047884%2C105.836838&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="地図：Grabで鎮国寺へ 約20分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">Grab（車） 旧市街の宿→鎮国寺 約20分 約6万ドン</p></div></details></div></li><li class="r k-anchor" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">16:05</span><span class="t2">17:30</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">鎮国寺と西湖の夕方<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">西湖に浮かぶ赤い塔の寺</p><p class="meta">無料 · 営業時間未確認</p><p class="note">寺は夕方に閉まる可能性あり（時間未確認 <svg class="ic warn" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg>）。閉まっていたら湖畔から塔を眺める。日没は17:58</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">17:30</span><span class="t2">17:45</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">徒歩でグーサー通りへ 約15分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=21.047884%2C105.836838&amp;destination=21.046418%2C105.842434&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="地図：徒歩でグーサー通りへ 約15分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">徒歩 鎮国寺→グーサー通り 約0.8 km · 10分（チュックバック湖沿い）</p></div></details></div></li><li class="r k-meal" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">17:45</span><span class="t2">19:30</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">夕食 · グーサー通りのフォー・クオン（米粉の生春巻き）<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">チュックバック湖畔</p><p class="meta">代わり：旧市街のフォー</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">19:30</span><span class="t2">19:45</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">Grabで旧市街の宿へ 約15分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=21.046418%2C105.842434&amp;destination=21.032744%2C105.853741&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="地図：Grabで旧市街の宿へ 約15分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">Grab（車） グーサー通り→旧市街の宿 約15分 約5万ドン</p></div></details></div></li></ol><details class="maps no-export"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /></svg>ルート地図<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="map-embed" data-src="https://maps.google.com/maps?saddr=21.032744,105.853741&amp;daddr=21.028790,105.835953+to:21.030153,105.844069+to:21.032744,105.853741+to:21.047884,105.836838+to:21.046418,105.842434+to:21.032744,105.853741&amp;dirflg=r&amp;output=embed"><p class="map-ph">地図を読み込み中（オフラインのときは下のリンクから）</p></div><p class="map-links"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=21.032744%2C105.853741&amp;destination=21.032744%2C105.853741&amp;travelmode=walking&amp;waypoints=21.028790%2C105.835953%7C21.030153%2C105.844069%7C21.032744%2C105.853741%7C21.047884%2C105.836838%7C21.046418%2C105.842434" target="_blank" rel="noopener">1日のルート</a></p></details></div>
+    <aside class="day-notes"><details class="nb"><summary><span>歩く距離</span><span class="lead">約 <span class="mono">5.0</span> km</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>徒歩区間 約2km + 文廟の中 約1.5km + 西湖の散歩 約1.5km</p></details><details class="nb"><summary><span>雨の日案</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>トレインストリートと西湖をやめ、旧市街のカフェで休む。2/24（民族学博物館・屋内展示が中心）と日を入れ替えてもよい</p></details><details class="nb"><summary><span>遅れたら</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>1時間以上遅れたら：トレインストリートを削る</p></details><details class="nb"><summary><span>時間があれば</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>一柱寺とホーチミン廟の外観（バーディン広場・文廟からGrabで約10分）。廟の中の見学は冬は朝だけなので今回は外した</p></details></aside>
+  </div>
+  <div class="xrow no-export"><button class="xbtn" type="button" data-x-for="#d6" data-x-label="DAY06">この日を画像で保存</button></div>
+</section>
+<section class="day" id="d7" style="--c:#b8bec8;--ci:#4b5565">
+  <header class="day-h">
+    <p class="day-k"><span class="cdot"></span><span>2月24日（水）</span></p>
+    <h2>民族学博物館とバッチャン陶器村</h2>
+  </header>
+  <div class="day-b">
+    <div class="day-main"><ol class="tl"><li class="r k-meal" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">08:30</span><span class="t2">09:30</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">朝食 · 旧市街のバインミー<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="meta">代わり：フォー</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">09:30</span><span class="t2">10:05</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">Grabでベトナム民族学博物館へ 約35分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=21.032744%2C105.853741&amp;destination=21.040077%2C105.798840&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="地図：Grabでベトナム民族学博物館へ 約35分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">Grab（車） 旧市街の宿→ベトナム民族学博物館 約30分 約10万〜12万ドン/台（目安）</p></div></details></div></li><li class="r k-anchor" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">10:05</span><span class="t2">12:15</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">ベトナム民族学博物館<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">54の民族の暮らし・屋外に高床式の家などの伝統家屋</p><p class="meta">40,000ドン · 営業時間 8:30〜17:30・月曜とテト休館・大人40,000ドン（博物館の公式サイト） · <a href="https://vme-en.vass.gov.vn/" target="_blank" rel="noopener">出典 2026-12-07</a></p><p class="note">月曜休館なので水曜のこの日に入れた。館内で水上人形劇の上演がある日もある（別料金・未確認 <svg class="ic warn" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg>）</p></div></details></div></li><li class="r k-meal" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">12:15</span><span class="t2">13:15</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">昼食 · 博物館の周り（カウザイ地区）のフォー・コムガー<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="meta">代わり：館内のカフェ</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">13:15</span><span class="t2">14:05</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">Grabでバッチャン陶器村へ 約50分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=21.040077%2C105.798840&amp;destination=20.990085%2C105.913016&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="地図：Grabでバッチャン陶器村へ 約50分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">Grab（車） ベトナム民族学博物館→バッチャン陶器村 約45〜50分 約25万〜30万ドン/台（目安）</p></div></details></div></li><li class="r k-anchor" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">14:05</span><span class="t2">16:30</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">バッチャン陶器村<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">陶器市場・ろくろ体験・器の買い物</p><p class="meta">村は無料。ろくろ体験 2万ドン〜/人、陶磁器博物館 6万〜7万ドン · 営業時間 店は多くが 8:00〜17:30 ごろ・毎日。ろくろ体験は 20,000ドン/人から（店による） · <a href="https://www.vietnamairlines.com/us/en/useful-information/travel-guide/bat-trang-ceramic-village" target="_blank" rel="noopener">出典 2026-12-07</a></p><p class="note">作品は焼き上がりに48時間以上かかるので、持ち帰れるのは素焼き前の体験品か買った器。値段は最初の言い値の2/3くらいを目安に交渉</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">16:30</span><span class="t2">17:15</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">Grabで旧市街の宿へ 約45分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=20.990085%2C105.913016&amp;destination=21.032744%2C105.853741&amp;travelmode=driving" target="_blank" rel="noopener" aria-label="地図：Grabで旧市街の宿へ 約45分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">Grab（車） バッチャン陶器村→旧市街の宿 約40〜45分 約20万〜25万ドン/台（目安）</p></div></details></div></li><li class="r k-free" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">17:15</span><span class="t2">18:30</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">宿で休憩・荷造り<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">翌朝9時に空港へ出発</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">18:30</span><span class="t2">18:40</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">徒歩でハンブオム通りへ 約10分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=21.032744%2C105.853741&amp;destination=21.036499%2C105.850535&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="地図：徒歩でハンブオム通りへ 約10分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">徒歩 旧市街の宿→ハンブオム通り 0.5 km · 8分</p></div></details></div></li><li class="r k-meal" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">18:40</span><span class="t2">20:15</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">夕食 · ハノイ最後の夜。ハンブオム通り周辺のブンボーナムボー（牛肉の和えそば）・揚げ春巻き<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="meta">代わり：タヒエン通り</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">20:15</span><span class="t2">20:25</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">徒歩で旧市街の宿へ 約10分 <a class="pin" href="https://www.google.com/maps/dir/?api=1&amp;origin=21.036499%2C105.850535&amp;destination=21.032744%2C105.853741&amp;travelmode=walking" target="_blank" rel="noopener" aria-label="地図：徒歩で旧市街の宿へ 約10分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">徒歩 ハンブオム通り→旧市街の宿 0.5 km · 8分</p></div></details></div></li></ol><details class="maps no-export"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /></svg>ルート地図<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="map-embed" data-src="https://maps.google.com/maps?saddr=21.032744,105.853741&amp;daddr=21.040077,105.798840+to:20.990085,105.913016+to:21.032744,105.853741+to:21.036499,105.850535+to:21.032744,105.853741&amp;dirflg=r&amp;output=embed"><p class="map-ph">地図を読み込み中（オフラインのときは下のリンクから）</p></div></details></div>
+    <aside class="day-notes"><details class="nb"><summary><span>歩く距離</span><span class="lead">約 <span class="mono">5.0</span> km</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>博物館の屋内外 約2km + 陶器村の散歩 約2km + 旧市街 約1km</p></details><details class="nb"><summary><span>雨の日案</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>民族学博物館は屋外の伝統家屋を短くして屋内展示を中心に。バッチャンは屋根のある陶器市場を中心に回る</p></details><details class="nb"><summary><span>遅れたら</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>1時間以上遅れたら：バッチャンを陶器市場だけにして早めに戻る</p></details></aside>
+  </div>
+  <div class="xrow no-export"><button class="xbtn" type="button" data-x-for="#d7" data-x-label="DAY07">この日を画像で保存</button></div>
+</section>
+<section class="day" id="d8" style="--c:#b8bec8;--ci:#4b5565">
+  <header class="day-h">
+    <p class="day-k"><span class="cdot"></span><span>2月25日（木）</span></p>
+    <h2>昼の便で上海へ。南京東路で夕食、外灘の夜景</h2>
+  </header>
+  <div class="day-b">
+    <div class="day-main"><ol class="tl"><li class="r k-meal" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">08:00</span><span class="t2">08:40</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">朝食 · 旧市街のフォー<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">ハノイ最後の食事</p><p class="meta">代わり：バインミー</p></div></details></div></li><li class="r k-free" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">08:40</span><span class="t2">09:00</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">宿をチェックアウト<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="note">Airbnb のチェックアウト時刻は予約時に確認。お土産（コーヒー豆など）は 2/23 か 2/24 の夜に買っておく</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">09:00</span><span class="t2">10:00</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">Grabでノイバイ国際空港へ 約60分<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">Grab（車） 旧市街の宿→ノイバイ国際空港 約45〜60分 約30万〜40万ドン/台</p><p class="note">出発の約3時間15分前に空港。Grab アプリで呼ぶ</p></div></details></div></li><li class="r k-free" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">10:00</span><span class="t2">12:45</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">チェックイン・出国<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">預け23kg込み</p><p class="note">吉祥航空のカウンター締切は予約確認で確認（60分前を想定）。中国の入国カードはオンラインで提出済みにしておく</p></div></details></div></li><li class="r k-flight"><div class="tm mono"><span class="t1">13:15</span><span class="t2">17:15</span></div><div class="rail"><span class="mk"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" /></svg></span></div><div class="w"><details class="rd"><summary class="what">吉祥航空 ノイバイ→上海浦東 第2ターミナル<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">ハノイ時間13:15発、上海時間17:15着・時差 +1時間</p></div></details></div></li><li class="r k-free" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">17:15</span><span class="t2">18:15</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">上海浦東国際空港 着 → 入国審査・荷物<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">日本旅券は30日以内ビザ不要・2028-12-31まで</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">18:15</span><span class="t2">19:15</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">タクシーで宿へ 約60分 <a class="pin" href="https://uri.amap.com/navigation?from=121.804113,31.142736,%E6%B5%A6%E6%9D%B1%E7%A9%BA%E6%B8%AF&amp;to=121.470988,31.233889,%E5%AE%BF%EF%BC%88%E4%BA%BA%E6%B0%91%E5%BA%83%E5%A0%B4%EF%BC%89&amp;mode=car&amp;src=trip-planner" target="_blank" rel="noopener" aria-label="地図：タクシーで宿へ 約60分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">タクシー（正規乗り場） 浦東空港→宿（人民広場） 約60分（夕方の渋滞） 約150〜180元（目安）</p><p class="note">白タクの客引きは無視。DiDi（滴滴）でも可。地下鉄2号線なら約70分・7元</p></div></details></div></li><li class="r k-free" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">19:15</span><span class="t2">19:30</span></div><div class="rail"><span class="mk"></span></div><div class="w"><p class="what">宿にチェックイン</p></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">19:30</span><span class="t2">19:45</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">徒歩で南京東路へ 約15分 <a class="pin" href="https://uri.amap.com/navigation?from=121.470988,31.233889,%E5%AE%BF%EF%BC%88%E4%BA%BA%E6%B0%91%E5%BA%83%E5%A0%B4%EF%BC%89&amp;to=121.475302,31.237684,%E5%8D%97%E4%BA%AC%E6%9D%B1%E8%B7%AF&amp;mode=walk&amp;src=trip-planner" target="_blank" rel="noopener" aria-label="地図：徒歩で南京東路へ 約15分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">徒歩 宿（人民広場）→南京東路 0.6 km · 10分</p></div></details></div></li><li class="r k-meal" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">19:45</span><span class="t2">21:00</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">夕食 · 南京東路の歩行者天国周辺（上海料理）<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="meta">代わり：黄河路の食堂</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">21:00</span><span class="t2">21:15</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">徒歩で外灘へ 約15分 <a class="pin" href="https://uri.amap.com/navigation?from=121.475302,31.237684,%E5%8D%97%E4%BA%AC%E6%9D%B1%E8%B7%AF&amp;to=121.487632,31.235336,%E5%A4%96%E7%81%98&amp;mode=walk&amp;src=trip-planner" target="_blank" rel="noopener" aria-label="地図：徒歩で外灘へ 約15分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">徒歩 南京東路→外灘 1.2 km · 15分</p></div></details></div></li><li class="r k-anchor" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">21:15</span><span class="t2">22:00</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">外灘（バンド）の夜景<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">対岸の浦東のビル群</p><p class="meta">無料</p><p class="note">ライトアップの終了時刻は未確認 <svg class="ic warn" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg>（22時ごろとされる）。早めに着くのが安全</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">22:00</span><span class="t2">22:20</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">地下鉄で宿へ 約20分 <a class="pin" href="https://uri.amap.com/navigation?from=121.487632,31.235336,%E5%A4%96%E7%81%98&amp;to=121.470988,31.233889,%E5%AE%BF%EF%BC%88%E4%BA%BA%E6%B0%91%E5%BA%83%E5%A0%B4%EF%BC%89&amp;mode=bus&amp;src=trip-planner" target="_blank" rel="noopener" aria-label="地図：地下鉄で宿へ 約20分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">地下鉄 2号線で1駅 3元（徒歩なら約25分） · 外灘→宿（人民広場）</p></div></details></div></li></ol><details class="maps no-export"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /></svg>ルート地図<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="map-embed" data-src="https://maps.google.com/maps?saddr=31.142736,121.804113&amp;daddr=31.233889,121.470988+to:31.237684,121.475302+to:31.235336,121.487632+to:31.233889,121.470988&amp;dirflg=r&amp;output=embed"><p class="map-ph">地図を読み込み中（オフラインのときは下のリンクから）</p></div></details></div>
+    <aside class="day-notes"><details class="nb"><summary><span>歩く距離</span><span class="lead">約 <span class="mono">3.0</span> km</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>南京東路〜外灘 約2km + 空港内 約1km</p></details><details class="nb"><summary><span>雨の日案</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>外灘は2/26の陸家嘴側からも見えるので、雨なら夕食後は宿へ。南京東路の屋内のデパートやフードコートで夕食</p></details><details class="nb"><summary><span>遅れたら</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>飛行機が遅れたら：外灘を削る（2/26に浦東側から見られる）。夕食は宿の近くで</p></details></aside>
+  </div>
+  <div class="xrow no-export"><button class="xbtn" type="button" data-x-for="#d8" data-x-label="DAY08">この日を画像で保存</button></div>
+</section>
+<section class="day" id="d9" style="--c:#b8bec8;--ci:#4b5565">
+  <header class="day-h">
+    <p class="day-k"><span class="cdot"></span><span>2月26日（金）</span></p>
+    <h2>豫園・小籠包・田子坊・上海タワーの夕景</h2>
+  </header>
+  <div class="day-b">
+    <div class="day-main"><ol class="tl"><li class="r k-meal" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">08:45</span><span class="t2">09:30</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">朝食 · 黄河路（人民広場北側）の生煎包（焼き小籠包）<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="meta">代わり：宿の近くの麺の店</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">09:30</span><span class="t2">09:50</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">地下鉄で豫園へ 約20分 <a class="pin" href="https://uri.amap.com/navigation?from=121.470988,31.233889,%E5%AE%BF%EF%BC%88%E4%BA%BA%E6%B0%91%E5%BA%83%E5%A0%B4%EF%BC%89&amp;to=121.487975,31.228927,%E8%B1%AB%E5%9C%92&amp;mode=bus&amp;src=trip-planner" target="_blank" rel="noopener" aria-label="地図：地下鉄で豫園へ 約20分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">地下鉄 宿（人民広場）→豫園 約15分 3〜4元（乗換あり・高徳地図で確認）</p></div></details></div></li><li class="r k-anchor" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">09:50</span><span class="t2">11:20</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">豫園（明代の庭園）<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="meta">30元（2025年の閑散期料金） · 営業時間 火〜日 9:00〜16:30・月曜休園・大人30元（2025年の資料） · <a href="https://www.dahepiao.com/lvyounews1/20250318506838.html" target="_blank" rel="noopener">出典 2026-12-07</a></p><p class="note">午前中のほうが空いている。豫園灯会は2027年は元宵節（2/20）までの可能性が高く、2/26には終わっていそう <svg class="ic warn" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg></p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">11:20</span><span class="t2">11:25</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">徒歩で豫園商城へ 約5分 <a class="pin" href="https://uri.amap.com/navigation?from=121.487975,31.228927,%E8%B1%AB%E5%9C%92&amp;to=121.488191,31.227879,%E8%B1%AB%E5%9C%92%E5%95%86%E5%9F%8E&amp;mode=walk&amp;src=trip-planner" target="_blank" rel="noopener" aria-label="地図：徒歩で豫園商城へ 約5分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">徒歩 豫園→豫園商城 0.2 km · 5分</p></div></details></div></li><li class="r k-meal" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">11:25</span><span class="t2">12:40</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">豫園商城・城隍廟で小籠包<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="meta">代わり：周辺の小吃店</p><p class="note">有名店は昼に行列ができるので早めに</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">12:40</span><span class="t2">13:00</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">タクシーで田子坊へ 約20分 <a class="pin" href="https://uri.amap.com/navigation?from=121.488191,31.227879,%E8%B1%AB%E5%9C%92%E5%95%86%E5%9F%8E&amp;to=121.464104,31.210340,%E7%94%B0%E5%AD%90%E5%9D%8A&amp;mode=car&amp;src=trip-planner" target="_blank" rel="noopener" aria-label="地図：タクシーで田子坊へ 約20分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">タクシー／DiDi 豫園商城→田子坊 約15分 約20元</p></div></details></div></li><li class="r k-anchor" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">13:00</span><span class="t2">15:00</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">田子坊<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">路地裏の雑貨店・カフェ</p><p class="meta">無料</p><p class="note">寒い日（最低4℃前後）なのでカフェでゆっくり休む</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">15:00</span><span class="t2">15:35</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">タクシーで上海タワーへ 約35分 <a class="pin" href="https://uri.amap.com/navigation?from=121.464104,31.210340,%E7%94%B0%E5%AD%90%E5%9D%8A&amp;to=121.501254,31.235650,%E4%B8%8A%E6%B5%B7%E3%82%BF%E3%83%AF%E3%83%BC&amp;mode=car&amp;src=trip-planner" target="_blank" rel="noopener" aria-label="地図：タクシーで上海タワーへ 約35分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">タクシー／DiDi 田子坊→上海タワー（陸家嘴） 約30分 約40元</p></div></details></div></li><li class="r k-anchor" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">15:35</span><span class="t2">18:00</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">上海タワー展望台（地上約546m）で昼から夕暮れの眺め<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="meta">180元（2025年の資料・要確認） · 営業時間未確認</p><p class="note">営業時間は 8:30〜22:00 とする資料あり（未確認 <svg class="ic warn" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg>）。日没は17:49なので、明るいうちに入って夕景まで見る</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">18:00</span><span class="t2">18:25</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">地下鉄で雲南南路へ 約25分 <a class="pin" href="https://uri.amap.com/navigation?from=121.501254,31.235650,%E4%B8%8A%E6%B5%B7%E3%82%BF%E3%83%AF%E3%83%BC&amp;to=121.476890,31.228704,%E9%9B%B2%E5%8D%97%E5%8D%97%E8%B7%AF&amp;mode=bus&amp;src=trip-planner" target="_blank" rel="noopener" aria-label="地図：地下鉄で雲南南路へ 約25分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">地下鉄 2号線 陸家嘴→人民広場 3駅 4元＋徒歩10分</p></div></details></div></li><li class="r k-meal" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">18:25</span><span class="t2">19:50</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">夕食 · 雲南南路の美食街<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">人民広場の南東・上海の食堂や火鍋</p><p class="meta">代わり：南京東路の上海料理</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">19:50</span><span class="t2">20:00</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">徒歩で宿へ 約10分 <a class="pin" href="https://uri.amap.com/navigation?from=121.476890,31.228704,%E9%9B%B2%E5%8D%97%E5%8D%97%E8%B7%AF&amp;to=121.470988,31.233889,%E5%AE%BF%EF%BC%88%E4%BA%BA%E6%B0%91%E5%BA%83%E5%A0%B4%EF%BC%89&amp;mode=walk&amp;src=trip-planner" target="_blank" rel="noopener" aria-label="地図：徒歩で宿へ 約10分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">徒歩 雲南南路→宿（人民広場） 0.8 km · 10分</p></div></details></div></li></ol><details class="maps no-export"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /></svg>ルート地図<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="map-embed" data-src="https://maps.google.com/maps?saddr=31.233889,121.470988&amp;daddr=31.228927,121.487975+to:31.227879,121.488191+to:31.210340,121.464104+to:31.235650,121.501254+to:31.228704,121.476890+to:31.233889,121.470988&amp;dirflg=r&amp;output=embed"><p class="map-ph">地図を読み込み中（オフラインのときは下のリンクから）</p></div></details></div>
+    <aside class="day-notes"><details class="nb"><summary><span>歩く距離</span><span class="lead">約 <span class="mono">6.0</span> km</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>徒歩区間 約1.5km + 豫園・田子坊の中 約3km + 展望台と駅まで 約1.5km</p></details><details class="nb"><summary><span>雨の日案</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>豫園は雨でも可。田子坊を短くし、上海博物館（人民広場・時間と予約方法は未確認 <svg class="ic warn" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg>）へ。雨や霧で上海タワーの眺めが悪い日は展望台をやめる</p></details><details class="nb"><summary><span>遅れたら</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>1時間以上遅れたら：田子坊を短くする（上海タワーは日没前に入る）</p></details><details class="nb"><summary><span>時間があれば</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>新天地（石庫門の街並み・田子坊から徒歩20分）、陸家嘴の川沿い（上海タワーから徒歩15分・2/25と逆側から外灘の夜景）</p></details></aside>
+  </div>
+  <div class="xrow no-export"><button class="xbtn" type="button" data-x-for="#d9" data-x-label="DAY09">この日を画像で保存</button></div>
+</section>
+<section class="day" id="d10" style="--c:#b8bec8;--ci:#4b5565">
+  <header class="day-h">
+    <p class="day-k"><span class="cdot"></span><span>2月27日（土）</span></p>
+    <h2>上海ディズニーランド（終日）</h2>
+  </header>
+  <div class="day-b">
+    <div class="day-main"><ol class="tl"><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">07:00</span><span class="t2">08:10</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">地下鉄で上海ディズニーランドへ 約70分 <a class="pin" href="https://uri.amap.com/navigation?from=121.470988,31.233889,%E5%AE%BF%EF%BC%88%E4%BA%BA%E6%B0%91%E5%BA%83%E5%A0%B4%EF%BC%89&amp;to=121.656283,31.146252,%E4%B8%8A%E6%B5%B7%E3%83%87%E3%82%A3%E3%82%BA%E3%83%8B%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%89&amp;mode=bus&amp;src=trip-planner" target="_blank" rel="noopener" aria-label="地図：地下鉄で上海ディズニーランドへ 約70分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">地下鉄 宿（人民広場）→上海ディズニーランド（11号線 迪士尼駅）約60〜75分 乗換1回 約7元（高徳地図で確認）</p><p class="note">開園前に着くよう早めに出る。朝食はコンビニで買って移動中に</p></div></details></div></li><li class="r k-anchor" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">08:15</span><span class="t2">20:30</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">上海ディズニーランド<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">トロン・ライトサイクル、パイレーツ・オブ・カリビアン、ズートピアなど</p><p class="meta">1日券 475〜799元（約1.1万〜1.9万円）。土曜は高めになりやすい · 営業時間 変動価格 475〜799元/日（2027年2月の日別価格は未公開）・開園時間は未確認 <svg class="ic warn" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg> · <a href="https://magic-tips.app/zh/zhinan/shanghai-disney-resort/budget-shanghai-disney-resort-prices-saving-tips" target="_blank" rel="noopener">出典 2026-12-07</a></p><p class="note">公式アプリで実名（パスポート番号）購入。入園時にパスポートが必要。寒い日なので重ね着で</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">20:30</span><span class="t2">21:45</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">地下鉄で宿へ 約75分 <a class="pin" href="https://uri.amap.com/navigation?from=121.656283,31.146252,%E4%B8%8A%E6%B5%B7%E3%83%87%E3%82%A3%E3%82%BA%E3%83%8B%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%89&amp;to=121.470988,31.233889,%E5%AE%BF%EF%BC%88%E4%BA%BA%E6%B0%91%E5%BA%83%E5%A0%B4%EF%BC%89&amp;mode=bus&amp;src=trip-planner" target="_blank" rel="noopener" aria-label="地図：地下鉄で宿へ 約75分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">地下鉄 上海ディズニーランド→宿（人民広場）約60〜75分</p><p class="note">閉園直後の駅は混むので少しずらすのも可</p></div></details></div></li></ol><details class="maps no-export"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /></svg>ルート地図<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="map-embed" data-src="https://maps.google.com/maps?saddr=31.233889,121.470988&amp;daddr=31.146252,121.656283+to:31.233889,121.470988&amp;dirflg=r&amp;output=embed"><p class="map-ph">地図を読み込み中（オフラインのときは下のリンクから）</p></div></details></div>
+    <aside class="day-notes"><details class="nb"><summary><span>歩く距離</span><span class="lead">約 <span class="mono">10.0</span> km</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>園内 約9km（テーマパークの目安）+ 駅まで 約1km</p></details><details class="nb"><summary><span>雨の日案</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>雨でも決行（屋内のアトラクションとショーを中心に）。雨具は園外で用意</p></details><details class="nb"><summary><span>遅れたら</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>疲れたら夜のショーを見ずに早めに帰る（地下鉄の最終は要確認 <svg class="ic warn" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg>）</p></details></aside>
+  </div>
+  <div class="xrow no-export"><button class="xbtn" type="button" data-x-for="#d10" data-x-label="DAY10">この日を画像で保存</button></div>
+</section>
+<section class="day" id="d11" style="--c:#b8bec8;--ci:#4b5565">
+  <header class="day-h">
+    <p class="day-k"><span class="cdot"></span><span>2月28日（日）</span></p>
+    <h2>南京東路でお土産、リニアで空港へ</h2>
+  </header>
+  <div class="day-b">
+    <div class="day-main"><ol class="tl"><li class="r k-meal" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">09:00</span><span class="t2">09:45</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">朝食 · 宿の近くの麺の店<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="meta">代わり：コンビニ</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">09:45</span><span class="t2">10:00</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">徒歩で南京東路へ 約15分 <a class="pin" href="https://uri.amap.com/navigation?from=121.470988,31.233889,%E5%AE%BF%EF%BC%88%E4%BA%BA%E6%B0%91%E5%BA%83%E5%A0%B4%EF%BC%89&amp;to=121.475302,31.237684,%E5%8D%97%E4%BA%AC%E6%9D%B1%E8%B7%AF&amp;mode=walk&amp;src=trip-planner" target="_blank" rel="noopener" aria-label="地図：徒歩で南京東路へ 約15分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">徒歩 宿（人民広場）→南京東路 0.8 km · 10分</p></div></details></div></li><li class="r k-free" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">10:00</span><span class="t2">11:30</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">南京東路でお土産<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">第一食品商店など</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">11:30</span><span class="t2">11:45</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">徒歩で宿へ 約15分 <a class="pin" href="https://uri.amap.com/navigation?from=121.475302,31.237684,%E5%8D%97%E4%BA%AC%E6%9D%B1%E8%B7%AF&amp;to=121.470988,31.233889,%E5%AE%BF%EF%BC%88%E4%BA%BA%E6%B0%91%E5%BA%83%E5%A0%B4%EF%BC%89&amp;mode=walk&amp;src=trip-planner" target="_blank" rel="noopener" aria-label="地図：徒歩で宿へ 約15分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">徒歩 南京東路→宿（人民広場） 0.8 km · 10分</p></div></details></div></li><li class="r k-meal" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">11:45</span><span class="t2">12:45</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">チェックアウト・昼食（宿の近く）<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="note">チェックアウト時刻と荷物預かりは予約時に確認</p></div></details></div></li><li class="r k-hop" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">13:00</span><span class="t2">13:35</span></div><div class="rail"></div><div class="w"><details class="rd"><summary class="what">地下鉄で龍陽路駅へ 約35分 <a class="pin" href="https://uri.amap.com/navigation?from=121.470988,31.233889,%E5%AE%BF%EF%BC%88%E4%BA%BA%E6%B0%91%E5%BA%83%E5%A0%B4%EF%BC%89&amp;to=121.553627,31.205672,%E9%BE%8D%E9%99%BD%E8%B7%AF%E9%A7%85&amp;mode=bus&amp;src=trip-planner" target="_blank" rel="noopener" aria-label="地図：地下鉄で龍陽路駅へ 約35分"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">地下鉄 2号線（浦東国際機場方面）人民広場→龍陽路 約25分 4元前後</p></div></details></div></li><li class="r k-flight"><div class="tm mono"><span class="t1">13:45</span><span class="t2">13:55</span></div><div class="rail"><span class="mk"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" /></svg></span></div><div class="w"><details class="rd"><summary class="what">リニアモーターカー 龍陽路駅→浦東空港 約8分 50元 <a class="pin" href="https://uri.amap.com/navigation?from=121.553627,31.205672,%E9%BE%8D%E9%99%BD%E8%B7%AF%E9%A7%85&amp;to=121.804113,31.142736,%E6%B5%A6%E6%9D%B1%E7%A9%BA%E6%B8%AF&amp;mode=bus&amp;src=trip-planner" target="_blank" rel="noopener" aria-label="地図：リニアモーターカー 龍陽路駅→浦東空港 約8分 "><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg></a><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">当日の航空券があれば40元・要確認</p><p class="note">運行時間とターミナルは要確認 <svg class="ic warn" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg></p></div></details></div></li><li class="r k-free" style="--rc:#b8bec8"><div class="tm mono"><span class="t1">14:00</span><span class="t2">16:30</span></div><div class="rail"><span class="mk"></span></div><div class="w"><details class="rd"><summary class="what">チェックイン・出国審査<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">出発3時間半前に到着</p><p class="note">春秋航空日本のカウンター締切は予約確認で確認。春運（帰省ラッシュ）の終盤で混む可能性あり</p></div></details></div></li><li class="r k-flight"><div class="tm mono"><span class="t1">17:30</span><span class="t2">21:30</span></div><div class="rail"><span class="mk"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" /></svg></span></div><div class="w"><details class="rd"><summary class="what">春秋航空日本 上海浦東→成田<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p class="full">日本時間 21:30着</p></div></details></div></li></ol><details class="maps no-export"><summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /></svg>ルート地図<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="map-embed" data-src="https://maps.google.com/maps?saddr=31.233889,121.470988&amp;daddr=31.237684,121.475302+to:31.233889,121.470988+to:31.205672,121.553627+to:31.142736,121.804113&amp;dirflg=r&amp;output=embed"><p class="map-ph">地図を読み込み中（オフラインのときは下のリンクから）</p></div></details></div>
+    <aside class="day-notes"><details class="nb"><summary><span>歩く距離</span><span class="lead">約 <span class="mono">3.5</span> km</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>南京東路の往復 約3km + 駅構内</p></details><details class="nb"><summary><span>雨の日案</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>南京東路の代わりに来福士広場など人民広場周辺の屋内モール</p></details><details class="nb"><summary><span>遅れたら</span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>時間が押したらお土産を空港で買う。13:00 の出発は動かさない</p></details></aside>
+  </div>
+  <div class="xrow no-export"><button class="xbtn" type="button" data-x-for="#d11" data-x-label="DAY11">この日を画像で保存</button></div>
+</section>
+<div class="bm" id="backmatter">
+  <div class="bm-h"><p>付録</p>
+    <button class="xbtn no-export" type="button" data-x-for="#backmatter" data-x-label="付録">付録を画像で保存</button></div>
+  <section class="sec" id="legs"><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" /></svg>航空券・移動</h2><article class="leg"><div class="lg-top"><span class="lg-d mono">2/18</span><span class="lg-r mono">NRT → HKG</span><span class="lg-t mono">20:55 → 翌 01:20</span><span class="lg-c">HK Express</span><span class="lg-p">約23,060円</span><span class="tag">取得済み</span></div><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><dl class="kv"><dt>運賃</dt><dd>約23,060円（追跡していた運賃・実際の支払額は未確認）</dd><dt>荷物</dt><dd>機内持ち込みのみの運賃が基本。20kg預けは1区間約6,000円（既存メモ、要確認）</dd></dl><p>取得済み。ターミナルとチェックイン締切（出発60分前）は予約確認メールで確認</p><p><a href="https://www.hkexpress.com/ja-jp/" target="_blank" rel="noopener">料金を見る</a></p></div></details></article><article class="leg"><div class="lg-top"><span class="lg-d mono">2/21</span><span class="lg-r mono">HKG → HAN</span><span class="lg-t mono">12:55 → 14:00</span><span class="lg-c">サン・フーコック航空</span><span class="lg-p">13,980円</span><span class="tag">未予約</span></div><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><dl class="kv"><dt>運賃</dt><dd>13,980円（1人片道・機内1個＋預け23kg込み・Trip.com 2026-12-07）</dd><dt>荷物</dt><dd>機内持ち込み1個＋預け23kg×1個込み。キャンセル料7,200円〜・変更手数料5,200円（Trip.com の運賃規則）</dd></dl><p>2026-12-07 に乗り換えを決定。HK Express 7:35発に20kgを付けた 14,860円（払い戻し不可）より安く、朝5時に宿を出なくてよい。香港は第1ターミナル。2025年就航の新しい会社なので、運航情報は前日夜に確認。Google Flights では価格表示なし（2つ目の価格源は航空会社の公式サイトで予約時に確認 <svg class="ic warn" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg>）</p><p class="sub">代わりの便</p><p>HK Express 7:35発→8:50着（荷物なし 12,290円／預け20kg 14,860円、Trip.com・Google Flights 11,745円、2026-12-07）／ベトナム航空 14:30発→15:45着 28,110円（預け23kg込み）</p><p><a href="https://jp.trip.com/flights/showfarefirst?dcity=hkg&amp;acity=han&amp;ddate=2027-02-21&amp;triptype=ow&amp;class=y&amp;quantity=3&amp;nonstoponly=on&amp;locale=ja-JP&amp;curr=JPY" target="_blank" rel="noopener">料金を見る</a></p></div></details></article><article class="leg"><div class="lg-top"><span class="lg-d mono">2/25</span><span class="lg-r mono">HAN → PVG</span><span class="lg-t mono">13:15 → 17:15</span><span class="lg-c">吉祥航空</span><span class="lg-p">24,100円</span><span class="tag">未予約</span></div><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><dl class="kv"><dt>運賃</dt><dd>24,100円（1人片道・預け23kg込み・Trip.com 2026-12-07）</dd><dt>荷物</dt><dd>預け23kg込み（Trip.com の表示）。機内持ち込みの条件は予約画面で確認</dd></dl><p>2026-12-07 に乗り換えを決定。VietJet 21:25発（上海着1:15）に20kgを付けた 22,050円との差は約2,000円で、上海に8時間早く着く。浦東は第2ターミナル。Google Flights では価格表示なし（2つ目の価格源は航空会社の公式サイトで予約時に確認 <svg class="ic warn" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg>）</p><p class="sub">代わりの便</p><p>中国国際航空 12:25発→16:30着 25,000円（直行・預け23kg込み）／VietJet 21:25発→翌1:15着（荷物なし 19,170円／20kg 22,050円、Trip.com 2026-12-07）</p><p><a href="https://jp.trip.com/flights/showfarefirst?dcity=han&amp;acity=sha&amp;ddate=2027-02-25&amp;triptype=ow&amp;class=y&amp;quantity=3&amp;nonstoponly=on&amp;locale=ja-JP&amp;curr=JPY" target="_blank" rel="noopener">料金を見る</a></p></div></details></article><article class="leg"><div class="lg-top"><span class="lg-d mono">2/28</span><span class="lg-r mono">PVG → NRT</span><span class="lg-t mono">17:30 → 21:30</span><span class="lg-c">春秋航空日本</span><span class="lg-p">33,209円（1人片道・Google Flights）</span><span class="tag">未予約</span></div><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><dl class="kv"><dt>運賃</dt><dd>33,209円（1人片道・Google Flights（skill の flight_scan.py, 2026-12-07））</dd><dt>荷物</dt><dd>公式サイト（2026-12-07・税込）：ラッキースプリング 33,220円（機内7kgのみ）／スプリング 38,220円（預け20kg込み）。お土産で荷物が増えるならスプリングが楽</dd></dl><p>2026-12-05 の 30,817円 → 12-07 33,209円（約2,400円上昇）。成田21:30着で終電に間に合う便（2026-12-05 に決定済み）。羽田行きの LCC は春秋航空 21:10発→羽田1:05着 28,988円しかなく終電に間に合わないので外した。JAL 羽田行き 18:30発→22:20着は 52,742円。2つ目の価格源：春秋航空公式 33,220円・Trip.com 33,400円（2026-12-07・3つとも差は1%以内）</p><p class="sub">代わりの便</p><p>春秋航空 15:00発→成田18:40着 36,223円／春秋航空日本 8:55発 30,821円（上海最終日がなくなる・2026-12-07）</p><p><a href="https://www.google.com/travel/flights?q=One%20way%20flights%20from%20PVG%20to%20NRT%20on%202027-02-28%20for%203%20adults" target="_blank" rel="noopener">料金を見る</a></p></div></details></article></section>
+  <section class="sec" id="hotels"><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8" />
+  <path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4" />
+  <path d="M12 4v6" />
+  <path d="M2 18h20" /></svg>宿</h2><article class="hotel"><h3>香港 3泊<span class="area">尖沙咀</span></h3><ul><li><p class="ho-n"><a href="https://www.booking.com/searchresults.ja.html?ss=Dash+Living+on+Prat%2C+Tsim+Sha+Tsui%2C+Hong+Kong&amp;checkin=2027-02-18&amp;checkout=2027-02-21&amp;group_adults=6&amp;no_rooms=3" target="_blank" rel="noopener">Dash Living on Prat（2人1室×3室）</a><span class="ho-b">1室1泊 約16,900円</span></p><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>1室1泊 約16,900円（$105・2026-12-05 Google Hotels）</p><p>チェックアウト：未確認 — 予約ページで確認</p><p>荷物預かり：未確認 — 予約時にフロントへ確認</p></div></details></li><li><p class="ho-n"><a href="https://www.booking.com/searchresults.ja.html?ss=Tsim+Sha+Tsui%2C+Hong+Kong&amp;checkin=2027-02-18&amp;checkout=2027-02-21&amp;group_adults=6&amp;no_rooms=3" target="_blank" rel="noopener">楽仕酒店（節約案）</a><span class="ho-b">1室1泊 12,469円</span></p><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>1室1泊 12,469円（2026-12-05 Google Hotels・評価未確認）</p><p>チェックアウト：未確認 — 予約ページで確認</p><p>荷物預かり：未確認</p></div></details></li></ul><details class="more"><summary>選んだ理由<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>スターフェリーとMTRに歩いて行け、空港行きのタクシーも拾いやすい。夜も人通りが多い。到着が2/19 1:20なので2/18から予約（遅着の連絡を入れる）</p></div></details></article><article class="hotel"><h3>ハノイ 4泊<span class="area">旧市街（ホアンキエム区）</span></h3><ul><li><p class="ho-n"><a href="https://www.airbnb.jp/s/Hoan-Kiem--Hanoi--Vietnam/homes?checkin=2027-02-21&amp;checkout=2027-02-25&amp;adults=3" target="_blank" rel="noopener">Airbnb 旧市街のアパート</a><span class="ho-b">4泊 22,396円</span></p><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>4泊 22,396円（2026-12-05 Airbnb）</p><p>チェックアウト：未確認 — ホストに確認</p><p>荷物預かり：未確認 — 2/21朝の荷物預けと2/25の預かりをホストに確認</p></div></details></li><li><p class="ho-n"><a href="https://www.booking.com/searchresults.ja.html?ss=Queen+Cafe+Hotel%2C+Hanoi&amp;checkin=2027-02-21&amp;checkout=2027-02-25&amp;group_adults=3&amp;no_rooms=1" target="_blank" rel="noopener">Queen Cafe Hotel</a><span class="ho-b">1泊 3,689円</span></p><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>1泊 3,689円（2026-12-05 Google Hotels）</p><p>チェックアウト：未確認</p><p>荷物預かり：未確認</p></div></details></li><li><p class="ho-n"><a href="https://www.booking.com/searchresults.ja.html?ss=Hanoi+Vacanza+Premier&amp;checkin=2027-02-21&amp;checkout=2027-02-25&amp;group_adults=3&amp;no_rooms=1" target="_blank" rel="noopener">Hanoi Vacanza Premier</a><span class="ho-b">1泊 9,549円</span></p><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>1泊 9,549円（2026-12-05 Google Hotels）</p><p>チェックアウト：未確認</p><p>荷物預かり：未確認</p></div></details></li></ul><details class="more"><summary>選んだ理由<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>ホアンキエム湖・水上人形劇・ビア通りに歩いて行け。2/22・2/24 の市内観光も旧市街から歩きか Grab で回れる。夜はにぎやかでうるさい部屋もある</p></div></details></article><article class="hotel"><h3>上海 3泊<span class="area">人民広場・南京東路</span></h3><ul><li><p class="ho-n"><a href="https://www.booking.com/searchresults.ja.html?ss=Dayin+International+Youth+Hostel%2C+Shanghai&amp;checkin=2027-02-25&amp;checkout=2027-02-28&amp;group_adults=3&amp;no_rooms=1" target="_blank" rel="noopener">Dayin International Youth Hostel（3人1室）</a><span class="ho-b">1泊 13,267円</span></p><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>1泊 13,267円（2026-12-05 Google Hotels）</p><p>チェックアウト：未確認 — 予約ページで確認</p><p>荷物預かり：未確認 — 外国人の宿泊可否と24時間フロントも確認</p></div></details></li><li><p class="ho-n"><a href="https://www.booking.com/searchresults.ja.html?ss=Holiday+Inn+Express+Shanghai+Xintai&amp;checkin=2027-02-25&amp;checkout=2027-02-28&amp;group_adults=3&amp;no_rooms=1" target="_blank" rel="noopener">Holiday Inn Express Xintai（3人1室）</a><span class="ho-b">1泊 15,929円</span></p><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>1泊 15,929円（2026-12-05 Google Hotels）</p><p>チェックアウト：未確認</p><p>荷物預かり：未確認</p></div></details></li></ul><details class="more"><summary>選んだ理由<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>地下鉄1・2・8号線が使え、外灘・南京東路に歩いて行け、帰りのリニア（2号線で龍陽路）も乗換なし。到着は2/25 19時ごろ。中国では Airbnb は使えない（検索結果ゼロ）</p></div></details></article></section>
+  <section class="sec" id="budget"><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+  <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></svg>予算</h2><p class="lead-total">1人 約244,938円（予備費10%込み・予算20万円）</p><div class="tbl"><table class="budget"><thead><tr><th scope="col">項目</th><th scope="col" class="num">1人あたり</th></tr></thead><tbody><tr><th scope="row">航空券 4区間<details class="more"><summary>内訳<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>日本→香港 23,060円（取得済み・実額未確認）＋候補3区間（Trip.com・Google Flights 2026-12-07）。香港→ハノイ・ハノイ→上海は預け23kg込み、上海→成田は荷物なし（20kg付きは＋5,000円）</p></div></details></th><td class="num mono">94,349円</td></tr><tr><th scope="row">宿 10泊<details class="more"><summary>内訳<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>香港 Dash Living 2人1室 / ハノイ Airbnb / 上海 Dayin 3人1室（2026-12-05 の候補価格）</p></div></details></th><td class="num mono">46,082円</td></tr><tr><th scope="row">空港の行き来<details class="more"><summary>内訳<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>香港タクシー2回・ハノイ Grab 2回・上海の空港タクシーとリニア（いずれも目安）</p></div></details></th><td class="num mono">9,155円</td></tr><tr><th scope="row">市内の交通<details class="more"><summary>内訳<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>MTR・トラム・スターフェリー／Grab（2/24 のバッチャン往復を含む）／上海地下鉄（目安）</p></div></details></th><td class="num mono">7,982円</td></tr><tr><th scope="row">観光・入場<details class="more"><summary>内訳<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>ピークトラム HK$108・ディズニー 639元（475〜799元の中間）・ハノイの入場料（文廟・水上人形劇・ホアロー収容所・民族学博物館・ろくろ体験）・豫園。上海タワー（180元）は含まない</p></div></details></th><td class="num mono">20,714円</td></tr><tr><th scope="row">食費<details class="more"><summary>内訳<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>香港 HK$300/日・ハノイ 40万ドン/日・上海 180元/日（目安。6人ディナーを含む）</p></div></details></th><td class="num mono">37,389円</td></tr><tr><th scope="row">通信（アジア周遊eSIM）<details class="more"><summary>内訳<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>既存メモの目安。中国でもGoogleやLINEが使えるローミング型を選ぶ</p></div></details></th><td class="num mono">3,000円</td></tr><tr><th scope="row">海外旅行保険<details class="more"><summary>内訳<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>クレジットカード付帯で足りれば0円（既存メモの目安）</p></div></details></th><td class="num mono">4,000円</td></tr><tr><th scope="row">予備費（10%）<details class="more"><summary>内訳<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>為替の変動・値上がり・カード手数料（1.5〜3%）の分</p></div></details></th><td class="num mono">22,267円</td></tr><tr class=total><th scope="row">合計（1人）<details class="more"><summary>内訳<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>予算20万円を約44,000円超える。節約案は decisions を参照。換算：1香港ドル=20.56円・1元=24.14円・1ドル=161.05円（frankfurter.dev 2026-12-04）、1万ドン=61.7円（open.er-api.com 2026-12-07）</p></div></details></th><td class="num mono">244,938円</td></tr></tbody></table></div></section>
+  <section class="sec" id="checklist"><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h8" />
+  <path d="M13 12h8" />
+  <path d="M13 19h8" />
+  <path d="m3 17 2 2 4-4" />
+  <path d="m3 7 2 2 4-4" /></svg>チェックリスト</h2><ol class="ck"><li><p class="ck-i">ビザ（visa）・入国条件の確認</p><p class="ck-m">T-14 · 2027-02-04</p><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>期限：T-14 · 2027-02-04（2026-12-07 確認済み、再確認）</p><p>中国：30日以内ビザ免除を2028-12-31まで延長（中国外交部 2026-12-01）／ベトナム：45日以内ビザ免除（決議44/NQ-CP、2025-03-15〜2028-03-14、在日ベトナム大使館）／香港：短期観光はビザ不要。パスポートの残存期間は6か月以上（2027-08-28以降まで）あるか各自確認</p><p><a href="https://www.mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202612/t20261201_12070696.html" target="_blank" rel="noopener">リンク</a></p></div></details></li><li><p class="ck-i">中国のオンライン入国カードを記入（無料）</p><p class="ck-m">2027-02-25</p><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>期限：2027-02-25（上海行きの便に乗る前に）</p><p>国家移民管理局の公式サイト（2025-11-20から全空港で運用）。有料の偽サイトに注意。空港の端末でも記入できる</p><p><a href="https://s.nia.gov.cn/ArrivalCardFillingPC/" target="_blank" rel="noopener">リンク</a></p></div></details></li><li><p class="ck-i">トラベルクリニックで予防接種を相談</p><p class="ck-m">2027-01-07</p><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>期限：2027-01-07（出発の6週間前。遅くとも01-21）</p><p>相談すること：A型肝炎（CDC：3か所とも未接種なら推奨）、腸チフス（ベトナムは「ほとんどの旅行者に推奨」）、麻しん（MMR）の接種歴。この計画では接種の判断や薬の指示はしない</p><p><a href="https://wwwnc.cdc.gov/travel/destinations/traveler/none/vietnam" target="_blank" rel="noopener">リンク</a></p></div></details></li><li><p class="ck-i">航空券3区間を予約</p><p class="ck-m">2026-12-15</p><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>期限：2026-12-15（今すぐ。値上がり中）</p><p>費用：計71,289円/人（2026-12-07）</p><p>サン・フーコック航空 12:55発（香港→ハノイ）・吉祥航空 13:15発（ハノイ→上海）・春秋航空日本 17:30発（上海→成田）。春秋航空日本は2日で2,408円上昇。まとめて払う人を決めて3人分を一度に。上海→成田で荷物を預けるなら「スプリング」運賃（20kg込み・＋5,000円）</p><p><a href="https://jp.trip.com/flights/" target="_blank" rel="noopener">リンク</a></p></div></details></li><li><p class="ck-i">宿を3都市分予約</p><p class="ck-m">2026-12-20</p><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>期限：2026-12-20（航空券が確定したらすぐ）</p><p>香港は 2/18〜2/21（2/19 1:20着でも 2/18 泊で予約し遅着を連絡）、ハノイ 2/21〜2/25、上海 2/25〜2/28（2/25 19時ごろ着）。2〜3週間前に値段を見直す</p></div></details></li><li><p class="ck-i">海外旅行保険</p><p class="ck-m">2027-02-11</p><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>期限：2027-02-11（出発1週間前）</p><p>治療・救援費用の上限、カードで旅行代金を払うと有効になる「利用付帯」かどうかを約款で確認</p></div></details></li><li><p class="ck-i">たびレジに登録</p><p class="ck-m">2027-02-11</p><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>期限：2027-02-11</p><p>3人それぞれ、香港・ベトナム・中国を登録</p><p><a href="https://www.ezairyu.mofa.go.jp/tabireg/" target="_blank" rel="noopener">リンク</a></p></div></details></li><li><p class="ck-i">タンロン水上人形劇のチケット</p><p class="ck-m">2027-02-07</p><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>期限：2027-02-07（2週間前）</p><p>費用：約10万〜20万ドン/人（要確認）</p><p>11〜3月の夕方は売り切れが多い。公式の公演時刻を確認してから買う</p><p><a href="https://www.vietnamtourism.com/en/thang-long-water-puppet-theatre-in-hanoi-showtimes-tickets-and-how-long-it-lasts" target="_blank" rel="noopener">リンク</a></p></div></details></li><li><p class="ck-i">上海ディズニーのチケット</p><p class="ck-m">2027-02-17</p><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>期限：2027-02-17（2月の価格カレンダーが出たらすぐ）</p><p>費用：475〜799元/人（日別の変動価格）</p><p>公式サイトか公式アプリでパスポート番号を入れて購入。2/26（金）のほうが大幅に安ければ日程の入れ替えも検討</p><p><a href="https://www.shanghaidisneyresort.com/" target="_blank" rel="noopener">リンク</a></p></div></details></li><li><p class="ck-i">2/20（元宵節・土曜）の6人ディナーを予約（銅鑼湾）</p><p class="ck-m">2027-02-06</p><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>期限：2027-02-06（2週間前）</p><p>6人が入れる広東料理店。19:15から（夕方にピークへ上がってからタクシーで向かう）。元宵節は混む</p></div></details></li><li><p class="ck-i">Alipay と WeChat Pay を設定し、海外のクレジットカードを登録して少額で試す</p><p class="ck-m">2027-02-04</p><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>期限：2027-02-04</p><p>上海ではほとんどの支払いがスマホ決済。地下鉄も Alipay の乗車コードで乗れる。DiDi は Alipay から使える</p></div></details></li><li><p class="ck-i">T-14 再確認：主要スポットの営業時間・料金、海外安全情報、入国条件、チケット発売日</p><p class="ck-m">T-14 · 2027-02-04</p><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>期限：T-14 · 2027-02-04</p><p>対象：ピークトラム、2027年の元宵綵燈会の会場、香港の新しい光のショー、水上人形劇の公演時刻、豫園と豫園灯会の期間、上海ディズニーの価格と開園時間、上海タワー。航空券は legs 2〜4 の時刻。外務省の危険レベル（香港・ベトナム・中国）</p></div></details></li><li><p class="ck-i">T-7 再確認：3都市の天気予報</p><p class="ck-m">T-7 · 2027-02-11</p><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>期限：T-7 · 2027-02-11</p><p>Open-Meteo の予報で、雨が強い日は雨の日案に差し替える（2/20のピーク、2/22のロンビエン橋、2/26の上海タワー）。上海は最低気温が5℃以下なら屋外を短く</p></div></details></li><li><p class="ck-i">T-3 再確認：ストや運休、空港・地下鉄の案内、予報をもう一度、チケットがスマホにあるか</p><p class="ck-m">T-3 · 2027-02-15</p><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>期限：T-3 · 2027-02-15</p><p>移動日ごとに：2/18 HK Express（成田）、2/21 サン・フーコック航空（香港）、2/25 吉祥航空（ハノイ）、2/28 春秋航空日本（上海浦東）の運航情報</p></div></details></li><li><p class="ck-i">T-1：eSIM の設定、パスポートのコピー、現金、カードの海外利用</p><p class="ck-m">T-1 · 2027-02-17</p><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>期限：T-1 · 2027-02-17</p><p>現金の目安：香港 HK$500・ベトナム 200万ドン・中国 500元（計約3.5万円、現地のATMでも可）。eSIM はアジア周遊のローミング型</p></div></details></li><li><p class="ck-i">途中の再確認 · D+3</p><p class="ck-m">D+3 · 2027-02-21</p><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>期限：D+3 · 2027-02-21</p><p>残りの日について：2/25 吉祥航空と 2/28 春秋航空日本の時刻・締切・ターミナル、女性博物館の月曜開館、<svg class="ic warn" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg> の付いた項目</p></div></details></li><li><p class="ck-i">途中の再確認 · D+7</p><p class="ck-m">D+7 · 2027-02-25</p><details class="more"><summary>詳しく<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><p>期限：D+7 · 2027-02-25</p><p>残りの日について：2/28 春秋航空日本の時刻とカウンター締切、リニアの運行時間、ディズニーの開園時間、上海の天気</p></div></details></li></ol></section>
+  <section class="sec" id="brief"><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></svg>出発前に</h2><div class="bf-list"><details class="bf"><summary>ビザ・入国<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>香港：日本旅券は短期観光ならビザ不要（香港入境事務処の案内）。
+ベトナム：45日以内はビザ不要（決議44/NQ-CP、2025-03-15〜2028-03-14・在日ベトナム大使館）。45日を超える場合は電子ビザ（evisa.gov.vn）。
+中国本土：30日以内はビザ不要。2026-12-01に2028-12-31まで延長（中国外交部の通知）。到着前にオンライン入国カード（s.nia.gov.cn、無料）を記入。
+乗り継ぎはなく、各国に直接入国するので、乗り継ぎ国のビザの問題はない。
+黄熱の予防接種証明書：日本・香港・ベトナム・中国のどれも不要（CDC の各国ページ 2026-12-07）。
+パスポートの残存期間：6か月以上（2027-08-28以降まで）を目安に各自確認。
+出典確認日 2026-12-07。T-14（2027-02-04）にもう一度確認。</p></details><details class="bf"><summary>緊急連絡先<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>緊急番号：香港 999（救急・消防・警察）／ベトナム 救急115・消防114・警察113（ベトナム語のみ）／中国 救急120・消防119・警察110（英国外務省の各国ページ 2026-12-07）
+日本の外務省（領事サービス）：https://www.anzen.mofa.go.jp/ の連絡先をリンク先で確認
+日本の在外公館：在香港総領事館 https://www.hk.emb-japan.go.jp/ ／在ベトナム大使館（ハノイ）https://www.vn.emb-japan.go.jp/ ／在上海総領事館 https://www.shanghai.cn.emb-japan.go.jp/ （住所・電話・受付時間はリンク先で確認）
+保険会社の緊急デスク：番号と証券番号をここに記入 ______。受診の前にまず電話（キャッシュレス受診の病院を案内してもらう）。領収書と診断書をもらう
+パスポートをなくしたら：①警察で紛失届（受理番号をもらう）→②在外公館で「帰国のための渡航書」→③中国では出国時に入国記録の確認がある
+24時間の救急病院（国際部門あり）は各都市で事前にGoogleマップ（中国は高徳地図）で1つ確認しておく <svg class="ic warn" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg>。薬局：香港「藥房」、ベトナム「Nhà thuốc」、中国「药店」</p></details><details class="bf"><summary>治安<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>advisory: 日本の外務省の危険レベルは自動取得できず未確認 <svg class="ic warn" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg>（T-14で anzen.mofa.go.jp を確認）· 参考：米国務省 香港・中国 レベル2、ベトナム レベル1／英国外務省 3か所とも警告なし（2026-12-07）
+詐欺：中国の「お茶・マッサージに誘う詐欺」（親しげな人に店へ連れて行かれ高額請求）。ハノイでは配車アプリの社員を名乗る偽者、客引きのバイクタクシー
+スリ：香港の旺角・女人街、ハノイ旧市街と湖周辺（バイクからのひったくり。スマホとバッグは車道の反対側に）、上海の南京東路・外灘
+タクシー：香港は空港の正規乗り場の赤いタクシー、ハノイは Grab か Xanh SM のアプリ、上海は正規乗り場か DiDi。客引きの車には乗らない
+夜：遅い時間の移動はアプリの車で宿の前まで。ハノイ旧市街の夜は人が多いがバイクに注意
+トラブル時：まず警察で届け出て受理番号をもらう（保険の請求に必要）
+法律・持ち込み：中国はドローンの持ち込み・使用を厳しく規制。軍事施設や警察の撮影はしない。風邪薬などは成分によって持ち込みが制限される国があるので、処方薬は英文の説明書と一緒に箱のまま。帰国時の免税範囲は税関のサイトで確認</p></details><details class="bf"><summary>健康<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>予防接種（CDC）：A型肝炎は3か所とも未接種者に推奨、腸チフスはベトナムで「ほとんどの旅行者に推奨」（香港・中国は条件付き）。麻しん（MMR）の接種歴を確認。トラベルクリニック相談は 2027-01-07〜01-21
+蚊が媒介する病気：デング熱はベトナムで一年中リスクあり（CDC 2026-11-10の注意情報）。ベトナムのマラリアは一部の地域のみで、ハノイは含まれない見込み（CDC の地図で確認）。虫よけを持つ
+水と食べ物：ベトナムと中国は水道水を飲まない。ベトナムでは屋台は加熱した料理を中心に、氷に注意
+狂犬病：ベトナム・中国では犬に狂犬病がある（CDC）。犬や猫に触らない。かまれたら15分洗ってその日のうちに病院へ
+CDC の注意情報：世界的な麻しんの増加（2025-05-28）、デング熱（2026-11-10）。出典 https://wwwnc.cdc.gov/travel/destinations/traveler/none/vietnam ほか（2026-12-07）</p></details><details class="bf"><summary>祝日・行事<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>旧正月は2/6（土）。香港の祝日は2/6・2/8・2/9、中国は春節（date.nager.at 2026-12-07）。旅行の時期は旧正月の約2週間後
+元宵節（旧暦1月15日）は2/20（土）。香港では灯籠の展示があり、6人ディナーの日。祝日ではない
+ベトナムのテト（旧正月）休みは2月上旬で、2/21以降は店はほぼ通常営業の見込み。ただし旧暦1月は寺の参拝シーズンで、郊外の寺が混む
+中国の春運（帰省・Uターンの移動ラッシュ）は例年旧正月の前後約40日で、2/28の帰国日はその終盤にあたる見込み（2027年の期間は未発表）。空港には早めに
+豫園灯会は2026年は元宵節まで開催。2027年は2/20前後で終わるとみられ、2/26には見られない可能性が高い <svg class="ic warn" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg></p></details><details class="bf"><summary>天気・服装<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>香港（2/19〜21）：最高約21℃・最低約15℃、雨の日は15日中5日（過去5年 2022〜26年の実測）。気候モデル平均 最高21℃・最低16℃
+ハノイ（2/21〜25）：最高約22℃・最低約16℃、霧雨の日が多く25日中11日に1mm以上の雨。最高気温は14〜33℃と日によって大きく変わる
+上海（2/26〜28）：最高約14℃・最低約4℃、雨は15日中4日。0℃近くまで下がった日もある → 重ね着・手袋。屋外は短めに
+出典：Open-Meteo（過去5年の実測＋気候モデル3つの平均）· 確認日 2026-12-07。T-7（2027-02-11）に予報で更新
+日の出・日の入りは各日の見出しを参照（sunrise-sunset.org）</p></details><details class="bf"><summary>お金<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>カード払いやATMで「日本円で払うか」と聞かれたら、必ず現地通貨を選ぶ（円建てにすると3〜8%余計にかかる）
+カードの海外事務手数料は多くの場合1.5〜3%。手数料ゼロのカードがなければ予備費で吸収する
+ATMは銀行の中の機械で、回数を減らして多めに引き出す。ベトナムのATMは1回5万〜16.5万ドン程度の手数料と引き出し上限がある（要確認）
+現金の目安：香港 HK$500・ベトナム 200万ドン・中国 500元（計約3.5万円）。ベトナムは現金社会（屋台・市場・チップ代わりの心付け）。2万ドン札と50万ドン札はどちらも青いので桁に注意
+使えるもの：香港はクレジットカードとオクトパス（iPhoneのウォレットにも入る）／ベトナムは Grab がカード払い可、街は現金／中国は Alipay と WeChat Pay に海外カードを登録して使う（街のお店で海外カードはほぼ使えない）</p></details><details class="bf"><summary>通信<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>スマホ：3人の機種がわからないため、iPhone XS 以降や最近の Android（Pixel など）は eSIM が使える。古い機種や中国・香港モデルの iPhone は eSIM 非対応のことがあるので各自確認
+eSIM：アジア周遊のローミング型（日本や香港の回線経由）を選ぶと、中国でも Google・LINE・Instagram が使える。中国の現地SIMや宿のWi-Fiではそれらが使えない。日本で入れて現地で有効化。電話番号付きは不要（宿のホストとの連絡は WhatsApp・Zalo・メール）
+地図：香港・ハノイは Google マップ。上海は Google マップが使えないので高徳地図（Amap、英語表示あり）か Apple マップ。このページの上海のリンクは高徳地図。オフライン用に trip.kml を Organic Maps に入れておく
+コンセント：香港はBF型（変換プラグ必要）。ベトナム・中国は220V で、日本のA型が使える差込口が多い（要確認）
+安全：銀行の二段階認証のSMSが日本の番号に届くようにしておく。スマホをなくしたら「探す」で位置確認・ロック。公衆Wi-Fiでネットバンキングをしない。パスポートと保険証券はクラウドと紙の両方にコピー</p></details><details class="bf"><summary>保険<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>クレジットカード付帯の保険で足りるか、治療・救援費用の上限と「利用付帯」の条件を約款で確認。足りなければ旅行保険に加入（期限 2027-02-11）
+保険会社の24時間緊急デスクの番号を emergency の欄に書いておく</p></details><details class="bf"><summary>荷物<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><p>4区間とも別々の予約（乗り継ぎなし）。日本→香港（HK Express）と上海→成田（春秋航空日本）は LCC で預け荷物は別料金。香港→ハノイ（サン・フーコック航空）とハノイ→上海（吉祥航空）は預け23kg込み
+HK Express：機内持ち込み7kg、20kg預けは1区間約6,000円（既存メモ・要確認）。春秋航空日本：ラッキースプリングは機内7kgのみ、スプリングは預け20kg込み（＋5,000円、公式サイト 2026-12-07）。預け荷物は予約時に買うほうが空港より安い
+10泊を機内持ち込みだけで回るなら、洗濯（ハノイの宿や旧市街のランドリー）を前提にする。お土産が増えるので帰りの便だけ預け荷物を付ける案もある
+モバイルバッテリーは機内持ち込みのみ（容量の上限は各社で確認）。中国の空港は検査が厳しい</p></details></div></section>
+  <section class="sec" id="decisions"><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" /></svg>決めたこと</h2><details class="more"><summary>11件を見る<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><ol class="plain"><li>ルートと泊数はこれまでの決定どおり（香港3泊 → ハノイ4泊 → 上海3泊、日本→香港・上海→日本の片道周遊）。このスキルの推奨（1か所2泊以上・片道周遊）とも合っている</li><li>ツアー（2/22 ハロン湾・2/24 ニンビンの日帰り）は旅程から外し、両日ともハノイ市内の日にした（2026-12-07、利用者が決定）。2/22（月）はホーチミン廟と民族学博物館が休みなので旧市街・ホアロー収容所・女性博物館・ロンビエン橋、2/24（水）は民族学博物館とバッチャン陶器村。ハノイは4泊とも市内泊・ツアーの予約は不要になった</li><li>旅程にゆとりを持たせて作り直した（2026-12-07、利用者が決定）：朝は9〜10時に宿を出る、見どころは1日2〜3か所まで（外したものは各日の「時間があれば」に残す）。例外は2/27のディズニー（開園に合わせて7時出発）。ホーチミン廟は冬は朝だけ公開なので外し、ピークは2/20の夕方〜夜景に回した（土曜の午後は行列を見込む）。6人ディナーは19:15からに変更</li><li>上海ディズニーは 2/27（土）にした。前日を市内観光にして、2/25 の移動の疲れを1日おいてから行く。蘇州・朱家角は外した。土曜は料金が高めなので、2/26（金）が大幅に安ければ入れ替えも可（その場合2/27に豫園など）</li><li>香港のシンフォニー・オブ・ライツ（20時のショー）は2026-11-18に終了したため、2/19 の夜は文化センター前の灯籠展示（2026年の例）と夜のスターフェリー往復に変えた</li><li>帰りは成田21:30着（2026-12-05 に決定済み）。ただし価格が 30,817円 → 33,209円に上がったので、早めに予約したほうがよい</li><li>香港→ハノイはサン・フーコック航空 12:55発→14:00着、ハノイ→上海は吉祥航空 13:15発→17:15着に変えた（2026-12-07、利用者が決定）。どちらも預け23kg込みで、荷物を預けるなら前の候補（HK Express・VietJet に荷物を追加）とほぼ同額。2/21 は朝5時の出発がなくなり、2/25 は深夜着がなくなる。代わりにハノイ初日の午前と最終日の午後が減り、ドンスアン市場とホアロー収容所は外した（2/22 の市内の日に入れ直した）</li><li>予算：今の計画では1人 約244,000円（予備費10%込み）で、20万円を超える。節約案：①保険をカード付帯に（4,000円減）②食費を抑える（約9,905円減）③宿を節約案に（香港 楽仕酒店で約6,700円減）④上海ディズニーをやめて市内観光に（約15,425円減）。どれを選ぶかは3人で決める</li><li>2/21 の香港空港は出発の約2時間50分前に着く（スキルの目安は3時間）。中距離の直行便で、前日にオンラインチェックインを済ませれば足りると判断した</li><li>ページの見出しやボタン（UI）は英語。このスキルの UI は中国語か英語しか選べないため。旅程の中身はすべて日本語</li><li>self-checked: 12 issues found and fixed · independent review: single pass</li></ol></div></details></section>
+  <section class="sec" id="unverified"><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg>予約前に確認すること</h2><details class="more"><summary>10件を見る<svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></summary><div class="more-b"><ul class="warnlist"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg><span>日本の外務省の危険レベル（香港・ベトナム・中国）— 自動取得できず。T-14 に anzen.mofa.go.jp で確認</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg><span>日本→香港（HK Express・取得済み）の預け荷物の有無と料金。Trip.com の運賃は予約画面で最終確認（変動する）</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg><span>日本→香港の実際の支払額</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg><span>水上人形劇の公式の公演時刻と料金</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg><span>上海ディズニーの2027年2月の日別価格と開園時間</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg><span>2027年の香港の元宵綵燈会の会場、香港の新しい光のショー、豫園灯会の期間</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg><span>黄大仙祠・大館・文武廟・玉山祠・鎮国寺・ドンスアン市場・マーマイの古民家の営業時間と料金。ベトナム女性博物館が月曜に開いているか（資料が分かれる）</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg><span>各宿のチェックアウト時刻と荷物預かり、上海の宿の24時間フロントと外国人の受け入れ</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg><span>上海の地下鉄の最終電車（ディズニーの帰り）、リニアの運行時間、各空港のターミナル</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+  <path d="M12 9v4" />
+  <path d="M12 17h.01" /></svg><span>各都市の24時間救急病院、在外公館の住所と電話</span></li></ul></div></details></section>
+</div>
+<footer>
+  為替 1香港ドル=20.56円・1元=24.14円・1ドル=161.05円（frankfurter.dev, ECB 2026-12-04）／1万ドン=61.7円（open.er-api.com 2026-12-07 — VND は frankfurter に無い）<br>2026-12-07 作成
+</footer>
+</main>
+</div>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var links = [].slice.call(document.querySelectorAll('.bar [data-spy]'));
+  var bar = document.querySelector('.bar-in');
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if (!e.isIntersecting) return;
+        links.forEach(function(l){ l.classList.toggle('active', l.getAttribute('data-spy') === e.target.id); });
+        var act = document.querySelector('.bar .active');
+        if (act && bar) bar.scrollTo({left: act.offsetLeft - bar.clientWidth / 2 + act.offsetWidth / 2,
+                                      behavior: reduce ? 'auto' : 'smooth'});
+      });
+    }, {rootMargin: '-30% 0px -60% 0px'});
+    links.forEach(function(l){ var t = document.getElementById(l.getAttribute('data-spy')); if (t) spy.observe(t); });
+  }
+  document.querySelectorAll('details.maps').forEach(function(d){
+    d.addEventListener('toggle', function(){
+      if (!d.open) return;
+      var box = d.querySelector('.map-embed');
+      if (!box || box.dataset.done) return;
+      box.dataset.done = '1';
+      var f = document.createElement('iframe');
+      f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade'; f.title = 'ルート地図';
+      f.src = box.dataset.src;
+      f.addEventListener('load', function(){ var ph = box.querySelector('.map-ph'); if (ph) ph.remove(); });
+      box.appendChild(f);
+    });
+  });
+})();
+</script>
+<script>
+
+(function () {
+  var BG = "#f5f7fa", THEME = "路線図版", PAGE_ROOT = ".folio";
+  var XCSS = ".cover-txt{animation:none!important;opacity:1!important;transform:none!important}.bar{display:none!important}" +
+    '.no-export{display:none!important}' +
+    // the capture root's own margin would push the picture down inside the
+    // foreignObject and crop the same amount off the bottom (scrollHeight
+    // does not include it) — the wrap already sits flush, so drop it
+    '.__xbody>*{margin:0!important}' +
+    '*{animation:none!important;transition:none!important}';
+  function styleText() {
+    var t = '';
+    Array.prototype.forEach.call(document.querySelectorAll('style'),
+      function (s) { t += s.textContent + '\n'; });
+    // The CSS is spliced into an XML document, so a bare '<' or '&' anywhere
+    // in it — a comparison in a comment is enough — makes the whole SVG
+    // unparseable and the export dies as "渲染引擎不支持". Escape both.
+    return pxify(t + XCSS + bodyWrapCss())
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  }
+  // Inside a foreignObject, vh/svh resolve against the SVG box — which for a
+  // whole-page capture is the WHOLE PAGE. A 100svh cover then eats the entire
+  // image and everything after it falls off the canvas (the export looked
+  // like "only the cover came out"). Freeze viewport units to the reader's
+  // real viewport instead. Skipped inside url(...) because the base64 of an
+  // embedded image can contain digit+"vh" by pure chance and would corrupt.
+  function pxify(css) {
+    var VH = innerHeight, VW = innerWidth;
+    var RE = /(-?\d*\.?\d+)(dvh|svh|lvh|vh|dvw|svw|lvw|vw|vmin|vmax)(?![\w-])/g;
+    // url() may be upper-case or carry a quoted payload with a literal ")"
+    var URL_RE = /(url\((?:"[^"]*"|'[^']*'|[^)]*)\))/gi;
+    return css.split(URL_RE).map(function (part, i) {
+      if (i % 2) return part;                       // odd slots are url(...)
+      return part.replace(RE, function (m, n, unit, off, str) {
+        // no left boundary in RE (lookbehind would be a SyntaxError on
+        // older Safari) — reject by hand when the match is the tail of an
+        // identifier such as --pad-2vw or .h100vh
+        if (off > 0 && /[\w-]/.test(str.charAt(off - 1))) return m;
+        var base = unit === 'vmin' ? Math.min(VW, VH)
+                 : unit === 'vmax' ? Math.max(VW, VH)
+                 : unit.charAt(unit.length - 1) === 'h' ? VH : VW;
+        return (parseFloat(n) * base / 100).toFixed(2) + 'px';
+      });
+    }).join('');
+  }
+  // The body's own rules never match inside the capture (there is no body
+  // element in it), so the wrap has to restate what descendants inherit.
+  // font-size is exact as computed px. line-height is NOT: computed style
+  // hands back the used px value even when the author wrote a unitless
+  // ratio, and a baked "25.2px" then applies to every smaller-font line in
+  // the clone, growing it past the measured height and cropping the bottom.
+  // So take the authored value from the CSSOM when there is one.
+  function authoredLineHeight() {
+    var v = '';
+    function walk(rules) {
+      Array.prototype.forEach.call(rules, function (r) {
+        if (r.cssRules) {                          // @media / @supports …
+          if (r.media && !matchMedia(r.media.mediaText).matches) return;
+          walk(r.cssRules); return;
+        }
+        if (!r.style || !r.selectorText || !r.style.lineHeight) return;
+        try { if (document.body.matches(r.selectorText)) v = r.style.lineHeight; }
+        catch (e) {}
+      });
+    }
+    try {
+      Array.prototype.forEach.call(document.styleSheets, function (sh) {
+        try { walk(sh.cssRules); } catch (e) {}
+      });
+    } catch (e) {}
+    return v;
+  }
+  function bodyWrapCss() {
+    var c = getComputedStyle(document.body);
+    return '.__xbody{font-family:' + c.fontFamily +
+      ';font-size:' + c.fontSize +
+      ';color:' + c.color +
+      ';line-height:' + (authoredLineHeight() || c.lineHeight) +
+      ';background:' + BG + ';margin:0}';
+  }
+  // Symbols referenced by <use href="#id"> live in the page-top sprite,
+  // which is not part of the clone; copy the ones actually used into the
+  // capture so icons and particles render instead of exporting blank.
+  function spriteFor(clone) {
+    var ids = {}, XL = 'http://www.w3.org/1999/xlink';
+    Array.prototype.forEach.call(clone.querySelectorAll('use'), function (u) {
+      var h = u.getAttribute('href') || u.getAttributeNS(XL, 'href');
+      if (h && h.charAt(0) === '#') ids[h.slice(1)] = 1;
+    });
+    var keys = Object.keys(ids);
+    if (!keys.length) return null;
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('style', 'position:absolute;width:0;height:0;overflow:hidden');
+    var n = 0;
+    keys.forEach(function (k) {
+      var s = document.getElementById(k);
+      if (s) { svg.appendChild(s.cloneNode(true)); n++; }
+    });
+    return n ? svg : null;
+  }
+  function snap(el, label, whole) {
+    var r = el.getBoundingClientRect();
+    var w = Math.ceil(r.width), h = Math.ceil(el.scrollHeight || r.height);
+    // a hidden or collapsed target would give a 0px canvas → null blob →
+    // a misleading "too big" toast; say what actually happened
+    if (!w || !h) { toast('この範囲は今見えていません。表示してからもう一度押してください'); return; }
+    var clone = el.cloneNode(true);
+    Array.prototype.forEach.call(clone.querySelectorAll('.no-export'),
+      function (n) { n.remove(); });
+    var holder = document.createElement('div');
+    holder.className = '__xbody';
+    holder.style.width = w + 'px';
+    var sprite = spriteFor(clone);
+    if (sprite) holder.appendChild(sprite);
+    holder.appendChild(clone);
+    var css = styleText();
+    // size from the clone, not the live element: mount it off-screen with the
+    // capture CSS for one layout pass, read its height, unmount. Same fonts,
+    // same frozen viewport, minus the .no-export rows the live number counts.
+    (function () {
+      var mst = document.createElement('style'); mst.textContent = XCSS;
+      holder.style.cssText = 'position:absolute;left:-100000px;top:0;width:' + w + 'px;visibility:hidden';
+      document.head.appendChild(mst); document.body.appendChild(holder);
+      var mh = Math.ceil(Math.max(holder.scrollHeight, holder.getBoundingClientRect().height));
+      holder.remove(); mst.remove();
+      holder.style.cssText = ''; holder.style.width = w + 'px';
+      if (mh) h = mh;
+    })();
+    var xml = new XMLSerializer().serializeToString(holder);
+    function svgAt(hh) {
+      return '<svg xmlns="http://www.w3.org/2000/svg" width="' + w +
+        '" height="' + hh + '"><foreignObject width="100%" height="100%">' +
+        '<div xmlns="http://www.w3.org/1999/xhtml"><style>' + css +
+        '</style>' + xml + '</div></foreignObject></svg>';
+    }
+    // The SVG image can lay this same markup out TALLER than the live page
+    // (font fallback / line wrapping differ inside an SVG image: measured
+    // +5-7% overall on CJK-prose whole pages, up to +40% inside dense note
+    // sections), and a foreignObject clips silently at the height attribute
+    // — that is how zine/splash whole-page exports lost their decisions /
+    // colophon / end-card tail while every bottom-anchored probe kept
+    // showing plausible prose (2026-09-01). The live h is a floor, not the
+    // truth. So: rasterise once with 35% headroom, find the lowest inked
+    // row on a 64px-wide thumbnail (vs the BG fill; the tolerance eats
+    // antialiasing), then raster the real canvas at that height. Ink clear
+    // of the h floor takes the pre-fix code path — same-run output is
+    // byte-identical to the unfixed engine (rasterisation itself jitters
+    // across runs); ink at or past the floor grows the canvas instead of
+    // vanishing. measure_clone cannot see this: it measures HTML layout,
+    // and the growth only exists inside the SVG.
+    var pad = Math.max(1200, Math.ceil(h * 0.35));
+    function inkBottom(im, hh) {
+      var pw = 64, ph = Math.max(1, Math.round(hh * pw / w));
+      var bc = document.createElement('canvas'); bc.width = bc.height = 1;
+      var bx = bc.getContext('2d'); bx.fillStyle = BG; bx.fillRect(0, 0, 1, 1);
+      var bp = bx.getImageData(0, 0, 1, 1).data;
+      var pc = document.createElement('canvas'); pc.width = pw; pc.height = ph;
+      var px = pc.getContext('2d');
+      px.fillStyle = BG; px.fillRect(0, 0, pw, ph);
+      px.drawImage(im, 0, 0, pw, ph);
+      var d = px.getImageData(0, 0, pw, ph).data;
+      // summed-RGB threshold below eats antialiasing, but ink covering
+      // ≲4% of a ~19px probe cell can read as background — a theme whose
+      // tail ends in a lone tiny or near-invisible mark stays clipped;
+      // keep real tails inked (see the tail bar in references/themes.md)
+      for (var y = ph - 1; y >= 0; y--)
+        for (var x = 0; x < pw; x++) {
+          var i = (y * pw + x) * 4;
+          if (Math.abs(d[i] - bp[0]) + Math.abs(d[i + 1] - bp[1]) +
+              Math.abs(d[i + 2] - bp[2]) > 24)
+            return Math.ceil((y + 1) * (hh / ph));
+        }
+      return 0;
+    }
+    var img = new Image();
+    img.onload = function () {
+      var bottom = 0;
+      // a probe failure must never kill the export — fall back to live h
+      try { bottom = inkBottom(img, h + pad); } catch (e) {}
+      // Grow ONLY when ink actually reaches the h floor (the probe's
+      // ~w/64-px row quantisation only ever rounds the detected bottom
+      // DOWN the page, so growth can also trigger for ink ending within
+      // ~a probe row + 8px of h — extra paper, never a clip): a page
+      // whose ink stops clear of that band fits as-is and takes the
+      // pre-fix code path. When it does grow, +140px keeps a little
+      // paper under the text.
+      var fh = bottom > h - 8 ? Math.min(h + pad, bottom + 140) : h;
+      // Scale: 2x keeps a module crisp; a whole-page capture is thousands
+      // of px tall, so the caps below decide instead. 30000 stays inside
+      // Chrome's 32767-per-side ceiling and keeps a long page readable (a
+      // tighter cap shrinks the width until the body text turns to mush).
+      // Area budget: a module can afford a crisp 2x, but a whole-page
+      // canvas of tens of millions of px makes toBlob hand back null on
+      // real machines (46M px died here). Staying near 32M lands the first
+      // attempt and keeps the long image ~1300px wide — wide enough to
+      // read the body text.
+      var budget = whole ? 3.2e7 : 2.6e8;
+      var scale = Math.min(2, 2600 / w, 30000 / fh,
+        Math.sqrt(budget / (w * fh)));
+      if (scale < 0.2) { toast('この範囲は大きすぎます。小さい範囲で試してください'); return; }
+      // Format: a day module stays lossless PNG (2400×~2500 ≈ 6M px, a few
+      // MB). Anything past 12M px — the whole page, or a long appendix
+      // block (Zine's is 2400×11568 = 25 MB as PNG, unshareable) — goes
+      // JPEG 0.92, same readable width at a tenth of the size. Day blocks
+      // top out around 2400×4100 ≈ 10M px, so the threshold never touches
+      // them.
+      var jpeg = whole || (w * scale * fh * scale > 1.2e7);
+      var img2 = new Image();
+      function draw(sc, retried) {
+        var c = document.createElement('canvas');
+        c.width = Math.round(w * sc); c.height = Math.round(fh * sc);
+        var ctx = c.getContext('2d');
+        ctx.fillStyle = BG; ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img2, 0, 0, c.width, c.height);
+        try {
+          c.toBlob(function (b) {
+            // an over-budget canvas yields a null blob rather than throwing
+            // — halve once and try again before giving up on the user
+            if (!b) {
+              if (!retried) { draw(sc / 2, true); return; }
+              toast('保存できませんでした。大きすぎるので1日ずつ保存してください'); return;
+            }
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(b);
+            a.download = 'GRADUATION TRIP 2027-' + THEME + '-' + label +
+              (jpeg ? '.jpg' : '.png');
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+            toast('保存しました · ' + label);
+          }, jpeg ? 'image/jpeg' : 'image/png', jpeg ? 0.92 : undefined);
+        } catch (e) {
+          if (!retried) { draw(sc / 2, true); return; }
+          toast('保存できませんでした:' + e.message);
+        }
+      }
+      img2.onload = function () { draw(scale, false); };
+      img2.onerror = function () { toast('このブラウザでは保存できません。Chrome で試してください'); };
+      img2.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgAt(fh));
+    };
+    img.onerror = function () { toast('このブラウザでは保存できません。Chrome で試してください'); };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgAt(h + pad));
+  }
+  var tEl = null, tTimer = null;
+  function toast(msg) {
+    if (!tEl) {
+      tEl = document.createElement('div');
+      tEl.className = 'no-export';
+      tEl.style.cssText = 'position:fixed;left:50%;bottom:34px;translate:-50% 0;' +
+        'background:rgba(20,16,12,.88);color:#f5efe2;padding:9px 18px;' +
+        'border-radius:99px;font-size:13px;z-index:999;letter-spacing:.08em;' +
+        'pointer-events:none;opacity:0;transition:opacity .25s';
+      document.body.appendChild(tEl);
+    }
+    tEl.textContent = msg; tEl.style.opacity = 1;
+    clearTimeout(tTimer);
+    tTimer = setTimeout(function () { tEl.style.opacity = 0; }, 2600);
+  }
+  addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('.xbtn');
+    if (!b) return;
+    ev.preventDefault();
+    if (b.hasAttribute('data-x-page')) {
+      // module-only themes ship PAGE_ROOT="" — querySelector('') throws
+      if (!PAGE_ROOT) { toast('この版は1日ずつの保存だけに対応しています'); return; }
+      var root = document.querySelector(PAGE_ROOT);
+      if (root) { toast('画像を作っています。数秒かかります'); setTimeout(function () { snap(root, '全体', true); }, 60); }
+      return;
+    }
+    var sel = b.getAttribute('data-x-for');
+    var el = sel ? document.querySelector(sel) : null;
+    if (el) snap(el, b.getAttribute('data-x-label') ||
+                 el.getAttribute('data-export') || '範囲');
+  }, false);
+})();
+
+</script>
+</body>
+</html>
