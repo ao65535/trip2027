@@ -11,7 +11,8 @@ cp "$SRC/trip-bookings.html" "$DST/bookings.html"
 sed -i 's#href="trip-bookings.html"#href="bookings.html"#g' "$DST/index.html"
 link "$DST/index.html" "bookings.html" "航空券・宿比較 →"
 link "$DST/bookings.html" "./" "← 旅程"
-# 航空券・宿比較はナビが無い作りなので、見出し上の1行目の先頭に戻るリンクを入れる
-sed -i 's#<p class="kick">#<p class="kick"><a href="./" style="color:var(--t1);margin-right:10px;white-space:nowrap">← 旅程</a>#' "$DST/bookings.html"
+# 航空券・宿比較はナビが無い作りなので、「航空券＋宿」の合計の行の先頭に戻るリンクを入れる
+sed -i 's#<p class="sum-line">#<p class="sum-line"><a href="./" style="color:var(--t1);margin-right:12px;white-space:nowrap">← 旅程</a>#' "$DST/bookings.html"
+grep -q '← 旅程' "$DST/bookings.html" || { echo "bookings.html に戻るリンクを入れられなかった" >&2; exit 1; }
 printf 'User-agent: *\nDisallow: /\n' > "$DST/robots.txt"
 touch "$DST/.nojekyll"

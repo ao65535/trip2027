@@ -376,6 +376,7 @@ details[open]>summary .chev{transform:rotate(180deg)}
 
 /* compact top header + underline tabs */
 .top-hd{padding:28px 0 0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .hd-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
 .top-hd h1{font-size:22px;font-weight:500;line-height:1.35;margin-top:2px;font-feature-settings:"palt"}
 .kick{font-size:12.5px;color:var(--t2);font-variant-numeric:tabular-nums}
@@ -524,12 +525,13 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);font-si
 <body>
 <div class="folio">
 <header class="top-hd">
+  <h1 class="sr-only">卒業旅行 2027 · 航空券・宿比較</h1>
   <div class="tabs-bar">
     <div class="tabs" role="tablist" aria-label="比較カテゴリ">
       <button class="tab-btn" role="tab" id="tab-flights" aria-selected="true" aria-controls="pane-flights" data-tab="flights" type="button">航空券<span class="tab-p mono">93,718円</span></button>
       <button class="tab-btn" role="tab" id="tab-stays" aria-selected="false" aria-controls="pane-stays" data-tab="stays" tabindex="-1" type="button">宿<span class="tab-p mono">36,586円〜</span></button>
     </div>
-    <p class="sum-line">航空券＋宿<span class="mono">130,304円〜</span><span class="cap">（1人・<i class="idot" aria-hidden="true"></i>の候補）</span></p>
+    <p class="sum-line"><a href="./" style="color:var(--t1);margin-right:12px;white-space:nowrap">← 旅程</a>航空券＋宿<span class="mono">130,304円〜</span><span class="cap">（1人・<i class="idot" aria-hidden="true"></i>の候補）</span></p>
   </div>
 </header>
 <main>
