@@ -11,5 +11,7 @@ cp "$SRC/trip-bookings.html" "$DST/bookings.html"
 sed -i 's#href="trip-bookings.html"#href="bookings.html"#g' "$DST/index.html"
 link "$DST/index.html" "bookings.html" "航空券・宿比較 →"
 link "$DST/bookings.html" "./" "← 旅程"
+# 航空券・宿比較はナビが無い作りなので、見出し上の1行目の先頭に戻るリンクを入れる
+sed -i 's#<p class="kick">#<p class="kick"><a href="./" style="color:var(--t1);margin-right:10px;white-space:nowrap">← 旅程</a>#' "$DST/bookings.html"
 printf 'User-agent: *\nDisallow: /\n' > "$DST/robots.txt"
 touch "$DST/.nojekyll"
