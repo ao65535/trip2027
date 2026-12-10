@@ -345,6 +345,7 @@ body{background:#fff}
 .hotel li{border:0;border-radius:0;padding:6px 0}
 .ho-n{font-size:15px;font-weight:400}
 .ho-n .ho-b{margin-left:12px;font-size:13px;color:var(--t3)}
+.ho-a{font-size:12.5px;color:var(--t2);line-height:1.5;margin-top:2px}
 .ck li{padding:10px 0 10px 40px}
 .ck li::before{top:10px}
 .ck-i{font-size:15px;font-weight:400}
@@ -447,6 +448,8 @@ tr.alt td{color:var(--t2);padding-top:8px;padding-bottom:8px}
 .c-name{font-weight:500;color:var(--t1)}
 tr.alt .c-name{font-weight:400;color:var(--t2)}
 .c-site{font-size:12px;color:var(--t3);margin-left:6px;font-weight:400;white-space:nowrap}
+.c-acc{display:block;font-size:12px;line-height:1.5;color:var(--t2);font-weight:400;margin-top:4px}
+.c-acc span{display:block}
 .c-time{font-weight:500;color:var(--t1);white-space:nowrap}
 tr.alt .c-time{font-weight:400;color:var(--t2)}
 .c-time .arw{color:var(--t3);margin:0 3px;font-family:var(--sans);font-weight:400}
@@ -528,10 +531,10 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);font-si
   <h1 class="sr-only">卒業旅行 2027 · 航空券・宿比較</h1>
   <div class="tabs-bar">
     <div class="tabs" role="tablist" aria-label="比較カテゴリ">
-      <button class="tab-btn" role="tab" id="tab-flights" aria-selected="true" aria-controls="pane-flights" data-tab="flights" type="button">航空券<span class="tab-p mono">93,718円</span></button>
-      <button class="tab-btn" role="tab" id="tab-stays" aria-selected="false" aria-controls="pane-stays" data-tab="stays" tabindex="-1" type="button">宿<span class="tab-p mono">36,586円〜</span></button>
+      <button class="tab-btn" role="tab" id="tab-flights" aria-selected="true" aria-controls="pane-flights" data-tab="flights" type="button">航空券<span class="tab-p mono">93,659円</span></button>
+      <button class="tab-btn" role="tab" id="tab-stays" aria-selected="false" aria-controls="pane-stays" data-tab="stays" tabindex="-1" type="button">宿<span class="tab-p mono">37,457円〜</span></button>
     </div>
-    <p class="sum-line"><a href="./" style="color:var(--t1);margin-right:12px;white-space:nowrap">← 旅程</a>航空券＋宿<span class="mono">130,304円〜</span><span class="cap">（1人・<i class="idot" aria-hidden="true"></i>の候補）</span></p>
+    <p class="sum-line"><a href="./" style="color:var(--t1);margin-right:12px;white-space:nowrap">← 旅程</a>航空券＋宿<span class="mono">131,116円〜</span><span class="cap">（1人・<i class="idot" aria-hidden="true"></i>の候補）</span></p>
   </div>
 </header>
 <main>
@@ -563,46 +566,14 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);font-si
       <td class="col-bags c-bags">預け23kg込み</td>
       <td class="col-price num"><span class="c-price mono">13,922円</span></td>
       <td class="col-act num"><a class="st-link" href="https://www.skyscanner.jp/transport/flights/hkg/han/270221/itinerary/H4sIAAAAAAAA_-Py5fLm4ubiNDSyMDOzMDQ2EoJzDMwtpbg5XvMLMEmIKvBomCtxwjh8Wmy6xgbGZhZGUNqK2dTY0IHRiwEAKGltzk8AAAA=?adultsv2=3&amp;cabinclass=economy&amp;rtn=0&amp;preferdirects=true" target="_blank" rel="noopener">予約</a></td>
-    </tr><tr class="alt">
-      <td class="col-leg"></td>
-      <td class="lead-cell"><span class="c-name">HK Express</span></td>
-      <td class="col-time"><span class="c-time mono">07:35<span class="arw">→</span>08:50</span><span class="m-dur">（2時間15分）</span></td>
-      <td class="col-dur c-dur">2時間15分</td>
-      <td class="col-bags c-bags"><span class="wn">荷物なし</span>（20kg込 14,860円）</td>
-      <td class="col-price num"><span class="c-price mono">12,290円</span></td>
-      <td class="col-act num"></td>
-    </tr><tr class="alt">
-      <td class="col-leg"></td>
-      <td class="lead-cell"><span class="c-name">ベトナム航空</span></td>
-      <td class="col-time"><span class="c-time mono">14:30<span class="arw">→</span>15:45</span><span class="m-dur">（2時間15分）</span></td>
-      <td class="col-dur c-dur">2時間15分</td>
-      <td class="col-bags c-bags">預け23kg込み</td>
-      <td class="col-price num"><span class="c-price mono">28,110円</span></td>
-      <td class="col-act num"></td>
     </tr><tr class="pick grp-start">
-      <td class="col-leg"><span class="leg-d mono">2/25（木）</span><span class="leg-r">ハノイ → 上海</span></td>
+      <td class="col-leg"><span class="leg-d mono">2/24（水）</span><span class="leg-r">ハノイ → 上海</span></td>
       <td class="lead-cell"><span class="dot" aria-hidden="true"></span><span class="c-name">吉祥航空</span></td>
       <td class="col-time"><span class="c-time mono">13:15<span class="arw">→</span>17:15</span><span class="m-dur">（3時間）</span></td>
       <td class="col-dur c-dur">3時間</td>
       <td class="col-bags c-bags">預け23kg込み</td>
-      <td class="col-price num"><span class="c-price mono">23,516円</span></td>
-      <td class="col-act num"><a class="st-link" href="https://www.skyscanner.jp/transport/flights/han/pvg/270225/itinerary/H4sIAAAAAAAA_-MK4PLj4ubiNDSyMDOzMDC3FIJxzA3MzaW4OV7zCzBJSCrwavArwTmCGvxabLrGRoamZkZQ2orF0NjQwoHRiwEAEO5uR1IAAAA=?adultsv2=3&amp;cabinclass=economy&amp;rtn=0&amp;preferdirects=true" target="_blank" rel="noopener">予約</a></td>
-    </tr><tr class="alt">
-      <td class="col-leg"></td>
-      <td class="lead-cell"><span class="c-name">中国国際航空</span></td>
-      <td class="col-time"><span class="c-time mono">12:25<span class="arw">→</span>16:30</span><span class="m-dur">（3時間5分）</span></td>
-      <td class="col-dur c-dur">3時間5分</td>
-      <td class="col-bags c-bags">預け23kg込み</td>
-      <td class="col-price num"><span class="c-price mono">25,000円</span></td>
-      <td class="col-act num"></td>
-    </tr><tr class="alt">
-      <td class="col-leg"></td>
-      <td class="lead-cell"><span class="c-name">VietJet</span></td>
-      <td class="col-time"><span class="c-time mono">21:25<span class="arw">→</span>翌01:15</span><span class="m-dur">（2時間50分）</span></td>
-      <td class="col-dur c-dur">2時間50分</td>
-      <td class="col-bags c-bags"><span class="wn">荷物なし</span>（20kg込 22,050円）</td>
-      <td class="col-price num"><span class="c-price mono">19,170円</span></td>
-      <td class="col-act num"></td>
+      <td class="col-price num"><span class="c-price mono">23,457円</span></td>
+      <td class="col-act num"><a class="st-link" href="https://www.skyscanner.jp/transport/flights/han/pvg/270224/itinerary/H4sIAAAAAAAA_-MK4PLj4ubiNDSyMDOzMDC3FIJxzA3MzaW4OV7zCzBJSCjwavArwTmCGvxabLrGRoamZkZQ2orF0NjQwoHRiwEAoz6hY1IAAAA=?adultsv2=3&amp;cabinclass=economy&amp;rtn=0&amp;preferdirects=true" target="_blank" rel="noopener">予約</a></td>
     </tr><tr class="pick grp-start">
       <td class="col-leg"><span class="leg-d mono">2/28（日）</span><span class="leg-r">上海 → 成田</span></td>
       <td class="lead-cell"><span class="dot" aria-hidden="true"></span><span class="c-name">春秋航空日本</span></td>
@@ -611,29 +582,13 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);font-si
       <td class="col-bags c-bags"><span class="wn">機内7kgのみ</span>（20kg込 38,220円）</td>
       <td class="col-price num"><span class="c-price mono">33,220円</span></td>
       <td class="col-act num"><a class="st-link" href="https://www.skyscanner.jp/transport/flights/pvg/nrt/270228/itinerary/H4sIAAAAAAAA_-Py5fLm4ubiNDSyMDMzNzA3F4JxLCwsLKW4OV7zCzBJyCgIasgpwTmiGnJabLrGhiYmhkZQ2orRxIHRiwEAvI5n808AAAA=?adultsv2=3&amp;cabinclass=economy&amp;rtn=0&amp;preferdirects=true" target="_blank" rel="noopener">予約</a></td>
-    </tr><tr class="alt">
-      <td class="col-leg"></td>
-      <td class="lead-cell"><span class="c-name">春秋航空</span></td>
-      <td class="col-time"><span class="c-time mono">15:00<span class="arw">→</span>18:40</span><span class="m-dur">（2時間40分）</span></td>
-      <td class="col-dur c-dur">2時間40分</td>
-      <td class="col-bags c-bags">成田に早く着く</td>
-      <td class="col-price num"><span class="c-price mono">36,223円</span></td>
-      <td class="col-act num"></td>
-    </tr><tr class="alt">
-      <td class="col-leg"></td>
-      <td class="lead-cell"><span class="c-name">春秋航空日本</span></td>
-      <td class="col-time"><span class="c-time mono">08:55発</span></td>
-      <td class="col-dur c-dur">—</td>
-      <td class="col-bags c-bags">朝便（<span class="wn">最終日なし</span>）</td>
-      <td class="col-price num"><span class="c-price mono">30,821円</span></td>
-      <td class="col-act num"></td>
     </tr></tbody>
   </table>
-  <p class="pane-note">発着は現地時刻 · <i class="idot" aria-hidden="true"></i>が現在の候補（2/18 成田→香港は取得済み・運賃は追跡時の目安） · 代替便は 2026-12-07 時点</p>
+  <p class="pane-note">発着は現地時刻 · <i class="idot" aria-hidden="true"></i>が決めた便（2/18 成田→香港は取得済み・運賃は追跡時の目安。ほかは未予約）</p>
 </section>
 <section class="pane is-off" id="pane-stays" role="tabpanel" aria-labelledby="tab-stays" data-pane="stays">
   <div class="city-blk" id="h1">
-    <div class="city-hd"><h2>香港 3泊</h2><span class="city-meta">2/18–21 · 尖沙咀 · 6人（2人1室×3・1人1台） · 2/19深夜着のため遅着連絡が必要</span></div>
+    <div class="city-hd"><h2>香港 3泊</h2><span class="city-meta">2/18–21 · 尖沙咀 · 6人（2人1室×3・1人1台） · 2/19深夜着のため遅着連絡が必要 · 空港からはタクシー2台か深夜バス N21（約1時間半）</span></div>
     <table class="cmp htbl">
       <colgroup><col class="h1"><col class="h2"><col class="h3"><col class="h4"><col class="h5"><col class="h6"></colgroup>
       <thead><tr>
@@ -645,57 +600,41 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);font-si
         <th scope="col">条件・締切</th>
       </tr></thead>
       <tbody><tr class="pick">
-        <td class="lead-cell"><span class="dot" aria-hidden="true"></span><span class="c-name"><a href="https://www.booking.com/hotel/hk/sleep-in.ja.html?checkin=2027-02-18&amp;checkout=2027-02-21&amp;group_adults=6&amp;no_rooms=3" target="_blank" rel="noopener">Sleep Inn</a></span><span class="c-site">Booking</span></td>
-        <td class="col-price num pad-r"><span class="c-price mono">5,970円</span></td>
-        <td class="col-room c-room">ツイン×2＋ダブル2台×1</td>
+        <td class="lead-cell"><span class="dot" aria-hidden="true"></span><span class="c-name"><a href="https://www.booking.com/hotel/hk/sleep-in.ja.html?checkin=2027-02-18&amp;checkout=2027-02-21&amp;group_adults=6&amp;no_rooms=3" target="_blank" rel="noopener">Sleep Inn</a></span><span class="c-site">Booking</span><span class="c-acc"><span>空港から34km · タクシー約35〜45分・約HK$300/台（約6,100円）</span><span>尖沙咀駅（荃湾線） 徒歩1分 · スターフェリー 徒歩10分</span></span></td>
+        <td class="col-price num pad-r"><span class="c-price mono">5,730円</span></td>
+        <td class="col-room c-room">ツイン×2＋シングル・ダブル各1台×1</td>
         <td class="col-meal c-meal"><span class="c-muted">—</span></td>
         <td class="col-rate c-rate"><span class="mono">8.4</span></td>
         <td class="col-cond c-cond"><span class="wn">返金不可</span> · 24hフロント · 遅着を連絡</td>
-        <td class="col-mob">ツイン×2＋ダブル2台×1 · 評価 8.4 · <span class="wn">返金不可</span> · 24hフロント · 遅着を連絡</td>
+        <td class="col-mob">ツイン×2＋シングル・ダブル各1台×1 · 評価 8.4 · <span class="wn">返金不可</span> · 24hフロント · 遅着を連絡</td>
       </tr><tr>
-        <td class="lead-cell"><span class="c-name"><a href="https://www.booking.com/hotel/hk/stanfordhillview.ja.html?checkin=2027-02-18&amp;checkout=2027-02-21&amp;group_adults=6&amp;no_rooms=3" target="_blank" rel="noopener">Stanford Hillview Hotel</a></span><span class="c-site">Booking</span></td>
-        <td class="col-price num pad-r"><span class="c-price mono">8,890円</span></td>
+        <td class="lead-cell"><span class="c-name"><a href="https://www.booking.com/hotel/hk/lap-shun-hostel.ja.html?checkin=2027-02-18&amp;checkout=2027-02-21&amp;group_adults=6&amp;no_rooms=3" target="_blank" rel="noopener">Lap Shun Hostel</a></span><span class="c-site">Booking</span><span class="c-acc"><span>空港から34km · タクシー約35〜45分・約HK$300/台（約6,100円）</span><span>佐敦駅（荃湾線） 徒歩1分 · スターフェリー 徒歩21分</span></span></td>
+        <td class="col-price num pad-r"><span class="c-price mono">4,920円</span></td>
+        <td class="col-room c-room">ツイン×2＋シングル・ダブル各1台×1</td>
+        <td class="col-meal c-meal"><span class="c-muted">—</span></td>
+        <td class="col-rate c-rate"><span class="mono">8.5</span></td>
+        <td class="col-cond c-cond"><span class="wn">返金不可</span> · <span class="wn">23:00締切</span> · 24hフロント表記</td>
+        <td class="col-mob">ツイン×2＋シングル・ダブル各1台×1 · 評価 8.5 · <span class="wn">返金不可</span> · <span class="wn">23:00締切</span> · 24hフロント表記</td>
+      </tr><tr>
+        <td class="lead-cell"><span class="c-name"><a href="https://www.booking.com/hotel/hk/stanfordhillview.ja.html?checkin=2027-02-18&amp;checkout=2027-02-21&amp;group_adults=6&amp;no_rooms=3" target="_blank" rel="noopener">Stanford Hillview Hotel</a></span><span class="c-site">Booking</span><span class="c-acc"><span>空港から34km · タクシー約35〜45分・約HK$300/台（約6,100円）</span><span>尖沙咀駅（荃湾線） 徒歩9分 · スターフェリー 徒歩19分</span></span></td>
+        <td class="col-price num pad-r"><span class="c-price mono">10,260円</span></td>
         <td class="col-room c-room">ツイン（空き次第）</td>
         <td class="col-meal c-meal"><span class="c-muted">—</span></td>
         <td class="col-rate c-rate"><span class="mono">8.6</span></td>
         <td class="col-cond c-cond"><span class="wn">返金不可</span> · 24hフロント · 遅着を連絡</td>
         <td class="col-mob">ツイン（空き次第） · 評価 8.6 · <span class="wn">返金不可</span> · 24hフロント · 遅着を連絡</td>
       </tr><tr>
-        <td class="lead-cell"><span class="c-name"><a href="https://www.booking.com/hotel/hk/soravit-on-granville.ja.html?checkin=2027-02-18&amp;checkout=2027-02-21&amp;group_adults=6&amp;no_rooms=3" target="_blank" rel="noopener">Soravit on Granville</a></span><span class="c-site">Booking</span></td>
-        <td class="col-price num pad-r"><span class="c-price mono">9,250円</span></td>
+        <td class="lead-cell"><span class="c-name"><a href="https://www.booking.com/hotel/hk/soravit-on-granville.ja.html?checkin=2027-02-18&amp;checkout=2027-02-21&amp;group_adults=6&amp;no_rooms=3" target="_blank" rel="noopener">Soravit on Granville</a></span><span class="c-site">Booking</span><span class="c-acc"><span>空港から34km · タクシー約35〜45分・約HK$300/台（約6,100円）</span><span>尖沙咀駅（荃湾線） 徒歩6分 · スターフェリー 徒歩16分</span></span></td>
+        <td class="col-price num pad-r"><span class="c-price mono">10,670円</span></td>
         <td class="col-room c-room">ツイン</td>
         <td class="col-meal c-meal"><span class="c-muted">—</span></td>
         <td class="col-rate c-rate"><span class="mono">8.0</span></td>
         <td class="col-cond c-cond"><span class="wn">返金不可</span> · 24hフロント · 遅着を連絡</td>
         <td class="col-mob">ツイン · 評価 8.0 · <span class="wn">返金不可</span> · 24hフロント · 遅着を連絡</td>
-      </tr><tr class="shared sh-start">
-        <td class="lead-cell"><span class="c-name"><a href="https://jp.trip.com/hotels/hong-kong-hotel-detail-23695321/hop-inn-on-nathan-road/?checkIn=2027-02-18&amp;checkOut=2027-02-21&amp;adult=6&amp;crn=3&amp;children=0&amp;curr=JPY" target="_blank" rel="noopener">Hop Inn on Nathan Road</a></span><span class="c-site">Trip.com</span></td>
-        <td class="col-price num pad-r"><span class="c-price mono">4,340円</span></td>
-        <td class="col-room c-room">ダブル · <span class="wn">ベッド共有</span></td>
-        <td class="col-meal c-meal"><span class="c-muted">—</span></td>
-        <td class="col-rate c-rate"><span class="mono">7.9 / 6.7</span></td>
-        <td class="col-cond c-cond"><span class="wn">返金不可</span>・前払い · <span class="wn">23:00締切</span> · フロント未確認</td>
-        <td class="col-mob">ダブル · <span class="wn">ベッド共有</span> · 評価 7.9 / 6.7 · <span class="wn">返金不可</span>・前払い · <span class="wn">23:00締切</span> · フロント未確認</td>
-      </tr><tr class="shared">
-        <td class="lead-cell"><span class="c-name"><a href="https://www.booking.com/hotel/hk/pillows-coliving-tsim-sha-tsui.ja.html?checkin=2027-02-18&amp;checkout=2027-02-21&amp;group_adults=6&amp;no_rooms=3" target="_blank" rel="noopener">Pillows CoLiving</a></span><span class="c-site">Booking</span></td>
-        <td class="col-price num pad-r"><span class="c-price mono">7,450円</span></td>
-        <td class="col-room c-room"><span class="wn">ダブル1台</span> · <span class="wn">ベッド共有</span></td>
-        <td class="col-meal c-meal"><span class="c-muted">—</span></td>
-        <td class="col-rate c-rate"><span class="mono">8.3</span></td>
-        <td class="col-cond c-cond"><span class="wn">0:30締切</span> · フロント未確認</td>
-        <td class="col-mob"><span class="wn">ダブル1台</span> · <span class="wn">ベッド共有</span> · 評価 8.3 · <span class="wn">0:30締切</span> · フロント未確認</td>
-      </tr><tr class="shared">
-        <td class="lead-cell"><span class="c-name"><a href="https://www.agoda.com/ja-jp/dash-living-on-prat/hotel/hong-kong-hk.html?checkIn=2027-02-18&amp;los=3&amp;rooms=3&amp;adults=6&amp;children=0&amp;currency=JPY" target="_blank" rel="noopener">Dash Living on Prat</a></span><span class="c-site">Agoda</span></td>
-        <td class="col-price num pad-r"><span class="c-price mono">8,950円</span></td>
-        <td class="col-room c-room">ダブル · <span class="wn">ベッド共有</span></td>
-        <td class="col-meal c-meal"><span class="c-muted">—</span></td>
-        <td class="col-rate c-rate"><span class="mono">7.2</span></td>
-        <td class="col-cond c-cond"><span class="wn">0:00締切</span> · フロント未確認</td>
-        <td class="col-mob">ダブル · <span class="wn">ベッド共有</span> · 評価 7.2 · <span class="wn">0:00締切</span> · フロント未確認</td>
       </tr></tbody>
     </table>
   </div><div class="city-blk" id="h2">
-    <div class="city-hd"><h2>ハノイ 4泊</h2><span class="city-meta">2/21–25 · 旧市街 · 3人（1室・1人1台）</span></div>
+    <div class="city-hd"><h2>ハノイ 3泊</h2><span class="city-meta">2/21–24 · 旧市街 · 3人（1室・1人1台）</span></div>
     <table class="cmp htbl">
       <colgroup><col class="h1"><col class="h2"><col class="h3"><col class="h4"><col class="h5"><col class="h6"></colgroup>
       <thead><tr>
@@ -707,57 +646,49 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);font-si
         <th scope="col">条件・締切</th>
       </tr></thead>
       <tbody><tr class="pick">
-        <td class="lead-cell"><span class="dot" aria-hidden="true"></span><span class="c-name"><a href="https://www.booking.com/hotel/vn/maison-d-39-hanoi-boutique.ja.html?checkin=2027-02-21&amp;checkout=2027-02-25&amp;group_adults=3&amp;no_rooms=1" target="_blank" rel="noopener">Hanoi Solo Hostel</a></span><span class="c-site">Booking</span></td>
-        <td class="col-price num pad-r"><span class="c-price mono">2,050円</span></td>
+        <td class="lead-cell"><span class="dot" aria-hidden="true"></span><span class="c-name"><a href="https://www.booking.com/hotel/vn/maison-d-39-hanoi-boutique.ja.html?checkin=2027-02-21&amp;checkout=2027-02-24&amp;group_adults=3&amp;no_rooms=1" target="_blank" rel="noopener">Hanoi Solo Hostel</a></span><span class="c-site">Booking</span><span class="c-acc"><span>空港から26km · Grab/タクシー 約45〜60分・約30万〜40万ドン/台（約1,900〜2,500円）</span><span>空港バス86番「Hàng Tre 23」徒歩7分 · ホアンキエム湖（玉山祠）徒歩9分</span></span></td>
+        <td class="col-price num pad-r"><span class="c-price mono">2,070円</span></td>
         <td class="col-room c-room">シングル3台</td>
         <td class="col-meal c-meal">込み</td>
         <td class="col-rate c-rate"><span class="mono">8.3</span></td>
         <td class="col-cond c-cond">2/19まで無料 · 現地払い</td>
         <td class="col-mob">シングル3台 · 朝食込み · 評価 8.3 · 2/19まで無料 · 現地払い</td>
       </tr><tr>
-        <td class="lead-cell"><span class="c-name"><a href="https://www.airbnb.jp/rooms/1238135123636883986?check_in=2027-02-21&amp;check_out=2027-02-25&amp;adults=3" target="_blank" rel="noopener">Airbnb 旧市街のアパート</a></span><span class="c-site">Airbnb</span></td>
-        <td class="col-price num pad-r"><span class="c-price mono">1,870円</span></td>
+        <td class="lead-cell"><span class="c-name"><a href="https://www.airbnb.jp/rooms/1238135123636883986?check_in=2027-02-21&amp;check_out=2027-02-24&amp;adults=3" target="_blank" rel="noopener">Airbnb 旧市街のアパート</a></span><span class="c-site">Airbnb</span><span class="c-acc"><span>空港から27km · Grab/タクシー 約45〜60分・約30万〜40万ドン/台（約1,900〜2,500円）</span><span>空港バス86番「メリアホテル前」徒歩4分 · ホアンキエム湖（玉山祠）徒歩21分（地図の位置はおおよそ）</span></span></td>
+        <td class="col-price num pad-r"><span class="c-price mono">1,920円</span></td>
         <td class="col-room c-room">ベッド3（ソファベッド含む）</td>
         <td class="col-meal c-meal"><span class="c-muted">—</span></td>
         <td class="col-rate c-rate"><span class="mono">4.9 ★</span></td>
-        <td class="col-cond c-cond">2/16まで無料 · セルフ入室</td>
-        <td class="col-mob">ベッド3（ソファベッド含む） · 評価 4.9 ★ · 2/16まで無料 · セルフ入室</td>
+        <td class="col-cond c-cond">2/15まで無料 · セルフ入室</td>
+        <td class="col-mob">ベッド3（ソファベッド含む） · 評価 4.9 ★ · 2/15まで無料 · セルフ入室</td>
       </tr><tr>
-        <td class="lead-cell"><span class="c-name"><a href="https://www.booking.com/hotel/vn/little-anh-house.ja.html?checkin=2027-02-21&amp;checkout=2027-02-25&amp;group_adults=3&amp;no_rooms=1" target="_blank" rel="noopener">Little Anh House</a></span><span class="c-site">Booking</span></td>
-        <td class="col-price num pad-r"><span class="c-price mono">1,950円</span></td>
+        <td class="lead-cell"><span class="c-name"><a href="https://www.booking.com/hotel/vn/little-anh-house.ja.html?checkin=2027-02-21&amp;checkout=2027-02-24&amp;group_adults=3&amp;no_rooms=1" target="_blank" rel="noopener">Little Anh House</a></span><span class="c-site">Booking</span><span class="c-acc"><span>空港から28km · Grab/タクシー 約45〜60分・約30万〜40万ドン/台（約1,900〜2,500円）</span><span>空港バス86番「メリアホテル前」徒歩3分 · ホアンキエム湖（玉山祠）徒歩21分</span></span></td>
+        <td class="col-price num pad-r"><span class="c-price mono">1,970円</span></td>
         <td class="col-room c-room">シングル2台＋クイーン</td>
         <td class="col-meal c-meal"><span class="c-muted">—</span></td>
         <td class="col-rate c-rate"><span class="mono">8.7</span></td>
         <td class="col-cond c-cond">2/13まで無料 · 現地払い</td>
         <td class="col-mob">シングル2台＋クイーン · 評価 8.7 · 2/13まで無料 · 現地払い</td>
       </tr><tr>
-        <td class="lead-cell"><span class="c-name"><a href="https://www.booking.com/hotel/vn/hanoi-shinning-house.ja.html?checkin=2027-02-21&amp;checkout=2027-02-25&amp;group_adults=3&amp;no_rooms=1" target="_blank" rel="noopener">Hanoi Shining House</a></span><span class="c-site">Booking</span></td>
-        <td class="col-price num pad-r"><span class="c-price mono">2,400円</span></td>
+        <td class="lead-cell"><span class="c-name"><a href="https://www.booking.com/hotel/vn/hanoi-shinning-house.ja.html?checkin=2027-02-21&amp;checkout=2027-02-24&amp;group_adults=3&amp;no_rooms=1" target="_blank" rel="noopener">Hanoi Shining House</a></span><span class="c-site">Booking</span><span class="c-acc"><span>空港から26km · Grab/タクシー 約45〜60分・約30万〜40万ドン/台（約1,900〜2,500円）</span><span>空港バス86番「ロンビエン乗換所」徒歩4分 · ホアンキエム湖（玉山祠）徒歩18分</span></span></td>
+        <td class="col-price num pad-r"><span class="c-price mono">2,450円</span></td>
         <td class="col-room c-room">シングル3台（空き次第）</td>
         <td class="col-meal c-meal">込み</td>
         <td class="col-rate c-rate"><span class="mono">8.7</span></td>
         <td class="col-cond c-cond">2/17まで無料 · 現地払い</td>
         <td class="col-mob">シングル3台（空き次第） · 朝食込み · 評価 8.7 · 2/17まで無料 · 現地払い</td>
-      </tr><tr class="shared sh-start">
-        <td class="lead-cell"><span class="c-name"><a href="https://www.booking.com/hotel/vn/joye-hoan-kiem.ja.html?checkin=2027-02-21&amp;checkout=2027-02-25&amp;group_adults=3&amp;no_rooms=1" target="_blank" rel="noopener">Joye Hotel</a></span><span class="c-site">Booking</span></td>
-        <td class="col-price num pad-r"><span class="c-price mono">1,650円</span></td>
-        <td class="col-room c-room">シングル＋クイーン · <span class="wn">ベッド共有</span></td>
-        <td class="col-meal c-meal"><span class="c-muted">—</span></td>
-        <td class="col-rate c-rate"><span class="mono">8.4</span></td>
-        <td class="col-cond c-cond">取消無料 · 現地払い</td>
-        <td class="col-mob">シングル＋クイーン · <span class="wn">ベッド共有</span> · 評価 8.4 · 取消無料 · 現地払い</td>
-      </tr><tr class="shared">
-        <td class="lead-cell"><span class="c-name"><a href="https://www.booking.com/hotel/vn/thepilgrimhotel.ja.html?checkin=2027-02-21&amp;checkout=2027-02-25&amp;group_adults=3&amp;no_rooms=1" target="_blank" rel="noopener">The Pilgrim Hotel</a></span><span class="c-site">Booking</span></td>
-        <td class="col-price num pad-r"><span class="c-price mono">2,670円</span></td>
-        <td class="col-room c-room">シングル＋クイーン · <span class="wn">ベッド共有</span></td>
-        <td class="col-meal c-meal"><span class="c-muted">—</span></td>
-        <td class="col-rate c-rate"><span class="mono">8.2</span></td>
-        <td class="col-cond c-cond">取消無料 · <span class="wn">20:00締切</span></td>
-        <td class="col-mob">シングル＋クイーン · <span class="wn">ベッド共有</span> · 評価 8.2 · 取消無料 · <span class="wn">20:00締切</span></td>
+      </tr><tr>
+        <td class="lead-cell"><span class="c-name"><a href="https://www.booking.com/hotel/vn/hanoi-buffalo-hostel.ja.html?checkin=2027-02-21&amp;checkout=2027-02-24&amp;group_adults=3&amp;no_rooms=1" target="_blank" rel="noopener">Hanoi Buffalo Hostel</a></span><span class="c-site">Booking</span><span class="c-acc"><span>空港から26km · Grab/タクシー 約45〜60分・約30万〜40万ドン/台（約1,900〜2,500円）</span><span>空港バス86番「Hàng Tre 23」徒歩9分 · ホアンキエム湖（玉山祠）徒歩10分</span></span></td>
+        <td class="col-price num pad-r"><span class="c-price mono">2,960円</span></td>
+        <td class="col-room c-room">シングル3台</td>
+        <td class="col-meal c-meal">込み</td>
+        <td class="col-rate c-rate"><span class="mono">8.8</span></td>
+        <td class="col-cond c-cond">2/19まで無料 · 到着前払い</td>
+        <td class="col-mob">シングル3台 · 朝食込み · 評価 8.8 · 2/19まで無料 · 到着前払い</td>
       </tr></tbody>
     </table>
   </div><div class="city-blk" id="h3">
-    <div class="city-hd"><h2>上海 3泊</h2><span class="city-meta">2/25–28 · 人民広場・老西門 · 3人（1人1台） · 2/25 19時ごろ宿着</span></div>
+    <div class="city-hd"><h2>上海 4泊</h2><span class="city-meta">2/24–28 · 人民広場・老西門 · 3人（1人1台） · 2/24 19時ごろ宿着 · 地下鉄2号線は広蘭路で乗り換えになる便あり</span></div>
     <table class="cmp htbl">
       <colgroup><col class="h1"><col class="h2"><col class="h3"><col class="h4"><col class="h5"><col class="h6"></colgroup>
       <thead><tr>
@@ -769,60 +700,52 @@ footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);font-si
         <th scope="col">条件・締切</th>
       </tr></thead>
       <tbody><tr class="pick">
-        <td class="lead-cell"><span class="dot" aria-hidden="true"></span><span class="c-name"><a href="https://www.booking.com/hotel/cn/shang-hai-pu-yi-jiu-dian-yu-yuan-lao-xi-men-di-tie-zhan-dian.ja.html?checkin=2027-02-25&amp;checkout=2027-02-28&amp;group_adults=3&amp;no_rooms=1" target="_blank" rel="noopener">Shanghai Puyi Hotel 老西門</a></span><span class="c-site">Booking</span></td>
-        <td class="col-price num pad-r"><span class="c-price mono">3,500円</span></td>
+        <td class="lead-cell"><span class="dot" aria-hidden="true"></span><span class="c-name"><a href="https://www.booking.com/hotel/cn/shang-hai-pu-yi-jiu-dian-yu-yuan-lao-xi-men-di-tie-zhan-dian.ja.html?checkin=2027-02-24&amp;checkout=2027-02-28&amp;group_adults=3&amp;no_rooms=1" target="_blank" rel="noopener">Shanghai Puyi Hotel 老西門</a></span><span class="c-site">Booking</span><span class="c-acc"><span>浦東空港から49km · タクシー約50〜60分・約160〜200元（約3,900〜4,800円） · 地下鉄なら2号線→8号線（約1時間半）</span><span>老西門駅（8・10号線） 徒歩3分 · 外灘 徒歩29分 · 人民広場 徒歩25分</span></span></td>
+        <td class="col-price num pad-r"><span class="c-price mono">3,520円</span></td>
         <td class="col-room c-room">ダブル＋ソファベッド</td>
         <td class="col-meal c-meal">込み</td>
         <td class="col-rate c-rate"><span class="mono">8.3</span></td>
-        <td class="col-cond c-cond">2/22まで無料 · <span class="wn">現金のみ</span> · <span class="wn">17:00締切</span></td>
-        <td class="col-mob">ダブル＋ソファベッド · 朝食込み · 評価 8.3 · 2/22まで無料 · <span class="wn">現金のみ</span> · <span class="wn">17:00締切</span></td>
+        <td class="col-cond c-cond">2/20まで無料 · 到着前払い · <span class="wn">17:00締切</span></td>
+        <td class="col-mob">ダブル＋ソファベッド · 朝食込み · 評価 8.3 · 2/20まで無料 · 到着前払い · <span class="wn">17:00締切</span></td>
       </tr><tr>
-        <td class="lead-cell"><span class="c-name"><a href="https://www.booking.com/hotel/cn/uffice-apartment.ja.html?checkin=2027-02-25&amp;checkout=2027-02-28&amp;group_adults=3&amp;no_rooms=1" target="_blank" rel="noopener">Uffice apartment</a></span><span class="c-site">Booking</span></td>
-        <td class="col-price num pad-r"><span class="c-price mono">3,730円</span></td>
+        <td class="lead-cell"><span class="c-name"><a href="https://jp.trip.com/hotels/detail/?hotelId=1624672&amp;checkIn=2027-02-24&amp;checkOut=2027-02-28&amp;adult=3&amp;children=0&amp;crn=1&amp;curr=JPY" target="_blank" rel="noopener">上海北士大酒店 人民広場駅・四行倉庫</a></span><span class="c-site">Trip.com</span><span class="c-acc"><span>浦東空港から55km · タクシー約50〜60分・約160〜200元（約3,900〜4,800円） · 地下鉄なら2号線→8号線（約1時間半）</span><span>曲阜路駅（8・12号線） 徒歩6分 · 外灘 徒歩38分 · 人民広場 徒歩18分</span></span></td>
+        <td class="col-price num pad-r"><span class="c-price mono">3,740円</span></td>
+        <td class="col-room c-room">シングル3台</td>
+        <td class="col-meal c-meal"><span class="c-muted">—</span></td>
+        <td class="col-rate c-rate"><span class="mono">9.0</span></td>
+        <td class="col-cond c-cond">2/24 18:00まで無料 · 2/22に支払い · 外国人可</td>
+        <td class="col-mob">シングル3台 · 評価 9.0 · 2/24 18:00まで無料 · 2/22に支払い · 外国人可</td>
+      </tr><tr>
+        <td class="lead-cell"><span class="c-name"><a href="https://jp.trip.com/hotels/detail/?hotelId=2652253&amp;checkIn=2027-02-24&amp;checkOut=2027-02-28&amp;adult=3&amp;children=0&amp;crn=1&amp;curr=JPY" target="_blank" rel="noopener">Hi Inn 上海外灘南京東路</a></span><span class="c-site">Trip.com</span><span class="c-acc"><span>浦東空港から52km · タクシー約50〜60分・約160〜200元（約3,900〜4,800円） · 地下鉄なら2号線で南京東路まで（約1時間半）</span><span>南京東路駅（2・10号線） 徒歩8分 · 外灘 徒歩21分 · 人民広場 徒歩19分</span></span></td>
+        <td class="col-price num pad-r"><span class="c-price mono">4,150円</span></td>
+        <td class="col-room c-room">ベッド3台（種類は宿が決める）</td>
+        <td class="col-meal c-meal">1人分</td>
+        <td class="col-rate c-rate"><span class="mono">9.4</span></td>
+        <td class="col-cond c-cond">2/21まで無料 · 2/20に支払い · 外国人可</td>
+        <td class="col-mob">ベッド3台（種類は宿が決める） · 朝食 1人分 · 評価 9.4 · 2/21まで無料 · 2/20に支払い · 外国人可</td>
+      </tr><tr>
+        <td class="lead-cell"><span class="c-name"><a href="https://www.booking.com/hotel/cn/uffice-apartment.ja.html?checkin=2027-02-24&amp;checkout=2027-02-28&amp;group_adults=3&amp;no_rooms=1" target="_blank" rel="noopener">Uffice apartment</a></span><span class="c-site">Booking</span><span class="c-acc"><span>浦東空港から54km · タクシー約50〜60分・約160〜200元（約3,900〜4,800円） · 地下鉄なら2号線で南京西路まで（約1時間半）</span><span>自然博物館駅（13号線） 徒歩6分・南京西路駅（2・12・13号線） 徒歩8分 · 外灘 徒歩44分 · 人民広場 徒歩17分</span></span></td>
+        <td class="col-price num pad-r"><span class="c-price mono">3,620円</span></td>
         <td class="col-room c-room">ダブル＋ソファベッド</td>
         <td class="col-meal c-meal"><span class="c-muted">—</span></td>
         <td class="col-rate c-rate"><span class="mono">8.5</span></td>
-        <td class="col-cond c-cond">2/19まで無料 · 事前払い · 23:30締切</td>
-        <td class="col-mob">ダブル＋ソファベッド · 評価 8.5 · 2/19まで無料 · 事前払い · 23:30締切</td>
+        <td class="col-cond c-cond">2/18まで無料 · 事前払い · 23:30締切</td>
+        <td class="col-mob">ダブル＋ソファベッド · 評価 8.5 · 2/18まで無料 · 事前払い · 23:30締切</td>
       </tr><tr>
-        <td class="lead-cell"><span class="c-name"><a href="https://www.booking.com/hotel/cn/shanghai-tiancheng-hotel.ja.html?checkin=2027-02-25&amp;checkout=2027-02-28&amp;group_adults=3&amp;no_rooms=2" target="_blank" rel="noopener">Shanghai Tiancheng Hotel</a></span><span class="c-site">Booking</span></td>
-        <td class="col-price num pad-r"><span class="c-price mono">5,430円</span></td>
+        <td class="lead-cell"><span class="c-name"><a href="https://www.booking.com/hotel/cn/shanghai-tiancheng-hotel.ja.html?checkin=2027-02-24&amp;checkout=2027-02-28&amp;group_adults=3&amp;no_rooms=2" target="_blank" rel="noopener">Shanghai Tiancheng Hotel</a></span><span class="c-site">Booking</span><span class="c-acc"><span>浦東空港から52km · タクシー約50〜60分・約160〜200元（約3,900〜4,800円） · 地下鉄なら2号線→9号線（約1時間半）</span><span>打浦橋駅（9号線） 徒歩4分 · 外灘 徒歩60分 · 人民広場 徒歩48分</span></span></td>
+        <td class="col-price num pad-r"><span class="c-price mono">6,640円</span></td>
         <td class="col-room c-room">ツイン×2室</td>
         <td class="col-meal c-meal"><span class="c-muted">—</span></td>
         <td class="col-rate c-rate"><span class="mono">8.6</span></td>
-        <td class="col-cond c-cond">2/25 18:00まで無料 · 現地払い</td>
-        <td class="col-mob">ツイン×2室 · 評価 8.6 · 2/25 18:00まで無料 · 現地払い</td>
-      </tr><tr class="shared sh-start">
-        <td class="lead-cell"><span class="c-name"><a href="https://www.booking.com/hotel/cn/po-lai-hotel-shanghai-the-bund-people-s-square-branch-the-real-heart-of-shanghai.ja.html?checkin=2027-02-25&amp;checkout=2027-02-28&amp;group_adults=3&amp;no_rooms=1" target="_blank" rel="noopener">Jinglai Hotel 人民広場店</a></span><span class="c-site">Booking</span></td>
-        <td class="col-price num pad-r"><span class="c-price mono">4,290円</span></td>
-        <td class="col-room c-room">シングル＋クイーン · <span class="wn">ベッド共有</span></td>
-        <td class="col-meal c-meal"><span class="c-muted">—</span></td>
-        <td class="col-rate c-rate"><span class="c-muted">—</span></td>
-        <td class="col-cond c-cond">2/24まで無料 · 前払い・<span class="wn">変更不可</span></td>
-        <td class="col-mob">シングル＋クイーン · <span class="wn">ベッド共有</span> · 2/24まで無料 · 前払い・<span class="wn">変更不可</span></td>
-      </tr><tr class="shared">
-        <td class="lead-cell"><span class="c-name"><a href="https://www.booking.com/hotel/cn/shang-hai-ang-ge-jiu-dian-wai-tan-yu-yuan-dian.ja.html?checkin=2027-02-25&amp;checkout=2027-02-28&amp;group_adults=3&amp;no_rooms=1" target="_blank" rel="noopener">Autoongo Hotel On the Bund</a></span><span class="c-site">Booking</span></td>
-        <td class="col-price num pad-r"><span class="c-price mono">6,560円</span></td>
-        <td class="col-room c-room">シングル＋クイーン · <span class="wn">ベッド共有</span></td>
-        <td class="col-meal c-meal"><span class="c-muted">—</span></td>
-        <td class="col-rate c-rate"><span class="mono">8.1</span></td>
-        <td class="col-cond c-cond">取消無料 · 23:30まで</td>
-        <td class="col-mob">シングル＋クイーン · <span class="wn">ベッド共有</span> · 評価 8.1 · 取消無料 · 23:30まで</td>
-      </tr><tr class="shared">
-        <td class="lead-cell"><span class="c-name"><a href="https://www.booking.com/hotel/cn/jinjiang-metropolo-classiq-shanghai-xinya-bund.ja.html?checkin=2027-02-25&amp;checkout=2027-02-28&amp;group_adults=3&amp;no_rooms=1" target="_blank" rel="noopener">Golden Tulip New Asia Hotel</a></span><span class="c-site">Booking</span></td>
-        <td class="col-price num pad-r"><span class="c-price mono">7,060円</span></td>
-        <td class="col-room c-room">スイート（S+Q） · <span class="wn">ベッド共有</span></td>
-        <td class="col-meal c-meal"><span class="c-muted">—</span></td>
-        <td class="col-rate c-rate"><span class="mono">8.8</span></td>
-        <td class="col-cond c-cond">取消無料 · <span class="wn">18:00締切</span></td>
-        <td class="col-mob">スイート（S+Q） · <span class="wn">ベッド共有</span> · 評価 8.8 · 取消無料 · <span class="wn">18:00締切</span></td>
+        <td class="col-cond c-cond">2/24 18:00まで無料 · 現地払い</td>
+        <td class="col-mob">ツイン×2室 · 評価 8.6 · 2/24 18:00まで無料 · 現地払い</td>
       </tr></tbody>
     </table>
   </div>
-  <p class="pane-note">ベッドは1人1台が条件（ソファベッド・エキストラベッドも1台に数える）。香港は深夜に着くので24時間フロントの宿に限る（予約サイトの設備表記で確認）。点線より下は<span class="wn">ベッド共有</span>になる部屋で、参考に残している · 金額は1人1泊の概算（税込） · 評価は10点満点（Booking / Trip.com）、★は5点満点（Airbnb）</p>
+  <p class="pane-note">ベッドは1人1台が条件（ソファベッド・エキストラベッドも1台に数える）。香港は深夜に着くので24時間フロントの宿に限る（予約サイトの設備表記で確認）。金額は1人1泊の概算（税込） · 評価は10点満点（Booking / Trip.com）、★は5点満点（Airbnb） · 宿名の下の距離と徒歩分は地図データ（OpenStreetMap）で計算した目安、タクシー代は目安</p>
 </section>
 <footer>
-  為替 1香港ドル=20.48円・1元=24.07円・1ドル=160.43円（frankfurter.dev 2026-12-08）／1万ドン=61.7円（open.er-api.com 2026-12-08 — VND は frankfurter に無い） · 2026-12-08 作成
+  為替 1香港ドル=20.48円・1元=24.07円・1ドル=160.43円（frankfurter.dev 2026-12-08）／1万ドン=61.7円（open.er-api.com 2026-12-08 — VND は frankfurter に無い） · 2026-12-10 作成
 </footer>
 </main>
 </div>
